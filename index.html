@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bhavya Kaushal - Bioinformatics</title>
-<meta name="description" content="Bioinformatician with an MSc from the University of Edinburgh. Long-read genome assembly, pangenomics, RNA-seq, comparative genomics, and tested analysis software.">
+<meta name="description" content="Bioinformatician with an MSc from the University of Edinburgh. From a biotech lab in India to long-read genomes and pangenomes in Scotland.">
 <meta name="theme-color" content="#070a0e">
 <link rel="canonical" href="https://bhavya-24.github.io/">
 
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://bhavya-24.github.io/">
 <meta property="og:title" content="Bhavya Kaushal - Bioinformatics">
-<meta property="og:description" content="Long-read genome assembly, pangenomics, RNA-seq and the tested software that holds an analysis together.">
+<meta property="og:description" content="From a biotech lab in India to long-read genomes and pangenomes in Scotland, drawn in particles.">
 <meta property="og:image" content="https://bhavya-24.github.io/assets/img/still-c.webp">
 <meta name="twitter:card" content="summary_large_image">
 
@@ -19,369 +19,279 @@
 {"@context":"https://schema.org","@type":"Person","name":"Bhavya Kaushal","jobTitle":"Bioinformatician","url":"https://bhavya-24.github.io/","alumniOf":{"@type":"CollegeOrUniversity","name":"University of Edinburgh"},"sameAs":["https://github.com/bhavya-24","https://linkedin.com/in/bhavyakaushal","https://scholar.google.com/citations?user=6O9cEboAAAAJ"]}
 </script>
 
+<link rel="preload" href="./assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="./assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="./assets/fonts/geist-mono.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="./assets/css/style.css">
+<link rel="stylesheet" href="./assets/css/journey.css">
 </head>
 <body>
 
-<div class="loader" id="loader" role="status" aria-live="polite">
-  <div class="loader__inner">
-    <p class="loader__name">Bhavya Kaushal</p>
-    <div class="loader__track"><span class="loader__fill" id="loaderFill"></span></div>
-    <p class="loader__pct mono"><span id="loaderPct">0</span>%</p>
-  </div>
+<a class="skip" href="#journey">Skip to content</a>
+
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<header class="top">
+  <a class="top__name" href="#home">Bhavya Kaushal</a>
+  <nav aria-label="Sections">
+    <ul class="top__nav">
+      <li><a href="#journey">Journey</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#publications">Publications</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- Year that follows the reader through the journey. -->
+<div class="yearmark" id="yearmark" aria-hidden="true">
+  <span class="yearmark__track"><span class="yearmark__fill" id="meterFill"></span></span>
+  <span class="yearmark__clip"><span class="yearmark__v">2021</span></span>
 </div>
-
-<a class="skip" href="#about">Skip to content</a>
-
-<!-- ScrollProgress. Doubles as a read-out of how far through the
-     helix rotation you are, since both are driven by page scroll. -->
-<div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
-
-<!-- Fixed helix stage, behind every section. Screen blend drops the
-     source clip's black field straight out of the page. -->
-<div class="stage" id="stage" aria-hidden="true">
-  <canvas id="helix"></canvas>
-  </div>
-
-<!-- Side rail, as on the original. Hidden under 900px. -->
-<nav class="rail" id="rail" aria-label="Sections">
-  <ol>
-    <li><a href="#home"        data-nav="home">Home</a></li>
-    <li><a href="#about"       data-nav="about">About</a></li>
-    <li><a href="#skills"      data-nav="skills">Skills</a></li>
-    <li><a href="#projects"    data-nav="projects">Projects</a></li>
-    <li><a href="#publications" data-nav="publications">Publications</a></li>
-    <li><a href="#experience"  data-nav="experience">Experience</a></li>
-    <li><a href="#contact"     data-nav="contact">Contact</a></li>
-  </ol>
-</nav>
-
-<!-- ScrollSmoother transforms #smooth-content, so anything that must
-     stay put (loader, stage, rail) lives outside this wrapper. -->
-<div id="smooth-wrapper">
-<div id="smooth-content">
 
 <main>
 
-  <!-- HOME -->
-  <section class="sec sec--home" id="home">
-    <div class="sec__in">
-      <div class="side side--l">
-        <p class="kicker mono">MSc Bioinformatics, University of Edinburgh</p>
-        <h1 class="home__h1">Bhavya Kaushal</h1>
-        <p class="home__p">I assemble genomes from long reads, analyse RNA-seq data, and write tested tools so an analysis can be rerun.</p>
-        <div class="home__links">
-          <a class="btn btn--solid" href="#projects">View projects<svg class="ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M205.66,149.66l-72,72a8,8,0,0,1-11.32,0l-72-72a8,8,0,0,1,11.32-11.32L120,196.69V40a8,8,0,0,1,16,0V196.69l58.34-58.35a8,8,0,0,1,11.32,11.32Z"/></svg></a>
-          <a class="btn btn--ghost" href="#contact">Get in touch</a>
+  <section class="hero" id="home" data-shape="dna">
+    <div class="wrap">
+      <div class="hero__copy">
+        <p class="kicker mono">Bioinformatician, Edinburgh</p>
+        <h1 class="hero__name"><span class="line"><span class="w">Bhavya</span></span> <span class="line"><span class="w">Kaushal</span></span></h1>
+        <p class="hero__sub">I started at a biotech bench in India and now build genomes from long reads. This page follows how that happened.</p>
+        <div class="btns">
+          <a class="btn btn--solid" href="#journey">Follow the journey</a>
+          <a class="btn btn--ghost" href="#work">See projects</a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 01 / ABOUT -->
-  <section class="sec" id="about">
-    <div class="sec__in">
-      <div class="head side side--r">
-        <h2 class="sec__h">From messy reads to a biological answer</h2>
-      </div>
+  <section class="journey" id="journey" aria-labelledby="journey-h">
+    <div class="wrap">
+      <header class="journey__head rv">
+        <h2 class="h2" id="journey-h">How the work changed shape</h2>
+        <p class="lede">Each stage of my training, drawn in particles. The cloud rebuilds itself as the work moved from cells to code.</p>
+      </header>
 
-      <div class="card reveal side side--r">
-        <p>I'm a bioinformatician with an MSc from the University of Edinburgh, and I like the problems that start with messy data and end with an actual biological answer. My work spans the whole pipeline, from assembling genomes and quantifying gene expression to tracing evolutionary history and writing the software and databases that hold an analysis together.</p>
-        <p>What I enjoy most is the variety. Across my projects I've assembled a 3.17 Gb cattle genome from long reads, dug through RNA-seq for the pathways that shift in a mutant, tested where an animal really sits on the tree of life, checked an Oxford Nanopore workflow component against counts I worked out by hand, and pulled three databases into a single answer. What ties it together is curiosity about the biology and a bit of stubbornness about getting the method right.</p>
-        <p>Day to day I work in Python, R and Bash, mostly on HPC clusters, and I'm fussy about pipelines someone else can actually re-run without me in the room.</p>
+      <article class="chapter" data-shape="cell" data-year="2021">
+        <div class="chapter__card rv">
+          <p class="chapter__when mono">2021</p>
+          <h3 class="chapter__h">Starting at the bench</h3>
+          <p>I began a B.Tech in Biotechnology at Sharda University in India. Cell biology, microbiology and lab technique came first, long before any code.</p>
+          <p class="chapter__shape">Drawn as a cell: membrane, nucleus and mitochondria.</p>
+        </div>
+      </article>
 
-        <dl class="facts">
-          <div class="fact"><dt class="mono">Location</dt><dd>United Kingdom (open worldwide)</dd></div>
-          <div class="fact"><dt class="mono">Right to work</dt><dd>UK, Graduate visa to Dec 2028</dd></div>
-          <div class="fact"><dt class="mono">Degree</dt><dd>MSc Bioinformatics, Merit</dd></div>
-          <div class="fact"><dt class="mono">Languages</dt><dd>English (fluent)</dd></div>
-        </dl>
+      <article class="chapter" data-shape="virus" data-year="2022">
+        <div class="chapter__card rv">
+          <p class="chapter__when mono">2022 to 2023</p>
+          <h3 class="chapter__h">Testing through the pandemic</h3>
+          <p>As a research intern with BioSetup and the district hospital (ASMC) in Pilibhit, I worked in a BSL-2 lab on COVID-19 testing, learned pathology lab routines, and had my first go at genomics and biostatistics.</p>
+          <p class="chapter__shape">Drawn as a coronavirus with its spike proteins.</p>
+        </div>
+      </article>
+
+      <article class="chapter" data-shape="milk" data-year="2023">
+        <div class="chapter__card rv">
+          <p class="chapter__when mono">2023 to 2024</p>
+          <h3 class="chapter__h">Milk, sensors and engineers</h3>
+          <p>On a Chanakya fellowship at IIT Roorkee I co-developed a field sensor for milk adulteration with electronics engineers, and designed and ran the assays that validated its readings. The paper was selected for IEEE CONNECT 2025.</p>
+          <p class="chapter__shape">Drawn as a drop of milk landing.</p>
+        </div>
+      </article>
+
+      <article class="chapter" data-shape="protein" data-year="2024">
+        <div class="chapter__card rv">
+          <p class="chapter__when mono">2024</p>
+          <h3 class="chapter__h">From pipettes to models</h3>
+          <p>In the structural biology lab at Sharda I moved onto the computer: homology modelling, docking and GROMACS molecular dynamics, with Python and R scripts to automate virtual screening against LpxB in <i>Acinetobacter baumannii</i>.</p>
+          <p class="chapter__shape">Drawn as a folded protein chain, coloured from one end to the other.</p>
+        </div>
+      </article>
+
+      <article class="chapter" data-shape="bacterium" data-year="2025">
+        <div class="chapter__card rv">
+          <p class="chapter__when mono">2025</p>
+          <h3 class="chapter__h">Antibiotic resistance, on paper</h3>
+          <p>I finished the B.Tech (CGPA 8.02 / 10) and presented the LpxB work at the JMI International Conference. A review on antibiotic resistance that I co-wrote followed in <i>Future Microbiology</i>.</p>
+          <p class="chapter__shape">Drawn as a rod-shaped bacterium with flagella.</p>
+        </div>
+      </article>
+
+      <article class="chapter" data-shape="tree" data-year="2025">
+        <div class="chapter__card rv">
+          <p class="chapter__when mono">2025 to 2026</p>
+          <h3 class="chapter__h">Learning to read genomes</h3>
+          <p>I moved to Scotland for the MSc in Bioinformatics at the University of Edinburgh: RNA-seq, phylogenetics, genome assembly and databases, mostly on an HPC cluster. My team won first prize at the PRIMED Bio-hackathon.</p>
+          <p class="chapter__shape">Drawn as a branching tree of life.</p>
+        </div>
+      </article>
+
+      <article class="chapter" data-shape="cow" data-year="2026">
+        <div class="chapter__card rv">
+          <p class="chapter__when mono">Summer 2026</p>
+          <h3 class="chapter__h">A cattle genome from long reads</h3>
+          <p>For my dissertation at the Roslin Institute I assembled a 3.17 Gb cattle genome from Oxford Nanopore and Illumina reads (contig N50 4.9 Mb), to look for the cause of an inherited infertility.</p>
+          <p class="chapter__shape">Drawn as a Highland cow, fringe and horns included.</p>
+        </div>
+      </article>
+
+      <article class="chapter" data-shape="pangenome" data-year="2026">
+        <div class="chapter__card rv">
+          <p class="chapter__when mono">August 2026</p>
+          <h3 class="chapter__h">Into the pangenome</h3>
+          <p>I placed the assembly in a multi-breed pangenome graph and genotyped SNPs and structural variants across affected and control animals. The MSc was awarded with Merit.</p>
+          <p class="chapter__shape">Drawn as a pangenome graph: genomes that share a path, split into bubbles and rejoin.</p>
+        </div>
+      </article>
+
+      <article class="chapter" data-shape="fly" data-year="Now">
+        <div class="chapter__card rv">
+          <p class="chapter__when mono">Now</p>
+          <h3 class="chapter__h">Breeding with data</h3>
+          <p>I now analyse data for an insect breeding programme, using quantitative genetics to help choose which black soldier flies to breed from.</p>
+          <p class="chapter__shape">Drawn as a black soldier fly, long antennae and all.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="work" id="work" data-shape="dust" data-dim="0.45" aria-labelledby="work-h">
+    <div class="wrap">
+      <h2 class="h2 rv" id="work-h">Selected work</h2>
+
+      <div class="bento">
+        <article class="tile tile--feat rv">
+          <div class="tile__media tile__media--art"><img src="./assets/img/cattle.webp" alt="Line drawing of two Highland cattle" loading="lazy" decoding="async" width="1000" height="876"></div>
+          <div class="tile__body">
+            <p class="tile__tag mono">MSc dissertation, Roslin Institute</p>
+            <h3 class="tile__h">Building a cattle genome to find an inherited infertility</h3>
+            <p>A scripted HPC pipeline took Oxford Nanopore and Illumina reads through QC, assembly and polishing of a 3.17 Gb genome (contig N50 4.9 Mb), then placed it in a multi-breed pangenome graph. I genotyped SNPs and structural variants across affected and control animals and ranked candidates for a recessive infertility. Breed and candidate details stay out until the work is published.</p>
+            <ul class="tags"><li>ONT</li><li>Illumina</li><li>Hifiasm</li><li>Pangenome graphs</li><li>SV calling</li><li>HPC</li></ul>
+          </div>
+        </article>
+
+        <article class="tile rv">
+          <div class="tile__media"><img src="./assets/img/fig-verification.svg" alt="Eight observed values each matched to an expected value, with one extra value flagged" loading="lazy" decoding="async" width="800" height="450"></div>
+          <div class="tile__body">
+            <h3 class="tile__h">Checking a Nanopore workflow before trusting it</h3>
+            <p>Hand-calculated expected counts, then ran Oxford Nanopore's unmodified wf-aav-qc component. 8 of 8 contract checks and 28 tests pass in CI. Found an input that reports 101.06% mapped and still exits successfully.</p>
+            <a class="link" href="https://github.com/bhavya-24/epi2me-aav-verification" target="_blank" rel="noopener">View code</a>
+          </div>
+        </article>
+
+        <article class="tile rv">
+          <div class="tile__media"><img src="./assets/img/fig-expression.svg" alt="Volcano plot of differential expression, significant genes highlighted" loading="lazy" decoding="async" width="800" height="450"></div>
+          <div class="tile__body">
+            <h3 class="tile__h">What breaks in an Isl1-mutant embryo</h3>
+            <p>Bulk RNA-seq on a published mouse dataset. Hypoxia, EMT and angiogenesis pathways shifted, which fits the placental blood-vessel defects reported for this gene.</p>
+            <a class="link" href="https://github.com/bhavya-24/isl1-allantois-rnaseq" target="_blank" rel="noopener">View code</a>
+          </div>
+        </article>
+
+        <article class="tile tile--tint-a rv">
+          <div class="tile__body">
+            <p class="tile__tag mono">First prize</p>
+            <h3 class="tile__h">Spotting protein filaments in living cells</h3>
+            <p>A team hackathon tool that segments yeast cells with Cellpose and tracks short-lived filaments in microscopy footage, wrapped in a browser dashboard.</p>
+            <a class="link" href="https://github.com/bhavya-24/biohack" target="_blank" rel="noopener">View code</a>
+          </div>
+        </article>
+
+        <article class="tile rv">
+          <div class="tile__body">
+            <h3 class="tile__h">A sequence-alignment toolkit that doesn't fall over</h3>
+            <p>One clean command-line interface over BLAST-style search and Smith-Waterman, with input validation and a 32-test suite. Code review found five real bugs, fixed and documented.</p>
+            <a class="link" href="https://github.com/bhavya-24/Sequence_Alignment_Toolkit" target="_blank" rel="noopener">View code</a>
+          </div>
+        </article>
+
+        <article class="tile tile--tint-b rv">
+          <div class="tile__body">
+            <h3 class="tile__h">Two questions about deep evolutionary history</h3>
+            <p>Where horseshoe crabs sit among arachnids, tested under many models, and which cyanobacteria fix nitrogen, predicted from gene presence. 81% of predictions matched documented roles.</p>
+          </div>
+        </article>
+
+        <article class="tile rv">
+          <div class="tile__body">
+            <h3 class="tile__h">Can one willow genome stand in for its relatives?</h3>
+            <p>Two assembly approaches compared on Darwin Tree of Life data. Cross-species reads mapped with only a 5% drop, so one reference can serve a group of willows.</p>
+          </div>
+        </article>
+
+        <article class="tile tile--wide rv">
+          <div class="tile__media tile__media--side"><img src="./assets/img/fig-databases.svg" alt="Three database sources converging into a single combined record" loading="lazy" decoding="async" width="800" height="450"></div>
+          <div class="tile__body">
+            <h3 class="tile__h">Pulling three databases into one answer</h3>
+            <p>Queried Ensembl BioMart, STRING and GEO for a set of mouse genes, scored functional similarity, and stored the result in a relational database. Also built MINT, an R Shiny app, for the Digital Skills Specialist Edinburgh Award.</p>
+          </div>
+        </article>
       </div>
     </div>
   </section>
 
-  <!-- 02 / SKILLS -->
-  <section class="sec" id="skills">
-    <div class="sec__in">
-      <div class="head side side--l">
-        <h2 class="sec__h">What I build with</h2>
-      </div>
-
-      <div class="card reveal side side--l">
-        <div class="skills">
-          <div class="skill">
-            <h3 class="skill__h">Languages</h3>
-            <ul class="tags"><li>Python</li><li>R</li><li>Bash</li><li>SQL / MySQL</li></ul>
-          </div>
-          <div class="skill">
-            <h3 class="skill__h">Compute &amp; workflow</h3>
-            <ul class="tags"><li>Unix/Linux CLI</li><li>HPC / SLURM</li><li>Conda</li><li>Git/GitHub</li><li>GitHub Actions CI</li><li>Software testing</li><li>Pipeline dev</li></ul>
-          </div>
-          <div class="skill">
-            <h3 class="skill__h">Sequencing &amp; assembly</h3>
-            <ul class="tags"><li>ONT</li><li>Illumina</li><li>PacBio HiFi</li><li>Hifiasm</li><li>Phasing</li><li>NextPolish</li><li>BUSCO</li><li>Pangenome graphs</li></ul>
-          </div>
-          <div class="skill">
-            <h3 class="skill__h">Genomics analysis</h3>
-            <ul class="tags"><li>STAR</li><li>featureCounts</li><li>DESeq2</li><li>fgsea</li><li>bwa-mem2</li><li>Minimap2</li><li>samtools</li><li>SNP &amp; SV calling</li><li>IGV</li><li>BLAST</li><li>MAFFT</li><li>scanpy</li></ul>
-          </div>
-          <div class="skill">
-            <h3 class="skill__h">Evolutionary / comparative</h3>
-            <ul class="tags"><li>IQ-TREE 2</li><li>ModelFinder</li><li>FigTree</li><li>OrthoFinder</li><li>DIAMOND</li><li>Phylo. profiling</li></ul>
-          </div>
-          <div class="skill">
-            <h3 class="skill__h">Stats &amp; visualization</h3>
-            <ul class="tags"><li>Statistical testing</li><li>Clustering</li><li>GO enrichment</li><li>ggplot2</li><li>pheatmap</li><li>Network viz</li></ul>
-          </div>
-          <div class="skill">
-            <h3 class="skill__h">Data &amp; databases</h3>
-            <ul class="tags"><li>Ensembl BioMart</li><li>STRING</li><li>GEO / E-utilities</li><li>Relational DBs</li><li>R Shiny</li></ul>
-          </div>
-        </div>
+  <section class="skills" id="skills" data-shape="dust" data-dim="0.4" aria-labelledby="skills-h">
+    <div class="wrap">
+      <h2 class="h2 rv" id="skills-h">What I work with</h2>
+      <div class="skillgrid rv">
+        <div><h3 class="skill__h">Languages and workflow</h3><ul class="tags"><li>Python</li><li>R</li><li>Bash</li><li>SQL</li><li>HPC / SLURM</li><li>Conda</li><li>Git</li><li>GitHub Actions</li><li>Software testing</li></ul></div>
+        <div><h3 class="skill__h">Sequencing and assembly</h3><ul class="tags"><li>ONT</li><li>Illumina</li><li>PacBio HiFi</li><li>Hifiasm</li><li>NextPolish</li><li>BUSCO</li><li>Pangenome graphs</li><li>SNP and SV calling</li></ul></div>
+        <div><h3 class="skill__h">Analysis</h3><ul class="tags"><li>STAR</li><li>featureCounts</li><li>DESeq2</li><li>fgsea</li><li>bwa-mem2</li><li>Minimap2</li><li>samtools</li><li>scanpy</li><li>IQ-TREE 2</li><li>OrthoFinder</li></ul></div>
+        <div><h3 class="skill__h">Data and visualisation</h3><ul class="tags"><li>ggplot2</li><li>pheatmap</li><li>R Shiny</li><li>Ensembl BioMart</li><li>STRING</li><li>GEO</li><li>Relational databases</li></ul></div>
       </div>
     </div>
   </section>
 
-  <!-- 03 / SELECTED WORK -->
-  <section class="sec" id="projects">
-    <div class="sec__in">
-      <div class="head side side--r">
-        <p class="num mono">Selected work</p>
-        <h2 class="sec__h">Genomes, unwound</h2>
-        <p class="sec__lede">What I set out to do in each project, and what I actually found.</p>
-      </div>
-
-      <div class="glowwrap reveal side side--r">
-        <span class="glowwrap__glow" aria-hidden="true"></span>
-        <article class="card card--feat">
-        <span class="trail" aria-hidden="true"></span>
-        <div class="feat__media">
-          <img src="./assets/img/cattle.webp" alt="Line drawing of two Highland cattle, the study system for the dissertation" loading="lazy" decoding="async" width="1000" height="876">
-        </div>
-        <div class="feat__body">
-          <p class="feat__tag mono">MSc dissertation, Roslin Institute</p>
-          <h3 class="card__h">Building a cattle genome to find an inherited infertility</h3>
-          <p>I built a scripted pipeline on the Edinburgh HPC that took Oxford Nanopore and Illumina reads through QC, assembly and polishing of a 3.17 Gb cattle genome (contig N50 4.9 Mb), then placed it in a multi-breed pangenome graph. From there I genotyped SNPs and structural variants across affected and control animals and ranked candidates for a recessive infertility. Breed and candidate details stay out until the work is published.</p>
-          <ul class="tags"><li>ONT</li><li>Illumina</li><li>Hifiasm</li><li>Polishing</li><li>Pangenome graphs</li><li>SV calling</li><li>HPC</li></ul>
-        </div>
-        </article>
-      </div>
-
-      <div class="grid">
-        <article class="card card--proj reveal side side--l">
-          <div class="card__media"><img src="./assets/img/fig-expression.svg" alt="Volcano plot of differential expression, significant genes highlighted" loading="lazy" decoding="async" width="800" height="450"></div>
-          <div class="card__body">
-            <h3 class="card__h">What breaks in an Isl1-mutant embryo</h3>
-            <p>Took a published mouse dataset (healthy vs Isl1-mutant tissue) and asked what the mutation changes in gene expression. The real story was at the pathway level: hypoxia, EMT and angiogenesis lit up, fitting the placental blood-vessel defects reported for this gene. Ranked pathways on the directional statistic rather than raw p-values for a cleaner signal.</p>
-            <ul class="tags"><li>STAR</li><li>featureCounts</li><li>DESeq2</li><li>fgsea</li><li>R</li></ul>
-            <a class="link" href="https://github.com/bhavya-24/isl1-allantois-rnaseq" target="_blank" rel="noopener">View code<svg class="ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></a>
-          </div>
-        </article>
-
-        <article class="card card--proj reveal side side--r">
-          <div class="card__media"><img src="./assets/img/fig-verification.svg" alt="Eight observed values each matched to an expected value, with one extra value flagged" loading="lazy" decoding="async" width="800" height="450"></div>
-          <div class="card__body">
-            <h3 class="card__h">Checking a Nanopore workflow before trusting it</h3>
-            <p>Before running Oxford Nanopore's unmodified wf-aav-qc contamination component, I wrote down the requirements and worked out the expected counts by hand. All 8 contract checks and 28 harness tests pass in GitHub Actions, with versions pinned and every file hashed. The testing also turned up an input that reports -1 unmapped reads and 101.06% mapped, yet still exits successfully. This covers the component only, not the full Nextflow workflow.</p>
-            <ul class="tags"><li>Python</li><li>pandas</li><li>SeqKit</li><li>GitHub Actions</li></ul>
-            <a class="link" href="https://github.com/bhavya-24/epi2me-aav-verification" target="_blank" rel="noopener">View code<svg class="ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></a>
-          </div>
-        </article>
-
-        <article class="card card--proj reveal side side--l">
-          <div class="card__media"><img src="./assets/img/fig-phylogeny.svg" alt="Cladogram with one clade highlighted" loading="lazy" decoding="async" width="800" height="450"></div>
-          <div class="card__body">
-            <h3 class="card__h">Two questions about deep evolutionary history</h3>
-            <p>Where do horseshoe crabs sit in the arachnid tree? Tested with a mitochondrial and a nuclear marker under many models, and the instability itself was the result, showing how much a single-marker phylogeny hinges on the marker. Separately, used presence/absence of the key nitrogen-fixation gene across 10 cyanobacteria to predict others: 81% already had documented roles.</p>
-            <ul class="tags"><li>MAFFT</li><li>IQ-TREE 2</li><li>OrthoFinder</li><li>DIAMOND</li></ul>
-          </div>
-        </article>
-
-        <article class="card card--proj reveal side side--r">
-          <div class="card__media"><img src="./assets/img/fig-assembly.svg" alt="Two assemblies compared, a fragmented one above a contiguous one" loading="lazy" decoding="async" width="800" height="450"></div>
-          <div class="card__body">
-            <h3 class="card__h">Can one willow genome stand in for its relatives?</h3>
-            <p>Using Darwin Tree of Life data for a rare Scottish montane willow, ran two assembly approaches head to head, and one clearly won on completeness and contiguity. Cross-species reads then mapped almost as well (only a 5% drop), so one good reference can realistically serve a group of closely related willows.</p>
-            <ul class="tags"><li>Hifiasm</li><li>Miniasm</li><li>bwa-mem2</li><li>IGV</li></ul>
-          </div>
-        </article>
-
-        <article class="card card--proj reveal side side--l">
-          <div class="card__media"><img src="./assets/img/fig-alignment.svg" alt="Dot plot showing local alignments along the diagonal" loading="lazy" decoding="async" width="800" height="450"></div>
-          <div class="card__body">
-            <h3 class="card__h">A sequence-alignment toolkit that doesn't fall over</h3>
-            <p>Turned an existing alignment codebase into a usable tool with one clean interface over BLAST, Smith-Waterman, statistics and testing. Much of the effort went into trust: a validation layer catching bad input, configurable scoring, and a 32-test suite. Careful reading turned up five genuine bugs, fixed and documented.</p>
-            <ul class="tags"><li>Python</li><li>argparse</li><li>unittest</li></ul>
-            <a class="link" href="https://github.com/bhavya-24/Sequence_Alignment_Toolkit" target="_blank" rel="noopener">View code<svg class="ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></a>
-          </div>
-        </article>
-
-        <article class="card card--proj reveal side side--r">
-          <div class="card__media"><img src="./assets/img/fig-databases.svg" alt="Three database sources converging into a single combined record" loading="lazy" decoding="async" width="800" height="450"></div>
-          <div class="card__body">
-            <h3 class="card__h">Pulling three databases into one answer</h3>
-            <p>For a set of mouse genes, built something that queries three major databases at once, works out functional similarity, and stores the combined result in a proper relational database. Went further with a design essay taking apart STRING's structure and proposing a cleaner schema with provenance tracking and a modern API layer.</p>
-            <ul class="tags"><li>R</li><li>BioMart</li><li>STRING</li><li>MySQL</li></ul>
-          </div>
-        </article>
-
-        <article class="card card--proj reveal side side--l">
-          <div class="card__media"><img src="./assets/img/fig-filaments.svg" alt="Microscopy filaments with three detections bracketed" loading="lazy" decoding="async" width="800" height="450"></div>
-          <div class="card__body">
-            <p class="feat__tag mono">First prize</p>
-            <h3 class="card__h">Spotting protein filaments in living cells</h3>
-            <p>In a hackathon my team built a tool that automatically detects short-lived protein filaments in microscopy footage of living yeast, which is tricky because the filaments flicker in and out of view. We wrapped it in a working website so others could run it on their own images. It won first prize.</p>
-            <ul class="tags"><li>Python</li><li>Image analysis</li><li>Web app</li></ul>
-            <a class="link" href="https://github.com/bhavya-24/biohack" target="_blank" rel="noopener">View code<svg class="ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></a>
-          </div>
-        </article>
-      </div>
+  <section class="pubs" id="publications" data-shape="dust" data-dim="0.4" aria-labelledby="pubs-h">
+    <div class="wrap">
+      <h2 class="h2 rv" id="pubs-h">Published and presented</h2>
+      <ol class="publist rv">
+        <li>
+          <p class="pub__kind mono">Review, 2026</p>
+          <h3 class="pub__h"><a href="https://www.tandfonline.com/doi/10.1080/17460913.2026.2627823" target="_blank" rel="noopener">Combatting antibiotic resistance: challenges and emerging therapeutic strategies</a></h3>
+          <p class="pub__meta">Future Microbiology (Taylor &amp; Francis)</p>
+        </li>
+        <li>
+          <p class="pub__kind mono">Conference, 2025</p>
+          <h3 class="pub__h">Sustainable Milk Adulterant Testing in the Field</h3>
+          <p class="pub__meta">Selected for IEEE CONNECT International Conference, Bangalore</p>
+        </li>
+        <li>
+          <p class="pub__kind mono">Abstract, 2025</p>
+          <h3 class="pub__h">LpxB enzyme in <i>Acinetobacter baumannii</i>: protein modelling, virtual screening, MD</h3>
+          <p class="pub__meta">JMI International Conference</p>
+        </li>
+        <li>
+          <p class="pub__kind mono">Abstracts, 2022 to 2024</p>
+          <h3 class="pub__h">Three further conference abstracts</h3>
+        </li>
+      </ol>
+      <a class="link rv" href="https://scholar.google.com/citations?user=6O9cEboAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar profile</a>
     </div>
   </section>
 
-  <!-- 04 / PUBLICATIONS -->
-  <section class="sec" id="publications">
-    <div class="sec__in">
-      <div class="head side side--l">
-        <h2 class="sec__h">Published &amp; presented</h2>
-      </div>
-
-      <div class="card reveal side side--l">
-        <ul class="pubs">
-          <li class="pub">
-            <p class="pub__kind mono">Review</p>
-            <div>
-              <h3 class="pub__h"><a href="https://www.tandfonline.com/doi/10.1080/17460913.2026.2627823" target="_blank" rel="noopener">Combatting antibiotic resistance: challenges and emerging therapeutic strategies<svg class="ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></a></h3>
-              <p class="pub__meta">Future Microbiology (Taylor &amp; Francis), 2026</p>
-            </div>
-          </li>
-          <li class="pub">
-            <p class="pub__kind mono">Conference</p>
-            <div>
-              <h3 class="pub__h">Sustainable Milk Adulterant Testing in the Field</h3>
-              <p class="pub__meta">Selected for IEEE CONNECT International Conference, Bangalore 2025</p>
-            </div>
-          </li>
-          <li class="pub">
-            <p class="pub__kind mono">Abstract</p>
-            <div>
-              <h3 class="pub__h">LpxB enzyme in Acinetobacter baumannii: protein modelling, virtual screening, MD</h3>
-              <p class="pub__meta">JMI International Conference 2025</p>
-            </div>
-          </li>
-          <li class="pub">
-            <p class="pub__kind mono">Abstract</p>
-            <div>
-              <h3 class="pub__h">Three further conference abstracts</h3>
-              <p class="pub__meta">2022 to 2024</p>
-            </div>
-          </li>
-        </ul>
-        <a class="link" href="https://scholar.google.com/citations?user=6O9cEboAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar profile<svg class="ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></a>
-      </div>
-    </div>
-  </section>
-
-  <!-- 05 / EXPERIENCE & EDUCATION -->
-  <section class="sec" id="experience">
-    <div class="sec__in">
-      <div class="head side side--r">
-        <h2 class="sec__h">Experience &amp; education</h2>
-      </div>
-
-      <div class="card reveal side side--r">
-        <div class="cols">
-          <div class="col">
-            <h3 class="col__h mono">Experience</h3>
-            <ul class="tl">
-              <li class="tl__i">
-                <p class="tl__when mono">May to Aug 2026</p>
-                <h4 class="tl__what">Summer Research Intern, The Roslin Institute</h4>
-                <p class="tl__p">MSc dissertation research in long-read cattle genomics on the university HPC, working with the experimental scientists who generated the data.</p>
-              </li>
-              <li class="tl__i">
-                <p class="tl__when mono">May to Jul 2024</p>
-                <h4 class="tl__what">Summer Research Intern, Structural Biology Lab, Sharda University</h4>
-                <p class="tl__p">Structural bioinformatics: homology modelling, docking, GROMACS MD; Python/R automation of virtual high-throughput screening.</p>
-              </li>
-              <li class="tl__i">
-                <p class="tl__when mono">Sep 2023 to Sep 2024</p>
-                <h4 class="tl__what">Chanakya UG Research Fellow, IIT Roorkee</h4>
-                <p class="tl__p">Co-developed a field milk-adulteration sensor with electronics engineers, and designed and ran the assays that validated its readings.</p>
-              </li>
-              <li class="tl__i">
-                <p class="tl__when mono">2022 to 2023</p>
-                <h4 class="tl__what">Research Intern, BioSetup &amp; District Hospital (ASMC) Pilibhit</h4>
-                <p class="tl__p">Genomics/biostatistics, molecular docking; pathology-lab routines; BSL-2 (COVID-19) testing.</p>
-              </li>
-            </ul>
-          </div>
-
-          <div class="col">
-            <h3 class="col__h mono">Education</h3>
-            <ul class="tl">
-              <li class="tl__i">
-                <p class="tl__when mono">2025 to 2026</p>
-                <h4 class="tl__what">MSc Bioinformatics, University of Edinburgh</h4>
-                <p class="tl__p">Awarded with Merit. 1st Prize, PRIMED Bio-hackathon; Digital Skills Specialist Edinburgh Award. Core: genome assembly, RNA-seq, comparative &amp; evolutionary genomics, NGS, databases, R/stats.</p>
-              </li>
-              <li class="tl__i">
-                <p class="tl__when mono">2021 to 2025</p>
-                <h4 class="tl__what">B.Tech Biotechnology, Sharda University</h4>
-                <p class="tl__p">CGPA 8.02 / 10. IIT Roorkee R&amp;D (Chanakya UG) Fellowship. Certifications: Google, IIT Madras/Guwahati/Roorkee/Kharagpur.</p>
-              </li>
-            </ul>
-          </div>
+  <section class="contact" id="contact" data-shape="dna" aria-labelledby="contact-h">
+    <div class="wrap">
+      <div class="contact__copy rv">
+        <h2 class="contact__h" id="contact-h">Happy to talk genomics, pipelines and data.</h2>
+        <p class="lede">Based in the UK, with the right to work here until December 2028. Email is the quickest way to reach me.</p>
+        <div class="btns">
+          <a class="btn btn--solid" href="mailto:bhavyakaushal24@gmail.com">Email me</a>
+          <a class="btn btn--ghost" href="https://github.com/bhavya-24" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn btn--ghost" href="https://linkedin.com/in/bhavyakaushal" target="_blank" rel="noopener">LinkedIn</a>
         </div>
-
-        <div class="lead">
-          <h3 class="col__h mono">Leadership &amp; outreach</h3>
-          <p class="tl__p">Design Lead, Google Developer Student Club: led a team of 5 and a 600-student Google Crowdsource campaign. Organising Committee, Kotlin Conference 2023. Drafting Team Lead, TechBiome.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 06 / GET IN TOUCH -->
-  <section class="sec sec--contact" id="contact">
-    <div class="sec__in">
-      <div class="head side side--l">
-        <p class="num mono">Get in touch</p>
-        <h2 class="sec__h">Happy to talk genomics, pipelines and data.</h2>
-        <p class="sec__lede">Based in the UK and open to work anywhere. Email is the quickest way to reach me.</p>
-      </div>
-
-      <div class="home__links reveal side side--l">
-        <a class="btn btn--solid" href="mailto:bhavyakaushal24@gmail.com">Email me</a>
-        <a class="btn btn--ghost" href="https://github.com/bhavya-24" target="_blank" rel="noopener">
-          <svg class="ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M208.31,75.68A59.78,59.78,0,0,0,202.93,28,8,8,0,0,0,196,24a59.75,59.75,0,0,0-48,24H124A59.75,59.75,0,0,0,76,24a8,8,0,0,0-6.93,4,59.78,59.78,0,0,0-5.38,47.68A58.14,58.14,0,0,0,56,104v8a56.06,56.06,0,0,0,48.44,55.47A39.8,39.8,0,0,0,96,192v8H72a24,24,0,0,1-24-24A40,40,0,0,0,8,136a8,8,0,0,0,0,16,24,24,0,0,1,24,24,40,40,0,0,0,40,40H96v16a8,8,0,0,0,16,0V192a24,24,0,0,1,48,0v40a8,8,0,0,0,16,0V192a39.8,39.8,0,0,0-8.44-24.53A56.06,56.06,0,0,0,216,112v-8A58.14,58.14,0,0,0,208.31,75.68ZM200,112a40,40,0,0,1-40,40H112a40,40,0,0,1-40-40v-8a41.74,41.74,0,0,1,6.9-22.48A8,8,0,0,0,80,73.83a43.81,43.81,0,0,1,.79-33.58,43.88,43.88,0,0,1,32.32,20.06A8,8,0,0,0,119.82,64h32.35a8,8,0,0,0,6.74-3.69,43.87,43.87,0,0,1,32.32-20.06A43.81,43.81,0,0,1,192,73.83a8.09,8.09,0,0,0,1,7.65A41.72,41.72,0,0,1,200,104Z"/></svg>
-          GitHub
-        </a>
-        <a class="btn btn--ghost" href="https://linkedin.com/in/bhavyakaushal" target="_blank" rel="noopener">
-          <svg class="ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M216,24H40A16,16,0,0,0,24,40V216a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V40A16,16,0,0,0,216,24Zm0,192H40V40H216V216ZM96,112v64a8,8,0,0,1-16,0V112a8,8,0,0,1,16,0Zm88,28v36a8,8,0,0,1-16,0V140a20,20,0,0,0-40,0v36a8,8,0,0,1-16,0V112a8,8,0,0,1,15.79-1.78A36,36,0,0,1,184,140ZM100,84A12,12,0,1,1,88,72,12,12,0,0,1,100,84Z"/></svg>
-          LinkedIn
-        </a>
       </div>
     </div>
   </section>
 </main>
 
 <footer class="foot">
-  <div class="foot__in">
+  <div class="wrap foot__in">
     <p>Bhavya Kaushal</p>
-    <p class="mono">&copy; 2026 · bhavyakaushal24@gmail.com</p>
+    <p>Particle shapes written from scratch in Three.js</p>
   </div>
 </footer>
 
-</div>
-</div>
-
 <script src="./assets/js/vendor/gsap.min.js"></script>
 <script src="./assets/js/vendor/ScrollTrigger.min.js"></script>
-<script src="./assets/js/vendor/ScrollSmoother.min.js"></script>
-<script src="./assets/js/vendor/SplitText.min.js"></script>
-<script src="./assets/js/main.js"></script>
+<script type="module" src="./assets/js/journey.js"></script>
 </body>
 </html>

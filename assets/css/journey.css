@@ -1,0 +1,317 @@
+/* ============================================================
+   Bhavya Kaushal - journey portfolio
+
+   Design read: a personal journey portfolio for PIs and
+   recruiters, told in a dark scientific particle language, built
+   with native HTML, Three.js points and GSAP ScrollTrigger.
+   Dials: variance 7, motion 8, density 3.
+
+   One theme (dark). One accent (amber). One radius system:
+   surfaces 6px, interactive elements full pill.
+   ============================================================ */
+
+@font-face { font-family: 'Geist'; src: url('../fonts/geist.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'Geist Mono'; src: url('../fonts/geist-mono.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'Space Grotesk'; src: url('../fonts/space-grotesk.woff2') format('woff2'); font-weight: 300 700; font-display: swap; }
+
+:root {
+  --bg: #070a0e;
+  --panel: rgba(9, 13, 19, 0.66);
+  --panel-solid: rgba(9, 13, 19, 0.86);
+  --line: rgba(150, 178, 210, 0.14);
+  --line-2: rgba(150, 178, 210, 0.3);
+  --ink: #e9eef6;
+  --ink-2: #b0bccb;
+  --ink-3: #7f8da0;
+  --accent: #e3a857;
+  --accent-2: #f0bd77;
+  --accent-ink: #0c1015;
+
+  --font-display: 'Space Grotesk', 'Geist', system-ui, sans-serif;
+  --font-sans: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, Menlo, monospace;
+
+  --r: 6px;
+  --gut: clamp(20px, 4vw, 56px);
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: clamp(0.98rem, 0.95rem + 0.16vw, 1.06rem);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+h1, h2, h3 { margin: 0; font-family: var(--font-display); font-weight: 400; letter-spacing: -0.025em; line-height: 1.1; }
+p { margin: 0; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+img { max-width: 100%; height: auto; display: block; }
+a { color: inherit; }
+.mono { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; }
+::selection { background: var(--accent); color: var(--accent-ink); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+
+.skip {
+  position: fixed; top: 8px; left: 8px; z-index: 50;
+  padding: 10px 18px; border-radius: 999px;
+  background: var(--accent); color: var(--accent-ink);
+  transform: translateY(-160%); transition: transform 0.2s var(--ease);
+}
+.skip:focus-visible { transform: none; }
+
+/* ---------- The particle canvas ---------- */
+
+#gl {
+  position: fixed; inset: 0; z-index: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  opacity: 0; transition: opacity 1.2s var(--ease);
+}
+#gl.is-on { opacity: 1; }
+/* Without WebGL the page is still complete: a quiet glow stands in. */
+.no-gl body {
+  background:
+    radial-gradient(60% 50% at 75% 45%, rgba(111, 143, 188, 0.18), transparent 70%),
+    radial-gradient(40% 40% at 80% 60%, rgba(227, 168, 87, 0.1), transparent 70%),
+    var(--bg);
+  background-attachment: fixed;
+}
+
+main, .foot, .top { position: relative; z-index: 1; }
+.wrap { width: min(1320px, 100%); margin-inline: auto; padding-inline: var(--gut); }
+
+/* ---------- Header ---------- */
+
+.top {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 20;
+  height: 64px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding-inline: var(--gut);
+  background: rgba(7, 10, 14, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(150, 178, 210, 0.08);
+}
+.top__name { font-family: var(--font-display); text-decoration: none; font-size: 1rem; letter-spacing: -0.01em; }
+.top__nav { display: flex; gap: clamp(14px, 2.4vw, 30px); }
+.top__nav a { text-decoration: none; color: var(--ink-2); font-size: 0.9rem; transition: color 0.25s var(--ease); }
+.top__nav a:hover { color: var(--accent); }
+
+/* ---------- Shared pieces ---------- */
+
+.btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 13px 26px; border-radius: 999px;
+  text-decoration: none; font-size: 0.94rem; line-height: 1; white-space: nowrap;
+  border: 1px solid transparent;
+  transition: transform 0.18s var(--ease), background 0.25s var(--ease), border-color 0.25s var(--ease);
+}
+.btn:active { transform: translateY(1px) scale(0.985); }
+.btn--solid { background: var(--accent); color: var(--accent-ink); font-weight: 500; }
+.btn--solid:hover { background: var(--accent-2); }
+.btn--ghost { border-color: var(--line-2); background: rgba(9, 13, 19, 0.4); }
+.btn--ghost:hover { border-color: var(--ink-2); }
+
+.link {
+  display: inline-block; margin-top: 16px;
+  font-size: 0.88rem; color: var(--ink-2); text-decoration: none;
+  border-bottom: 1px solid var(--line-2); padding-bottom: 2px;
+  transition: color 0.25s var(--ease), border-color 0.25s var(--ease);
+}
+.link:hover { color: var(--accent); border-color: var(--accent); }
+
+.tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 16px; }
+.tags li {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.04em;
+  color: var(--ink-2); padding: 5px 11px;
+  border: 1px solid var(--line); border-radius: 999px; white-space: nowrap;
+}
+
+.h2 { font-size: clamp(1.9rem, 3.6vw, 3rem); max-width: 20ch; }
+.lede { margin-top: 16px; color: var(--ink-2); max-width: 52ch; }
+.kicker { color: var(--accent); }
+
+/* Text that sits straight on the particles gets a soft dark halo. */
+.hero__copy, .journey__head, .contact__copy, .h2 {
+  text-shadow: 0 2px 24px rgba(7, 10, 14, 0.95), 0 0 8px rgba(7, 10, 14, 0.8);
+}
+
+/* ---------- Hero ---------- */
+
+.hero { min-height: 100dvh; display: flex; align-items: center; padding-top: 64px; }
+.hero__copy { max-width: 36rem; }
+.hero__name {
+  margin-top: 18px;
+  font-size: clamp(3rem, 7.4vw, 6.2rem);
+  letter-spacing: -0.045em; line-height: 0.98;
+}
+.hero__name .line { display: inline-block; overflow: hidden; padding-bottom: 0.06em; vertical-align: top; }
+.hero__name .w { display: inline-block; }
+.hero__sub { margin-top: 24px; max-width: 34ch; color: var(--ink-2); font-size: clamp(1.02rem, 1.2vw, 1.18rem); }
+
+/* ---------- Journey ---------- */
+
+.journey { padding-top: clamp(60px, 10vw, 140px); }
+.journey__head { max-width: 40rem; }
+
+.chapter {
+  min-height: 100dvh;
+  display: flex; align-items: center;
+}
+.chapter__card {
+  width: min(100%, 31rem);
+  padding: clamp(24px, 2.6vw, 38px);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  backdrop-filter: blur(14px) saturate(115%);
+  -webkit-backdrop-filter: blur(14px) saturate(115%);
+}
+.chapter__when { color: var(--accent); }
+.chapter__h { margin-top: 12px; font-size: clamp(1.45rem, 2.3vw, 2rem); }
+.chapter__card p + p { margin-top: 14px; }
+.chapter__card > p:not(.chapter__when):not(.chapter__shape) { margin-top: 14px; color: var(--ink-2); }
+.chapter__shape {
+  padding-top: 14px; border-top: 1px solid var(--line);
+  font-size: 0.84rem; color: var(--ink-3);
+}
+
+/* The year that rides along with the journey. Fixed bottom left,
+   below the chapter cards, with a meter that fills as you go. */
+.yearmark {
+  position: fixed; left: var(--gut); bottom: clamp(18px, 4vh, 40px); z-index: 10;
+  display: flex; align-items: flex-end; gap: 16px;
+  opacity: 0; transition: opacity 0.6s var(--ease);
+  pointer-events: none;
+}
+.yearmark.is-on { opacity: 1; }
+.yearmark__track { width: 2px; height: 64px; background: var(--line); position: relative; overflow: hidden; }
+.yearmark__fill {
+  position: absolute; inset: 0; background: var(--accent);
+  transform: scaleY(0); transform-origin: 50% 0;
+  transition: transform 0.6s var(--ease);
+}
+.yearmark__clip { display: block; overflow: hidden; line-height: 1; }
+.yearmark__v {
+  display: block;
+  font-family: var(--font-display); font-size: clamp(2.4rem, 4.5vw, 4rem);
+  letter-spacing: -0.04em; color: rgba(233, 238, 246, 0.82);
+}
+
+/* ---------- Work ---------- */
+
+.work { padding-block: clamp(90px, 12vw, 170px) clamp(40px, 6vw, 80px); }
+.bento {
+  margin-top: clamp(30px, 4vw, 52px);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.tile {
+  display: flex; flex-direction: column;
+  background: var(--panel-solid);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  overflow: hidden;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: border-color 0.3s var(--ease), transform 0.4s var(--ease);
+}
+.tile:hover { border-color: var(--line-2); transform: translateY(-3px); }
+.tile--feat { grid-column: span 2; grid-row: span 2; }
+.tile--wide { grid-column: span 2; flex-direction: row; }
+.tile--tint-a { background: linear-gradient(150deg, rgba(227, 168, 87, 0.14), rgba(9, 13, 19, 0.88) 60%); }
+.tile--tint-b { background: linear-gradient(150deg, rgba(95, 191, 168, 0.13), rgba(9, 13, 19, 0.88) 60%); }
+.tile__media { aspect-ratio: 16 / 9; background: #080c12; overflow: hidden; }
+.tile__media img { width: 100%; height: 100%; object-fit: cover; }
+.tile__media--art { aspect-ratio: 16 / 6; display: grid; place-items: center; }
+/* The cattle drawing is black on white: invert and screen it so it
+   sits on the dark page as light line work. */
+.tile__media--art img { width: 70%; height: 88%; object-fit: contain; filter: invert(1); mix-blend-mode: screen; opacity: 0.9; }
+.tile__media--side { aspect-ratio: auto; flex: 0 0 42%; }
+.tile__body { padding: clamp(20px, 2vw, 28px); display: flex; flex-direction: column; flex: 1; }
+.tile__body p:not(.tile__tag) { margin-top: 12px; color: var(--ink-2); font-size: 0.93rem; }
+.tile__tag { color: var(--accent); margin-bottom: 10px; }
+.tile__h { font-size: clamp(1.08rem, 1.5vw, 1.3rem); }
+.tile--feat .tile__h { font-size: clamp(1.4rem, 2.2vw, 1.9rem); }
+.tile .link { margin-top: auto; padding-top: 16px; align-self: flex-start; border-bottom: 0; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--line-2); }
+
+/* ---------- Skills ---------- */
+
+.skills { padding-block: clamp(60px, 9vw, 120px); }
+.skillgrid {
+  margin-top: clamp(26px, 3vw, 40px);
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 34px 48px;
+  max-width: 980px;
+}
+.skill__h { font-size: 1rem; font-weight: 500; color: var(--ink); }
+
+/* ---------- Publications ---------- */
+
+.pubs { padding-block: clamp(60px, 9vw, 120px); }
+.publist { margin-top: clamp(26px, 3vw, 40px); max-width: 820px; display: grid; gap: 26px; }
+.publist li { padding-left: 20px; border-left: 2px solid var(--line); }
+.publist li:first-child { border-left-color: var(--accent); }
+.pub__kind { color: var(--ink-3); }
+.pub__h { margin-top: 6px; font-family: var(--font-sans); font-size: 1.05rem; font-weight: 500; letter-spacing: -0.01em; line-height: 1.4; }
+.pub__h a { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--line-2); }
+.pub__h a:hover { color: var(--accent); }
+.pub__meta { margin-top: 4px; color: var(--ink-3); font-size: 0.9rem; }
+
+/* ---------- Contact ---------- */
+
+.contact { min-height: 100dvh; display: flex; align-items: center; }
+.contact__copy { max-width: 34rem; }
+.contact__h { font-size: clamp(2.2rem, 4.6vw, 3.8rem); }
+
+.foot { border-top: 1px solid var(--line); padding-block: 24px; background: rgba(7, 10, 14, 0.7); }
+.foot__in { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; color: var(--ink-3); font-size: 0.86rem; }
+
+/* ---------- Reveal ---------- */
+
+.js-anim .rv { opacity: 0; }
+
+/* ---------- Narrow screens ---------- */
+
+@media (max-width: 1023px) {
+  .bento { grid-template-columns: repeat(2, 1fr); }
+  .tile--feat { grid-column: span 2; grid-row: auto; }
+  .tile--wide { grid-column: span 2; }
+}
+
+@media (max-width: 899px) {
+  /* The shape floats in the upper half; text sits low with a
+     stronger panel so it always reads over the particles. */
+  .hero { align-items: flex-end; padding-bottom: 12vh; }
+  .chapter { align-items: flex-end; padding-bottom: 9vh; }
+  .chapter__card { background: rgba(9, 13, 19, 0.8); }
+  .contact { align-items: flex-end; padding-bottom: 12vh; }
+  .yearmark { display: none; }
+  .top__name { display: none; }
+  .top { justify-content: center; }
+}
+
+@media (max-width: 640px) {
+  .bento { grid-template-columns: 1fr; }
+  .tile--feat, .tile--wide { grid-column: auto; }
+  .tile--wide { flex-direction: column; }
+  .tile__media--side { aspect-ratio: 16 / 9; flex: none; }
+  .skillgrid { grid-template-columns: 1fr; }
+  .top__nav { gap: 18px; }
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0.001ms !important; animation-duration: 0.001ms !important; }
+  .tile:hover { transform: none; }
+}

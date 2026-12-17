@@ -29,6 +29,12 @@ morphs into that shape.
 - `assets/js/journey.js` runs the engine. The morph happens in the vertex shader; the CPU only rewrites the
   start and end buffers when a new morph begins, starting from wherever the particles are mid-flight.
   `data-dim` on a section sets how bright the cloud is behind it.
+- Once a shape has formed it moves. Each particle carries a part id (leg, wing, flagellum and so on), and the
+  vertex shader animates those parts: the cow walks, the fly beats its wings, the milk drop falls and splashes,
+  reads flow along the pangenome. The fly, the bacterium and the virus also travel round the screen.
+- Behind the shapes a faint field of particles drifts and streams past as you scroll, tinted warm for the years
+  in India and cool for Scotland.
+- Work is a stack of sticky cards; each one shrinks and darkens as the next slides over it.
 - `assets/css/journey.css` holds all styling.
 
 Three.js r160 is vendored at `assets/js/vendor/three.module.min.js`; GSAP and ScrollTrigger sit beside it.

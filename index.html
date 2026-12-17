@@ -153,75 +153,133 @@
     </div>
   </section>
 
-  <section class="work" id="work" data-shape="dust" data-dim="0.45" aria-labelledby="work-h">
+  <section class="work" id="work" data-shape="dust" data-dim="0.35" aria-labelledby="work-h">
     <div class="wrap">
       <h2 class="h2 rv" id="work-h">Selected work</h2>
 
-      <div class="bento">
-        <article class="tile tile--feat rv">
-          <div class="tile__media tile__media--art"><img src="./assets/img/cattle.webp" alt="Line drawing of two Highland cattle" loading="lazy" decoding="async" width="1000" height="876"></div>
-          <div class="tile__body">
-            <p class="tile__tag mono">MSc dissertation, Roslin Institute</p>
-            <h3 class="tile__h">Building a cattle genome to find an inherited infertility</h3>
-            <p>A scripted HPC pipeline took Oxford Nanopore and Illumina reads through QC, assembly and polishing of a 3.17 Gb genome (contig N50 4.9 Mb), then placed it in a multi-breed pangenome graph. I genotyped SNPs and structural variants across affected and control animals and ranked candidates for a recessive infertility. Breed and candidate details stay out until the work is published.</p>
-            <ul class="tags"><li>ONT</li><li>Illumina</li><li>Hifiasm</li><li>Pangenome graphs</li><li>SV calling</li><li>HPC</li></ul>
+      <div class="stack">
+        <article class="scard" style="--i:0; --tint:227,168,87">
+          <div class="scard__in">
+            <div class="scard__text">
+              <p class="scard__meta mono">MSc dissertation, Roslin Institute, 2026</p>
+              <h3 class="scard__h">Building a cattle genome to find an inherited infertility</h3>
+              <p class="scard__p">Oxford Nanopore and Illumina reads through QC, assembly and polishing on the Edinburgh HPC, then into a multi-breed pangenome graph to rank SNPs and structural variants for a recessive infertility.</p>
+              <ul class="tags"><li>ONT</li><li>Hifiasm</li><li>Pangenome graphs</li><li>SV calling</li><li>HPC</li></ul>
+            </div>
+            <div class="scard__vis">
+              <div class="scard__fig scard__fig--art"><img src="./assets/img/cattle.webp" alt="Line drawing of two Highland cattle" loading="lazy" decoding="async"></div>
+              <p class="scard__stat">3.17 <span>Gb</span></p>
+              <p class="scard__label">genome assembled, contig N50 4.9 Mb</p>
+            </div>
           </div>
         </article>
-
-        <article class="tile rv">
-          <div class="tile__media"><img src="./assets/img/fig-verification.svg" alt="Eight observed values each matched to an expected value, with one extra value flagged" loading="lazy" decoding="async" width="800" height="450"></div>
-          <div class="tile__body">
-            <h3 class="tile__h">Checking a Nanopore workflow before trusting it</h3>
-            <p>Hand-calculated expected counts, then ran Oxford Nanopore's unmodified wf-aav-qc component. 8 of 8 contract checks and 28 tests pass in CI. Found an input that reports 101.06% mapped and still exits successfully.</p>
-            <a class="link" href="https://github.com/bhavya-24/epi2me-aav-verification" target="_blank" rel="noopener">View code</a>
+        <article class="scard" style="--i:1; --tint:95,191,168">
+          <div class="scard__in">
+            <div class="scard__text">
+              <p class="scard__meta mono">Independent, 2026</p>
+              <h3 class="scard__h">Checking a Nanopore workflow before trusting it</h3>
+              <p class="scard__p">Requirements and expected counts written by hand before running Oxford Nanopore's unmodified wf-aav-qc component. Found an input that reports 101.06% mapped and still exits successfully.</p>
+              <ul class="tags"><li>Python</li><li>pandas</li><li>SeqKit</li><li>GitHub Actions</li></ul>
+              <a class="link" href="https://github.com/bhavya-24/epi2me-aav-verification" target="_blank" rel="noopener">View code</a>
+            </div>
+            <div class="scard__vis">
+              <div class="scard__fig"><img src="./assets/img/fig-verification.svg" alt="Observed values matched to expected values, one extra value flagged" loading="lazy" decoding="async"></div>
+              <p class="scard__stat">8/8</p>
+              <p class="scard__label">contract checks pass, plus 28 automated tests</p>
+            </div>
           </div>
         </article>
-
-        <article class="tile rv">
-          <div class="tile__media"><img src="./assets/img/fig-expression.svg" alt="Volcano plot of differential expression, significant genes highlighted" loading="lazy" decoding="async" width="800" height="450"></div>
-          <div class="tile__body">
-            <h3 class="tile__h">What breaks in an Isl1-mutant embryo</h3>
-            <p>Bulk RNA-seq on a published mouse dataset. Hypoxia, EMT and angiogenesis pathways shifted, which fits the placental blood-vessel defects reported for this gene.</p>
-            <a class="link" href="https://github.com/bhavya-24/isl1-allantois-rnaseq" target="_blank" rel="noopener">View code</a>
+        <article class="scard" style="--i:2; --tint:212,131,124">
+          <div class="scard__in">
+            <div class="scard__text">
+              <p class="scard__meta mono">MSc coursework</p>
+              <h3 class="scard__h">What breaks in an Isl1-mutant embryo</h3>
+              <p class="scard__p">Bulk RNA-seq on a published mouse dataset. Hypoxia, EMT and angiogenesis pathways shifted, which fits the placental blood-vessel defects reported for this gene.</p>
+              <ul class="tags"><li>STAR</li><li>DESeq2</li><li>fgsea</li><li>R</li></ul>
+              <a class="link" href="https://github.com/bhavya-24/isl1-allantois-rnaseq" target="_blank" rel="noopener">View code</a>
+            </div>
+            <div class="scard__vis">
+              <div class="scard__fig"><img src="./assets/img/fig-expression.svg" alt="Volcano plot of differential expression" loading="lazy" decoding="async"></div>
+              <p class="scard__stat">E8.25</p>
+              <p class="scard__label">mouse allantois, wild type against Isl1 mutant</p>
+            </div>
           </div>
         </article>
-
-        <article class="tile tile--tint-a rv">
-          <div class="tile__body">
-            <p class="tile__tag mono">First prize</p>
-            <h3 class="tile__h">Spotting protein filaments in living cells</h3>
-            <p>A team hackathon tool that segments yeast cells with Cellpose and tracks short-lived filaments in microscopy footage, wrapped in a browser dashboard.</p>
-            <a class="link" href="https://github.com/bhavya-24/biohack" target="_blank" rel="noopener">View code</a>
+        <article class="scard" style="--i:3; --tint:230,197,106">
+          <div class="scard__in">
+            <div class="scard__text">
+              <p class="scard__meta mono">PRIMED Bio-hackathon, 2026</p>
+              <h3 class="scard__h">Spotting protein filaments in living cells</h3>
+              <p class="scard__p">A team tool that segments yeast cells with Cellpose and tracks short-lived filaments in microscopy footage, wrapped in a browser dashboard so biologists can run it without setup.</p>
+              <ul class="tags"><li>Python</li><li>Cellpose</li><li>Image analysis</li><li>Web app</li></ul>
+              <a class="link" href="https://github.com/bhavya-24/biohack" target="_blank" rel="noopener">View code</a>
+            </div>
+            <div class="scard__vis">
+              <div class="scard__fig"><img src="./assets/img/fig-filaments.svg" alt="Microscopy filaments with three detections bracketed" loading="lazy" decoding="async"></div>
+              <p class="scard__stat">1st <span>prize</span></p>
+              <p class="scard__label">academic track, PRIMED Bio-hackathon</p>
+            </div>
           </div>
         </article>
-
-        <article class="tile rv">
-          <div class="tile__body">
-            <h3 class="tile__h">A sequence-alignment toolkit that doesn't fall over</h3>
-            <p>One clean command-line interface over BLAST-style search and Smith-Waterman, with input validation and a 32-test suite. Code review found five real bugs, fixed and documented.</p>
-            <a class="link" href="https://github.com/bhavya-24/Sequence_Alignment_Toolkit" target="_blank" rel="noopener">View code</a>
+        <article class="scard" style="--i:4; --tint:111,143,188">
+          <div class="scard__in">
+            <div class="scard__text">
+              <p class="scard__meta mono">MSc coursework</p>
+              <h3 class="scard__h">A sequence-alignment toolkit that doesn't fall over</h3>
+              <p class="scard__p">One command-line interface over BLAST-style search and Smith-Waterman, with input validation and configurable scoring. Code review turned up five real bugs, fixed and documented.</p>
+              <ul class="tags"><li>Python</li><li>argparse</li><li>unittest</li></ul>
+              <a class="link" href="https://github.com/bhavya-24/Sequence_Alignment_Toolkit" target="_blank" rel="noopener">View code</a>
+            </div>
+            <div class="scard__vis">
+              <div class="scard__fig"><img src="./assets/img/fig-alignment.svg" alt="Dot plot of local alignments along the diagonal" loading="lazy" decoding="async"></div>
+              <p class="scard__stat">32 <span>tests</span></p>
+              <p class="scard__label">in the suite, five bugs found and fixed</p>
+            </div>
           </div>
         </article>
-
-        <article class="tile tile--tint-b rv">
-          <div class="tile__body">
-            <h3 class="tile__h">Two questions about deep evolutionary history</h3>
-            <p>Where horseshoe crabs sit among arachnids, tested under many models, and which cyanobacteria fix nitrogen, predicted from gene presence. 81% of predictions matched documented roles.</p>
+        <article class="scard" style="--i:5; --tint:157,143,216">
+          <div class="scard__in">
+            <div class="scard__text">
+              <p class="scard__meta mono">MSc coursework</p>
+              <h3 class="scard__h">Two questions about deep evolutionary history</h3>
+              <p class="scard__p">Where horseshoe crabs sit among arachnids, tested under many models, and which cyanobacteria fix nitrogen, predicted from which genes each genome carries.</p>
+              <ul class="tags"><li>MAFFT</li><li>IQ-TREE 2</li><li>OrthoFinder</li><li>DIAMOND</li></ul>
+            </div>
+            <div class="scard__vis">
+              <div class="scard__fig"><img src="./assets/img/fig-phylogeny.svg" alt="Cladogram with one clade highlighted" loading="lazy" decoding="async"></div>
+              <p class="scard__stat">81%</p>
+              <p class="scard__label">of predictions matched documented roles</p>
+            </div>
           </div>
         </article>
-
-        <article class="tile rv">
-          <div class="tile__body">
-            <h3 class="tile__h">Can one willow genome stand in for its relatives?</h3>
-            <p>Two assembly approaches compared on Darwin Tree of Life data. Cross-species reads mapped with only a 5% drop, so one reference can serve a group of willows.</p>
+        <article class="scard" style="--i:6; --tint:121,195,143">
+          <div class="scard__in">
+            <div class="scard__text">
+              <p class="scard__meta mono">MSc coursework</p>
+              <h3 class="scard__h">Can one willow genome stand in for its relatives?</h3>
+              <p class="scard__p">Two assembly approaches compared on Darwin Tree of Life data for a rare Scottish montane willow, then reads from related willows mapped back to the winner.</p>
+              <ul class="tags"><li>Hifiasm</li><li>Miniasm</li><li>bwa-mem2</li><li>IGV</li></ul>
+            </div>
+            <div class="scard__vis">
+              <div class="scard__fig"><img src="./assets/img/fig-assembly.svg" alt="A fragmented assembly above a contiguous one" loading="lazy" decoding="async"></div>
+              <p class="scard__stat">5%</p>
+              <p class="scard__label">drop in mapping across species</p>
+            </div>
           </div>
         </article>
-
-        <article class="tile tile--wide rv">
-          <div class="tile__media tile__media--side"><img src="./assets/img/fig-databases.svg" alt="Three database sources converging into a single combined record" loading="lazy" decoding="async" width="800" height="450"></div>
-          <div class="tile__body">
-            <h3 class="tile__h">Pulling three databases into one answer</h3>
-            <p>Queried Ensembl BioMart, STRING and GEO for a set of mouse genes, scored functional similarity, and stored the result in a relational database. Also built MINT, an R Shiny app, for the Digital Skills Specialist Edinburgh Award.</p>
+        <article class="scard" style="--i:7; --tint:169,194,230">
+          <div class="scard__in">
+            <div class="scard__text">
+              <p class="scard__meta mono">MSc coursework</p>
+              <h3 class="scard__h">Pulling three databases into one answer</h3>
+              <p class="scard__p">Queried Ensembl BioMart, STRING and GEO for a set of mouse genes, scored functional similarity and stored the result in a relational database. Also built MINT, an R Shiny app, for the Digital Skills Specialist Edinburgh Award.</p>
+              <ul class="tags"><li>R</li><li>BioMart</li><li>STRING</li><li>MySQL</li><li>R Shiny</li></ul>
+            </div>
+            <div class="scard__vis">
+              <div class="scard__fig"><img src="./assets/img/fig-databases.svg" alt="Three database sources converging into one record" loading="lazy" decoding="async"></div>
+              <p class="scard__stat">3 <span>databases</span></p>
+              <p class="scard__label">queried together and merged into one schema</p>
+            </div>
           </div>
         </article>
       </div>

@@ -97,14 +97,20 @@ function build(N, seed, parts) {
   const r = rng(seed);
   const pos = new Float32Array(N * 3);
   const col = new Float32Array(N * 3);
+  /* Part id per particle, so the shader knows which particles are a
+     leg, a wing or a flagellum and can move them. A part function may
+     return its own id as a third value; otherwise it is the part's
+     index in the list. */
+  const part = new Float32Array(N);
   const total = parts.reduce((s, p) => s + p.w, 0);
   let i = 0;
-  parts.forEach((part, k) => {
-    const n = k === parts.length - 1 ? N - i : Math.round(N * part.w / total);
+  parts.forEach((pt, k) => {
+    const n = k === parts.length - 1 ? N - i : Math.round(N * pt.w / total);
     for (let j = 0; j < n && i < N; j++, i++) {
-      const out = part.f(r, j / Math.max(1, n - 1));
+      const out = pt.f(r, j / Math.max(1, n - 1));
       pos[i * 3] = out[0][0]; pos[i * 3 + 1] = out[0][1]; pos[i * 3 + 2] = out[0][2];
       col[i * 3] = out[1][0]; col[i * 3 + 1] = out[1][1]; col[i * 3 + 2] = out[1][2];
+      part[i] = out.length > 2 ? out[2] : k;
     }
   });
   const s = rng(seed * 7 + 3);
@@ -114,8 +120,9 @@ function build(N, seed, parts) {
       let t = pos[a * 3 + q]; pos[a * 3 + q] = pos[b * 3 + q]; pos[b * 3 + q] = t;
       t = col[a * 3 + q]; col[a * 3 + q] = col[b * 3 + q]; col[b * 3 + q] = t;
     }
+    const t = part[a]; part[a] = part[b]; part[b] = t;
   }
-  return { pos, col };
+  return { pos, col, part, fit: [0, 0, 0, 1] };
 }
 
 /* Centre a shape and scale it so its furthest particle sits at
@@ -140,6 +147,9 @@ function fit(shape, radius) {
     if (d > far) far = d;
   }
   const k = radius / (far || 1);
+  /* Kept so the shader can map a particle back to the coordinates the
+     shape was designed in, where hips, hinges and pivots are known. */
+  shape.fit = [cx, cy, cz, k];
   for (let i = 0; i < n; i++) {
     p[i * 3] = (p[i * 3] - cx) * k;
     p[i * 3 + 1] = (p[i * 3 + 1] - cy) * k;
@@ -416,21 +426,22 @@ function cow(N) {
       return [ellipsoid(r, [1.8, 0.32, s * 0.46], [0.08, 0.06, 0.17], 0.05), C.ginger];
     } },
     { w: 18, f: (r) => {
-      const L = legs[Math.floor(r() * 4)];
+      const li = Math.floor(r() * 4);
+      const L = legs[li];
       const t = r();
       const w = 0.15 - t * 0.04;
       const p = jitter(r, [L[0] + gauss(r) * 0.02, -0.45 - t * 1.1, L[1]], w);
-      return [p, t > 0.92 ? C.dim : fur(r)];
+      return [p, t > 0.92 ? C.dim : fur(r), 20 + li];
     } },
     { w: 3, f: (r) => {
       const t = r();
       const p = bez([-1.5, 0.35, 0], [-1.72, 0.1, 0], [-1.62, -0.85, 0], t);
-      return [jitter(r, p, t > 0.85 ? 0.12 : 0.04), C.rust];
+      return [jitter(r, p, t > 0.85 ? 0.12 : 0.04), C.rust, 30];
     } },
     /* A little ground under the hooves. */
     { w: 13, f: (r) => {
       const a = r() * Math.PI * 2, d = Math.sqrt(r()) * 2.6;
-      return [[Math.cos(a) * d * 1.1, -1.6, Math.sin(a) * d * 0.6], mixc(C.green, C.dim, 0.55 + r() * 0.4)];
+      return [[Math.cos(a) * d * 1.1, -1.6, Math.sin(a) * d * 0.6], mixc(C.green, C.dim, 0.55 + r() * 0.4), 40];
     } }
   ]);
 }
@@ -460,13 +471,13 @@ function pangenome(N) {
     { w: 80, f: (r) => {
       const k = Math.floor(r() * PATHS);
       const x = r() * 6.4 - 3.2;
-      return [jitter(r, at(x, k), 0.035), hues[k]];
+      return [jitter(r, at(x, k), 0.035), hues[k], k];
     } },
     { w: 20, f: (r) => {
       /* Nodes: bright beads where paths meet. */
       const n = Math.floor(r() * 22);
       const x = -3.2 + (n / 21) * 6.4;
-      return [jitter(r, at(x, 0), 0.09), C.cream];
+      return [jitter(r, at(x, 0), 0.09), C.cream, 10];
     } }
   ]);
 }

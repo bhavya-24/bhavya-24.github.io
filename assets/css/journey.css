@@ -7,7 +7,7 @@
    Dials: variance 7, motion 8, density 3.
 
    One theme (dark). One accent (amber). One radius system:
-   surfaces 6px, interactive elements full pill.
+   surfaces 14px, interactive elements full pill.
    ============================================================ */
 
 @font-face { font-family: 'Geist'; src: url('../fonts/geist.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
@@ -31,7 +31,7 @@
   --font-sans: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'Geist Mono', ui-monospace, Menlo, monospace;
 
-  --r: 6px;
+  --r: 14px;
   --gut: clamp(20px, 4vw, 56px);
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
   color-scheme: dark;
@@ -206,43 +206,81 @@ main, .foot, .top { position: relative; z-index: 1; }
   letter-spacing: -0.04em; color: rgba(233, 238, 246, 0.82);
 }
 
-/* ---------- Work ---------- */
+/* ---------- Work: a stack of cards ----------
+   Each card is sticky a little lower than the one before, so as you
+   scroll the next card slides up and settles on the pile. JS shrinks
+   and shades the cards underneath (--shade). Minimal on purpose: one
+   line of context, a title, two sentences, one big number. */
 
-.work { padding-block: clamp(90px, 12vw, 170px) clamp(40px, 6vw, 80px); }
-.bento {
-  margin-top: clamp(30px, 4vw, 52px);
+.work { padding-block: clamp(90px, 12vw, 170px) clamp(60px, 8vw, 120px); }
+.stack { margin-top: clamp(30px, 4vw, 56px); }
+.scard {
+  position: sticky;
+  top: calc(92px + var(--i) * 12px);
+  height: min(74vh, 620px);
+  margin-bottom: 14vh;
+}
+.scard:last-child { margin-bottom: 0; }
+.scard__in {
+  --shade: 0;
+  position: relative;
+  height: 100%;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-}
-.tile {
-  display: flex; flex-direction: column;
-  background: var(--panel-solid);
-  border: 1px solid var(--line);
+  grid-template-columns: 1.15fr 0.85fr;
   border-radius: var(--r);
+  border: 1px solid var(--line);
+  background:
+    radial-gradient(90% 120% at 100% 0%, rgba(var(--tint), 0.16), transparent 60%),
+    #0a0e14;
   overflow: hidden;
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  transition: border-color 0.3s var(--ease), transform 0.4s var(--ease);
+  transform-origin: 50% 0%;
+  box-shadow: 0 -20px 60px -30px rgba(0, 0, 0, 0.9);
 }
-.tile:hover { border-color: var(--line-2); transform: translateY(-3px); }
-.tile--feat { grid-column: span 2; grid-row: span 2; }
-.tile--wide { grid-column: span 2; flex-direction: row; }
-.tile--tint-a { background: linear-gradient(150deg, rgba(227, 168, 87, 0.14), rgba(9, 13, 19, 0.88) 60%); }
-.tile--tint-b { background: linear-gradient(150deg, rgba(95, 191, 168, 0.13), rgba(9, 13, 19, 0.88) 60%); }
-.tile__media { aspect-ratio: 16 / 9; background: #080c12; overflow: hidden; }
-.tile__media img { width: 100%; height: 100%; object-fit: cover; }
-.tile__media--art { aspect-ratio: 16 / 6; display: grid; place-items: center; }
-/* The cattle drawing is black on white: invert and screen it so it
-   sits on the dark page as light line work. */
-.tile__media--art img { width: 70%; height: 88%; object-fit: contain; filter: invert(1); mix-blend-mode: screen; opacity: 0.9; }
-.tile__media--side { aspect-ratio: auto; flex: 0 0 42%; }
-.tile__body { padding: clamp(20px, 2vw, 28px); display: flex; flex-direction: column; flex: 1; }
-.tile__body p:not(.tile__tag) { margin-top: 12px; color: var(--ink-2); font-size: 0.93rem; }
-.tile__tag { color: var(--accent); margin-bottom: 10px; }
-.tile__h { font-size: clamp(1.08rem, 1.5vw, 1.3rem); }
-.tile--feat .tile__h { font-size: clamp(1.4rem, 2.2vw, 1.9rem); }
-.tile .link { margin-top: auto; padding-top: 16px; align-self: flex-start; border-bottom: 0; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--line-2); }
+/* Darkens a card as the next one covers it. */
+.scard__in::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: #05070a;
+  opacity: var(--shade);
+  pointer-events: none;
+}
+.scard__text {
+  padding: clamp(28px, 4vw, 60px);
+  display: flex; flex-direction: column; justify-content: center;
+}
+.scard__meta { color: rgb(var(--tint)); }
+.scard__h { margin-top: 16px; font-size: clamp(1.6rem, 3vw, 2.6rem); max-width: 18ch; }
+.scard__p { margin-top: 18px; color: var(--ink-2); max-width: 46ch; }
+.scard__text .tags { margin-top: 22px; }
+.scard__text .link { align-self: flex-start; margin-top: 22px; }
+
+.scard__vis {
+  position: relative;
+  border-left: 1px solid var(--line);
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding: clamp(24px, 3vw, 44px);
+}
+.scard__fig {
+  position: absolute; inset: 0 0 34% 0;
+  display: grid; place-items: center;
+  opacity: 0.75;
+}
+.scard__fig img { width: 100%; height: 100%; object-fit: cover; }
+.scard__fig--art img { width: 82%; height: 88%; object-fit: contain; filter: invert(1); mix-blend-mode: screen; }
+/* Fade the figure into the card so the number sits on calm ground. */
+.scard__fig::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(180deg, transparent 40%, #0a0e14 100%);
+}
+.scard__stat {
+  position: relative;
+  font-family: var(--font-display);
+  font-size: clamp(3.4rem, 7vw, 6.4rem);
+  line-height: 0.9; letter-spacing: -0.05em;
+  color: var(--ink);
+}
+.scard__stat span { font-size: 0.4em; letter-spacing: -0.02em; color: rgb(var(--tint)); margin-left: 4px; }
+.scard__label { position: relative; margin-top: 12px; color: var(--ink-3); font-size: 0.9rem; max-width: 30ch; }
 
 /* ---------- Skills ---------- */
 
@@ -282,9 +320,7 @@ main, .foot, .top { position: relative; z-index: 1; }
 /* ---------- Narrow screens ---------- */
 
 @media (max-width: 1023px) {
-  .bento { grid-template-columns: repeat(2, 1fr); }
-  .tile--feat { grid-column: span 2; grid-row: auto; }
-  .tile--wide { grid-column: span 2; }
+  .scard__in { grid-template-columns: 1fr 0.8fr; }
 }
 
 @media (max-width: 899px) {
@@ -300,10 +336,16 @@ main, .foot, .top { position: relative; z-index: 1; }
 }
 
 @media (max-width: 640px) {
-  .bento { grid-template-columns: 1fr; }
-  .tile--feat, .tile--wide { grid-column: auto; }
-  .tile--wide { flex-direction: column; }
-  .tile__media--side { aspect-ratio: 16 / 9; flex: none; }
+  /* Phones: number on top, text below, figure and tags dropped so
+     each card fits on screen as it stacks. */
+  .scard { top: calc(76px + var(--i) * 8px); height: auto; min-height: 68vh; margin-bottom: 10vh; }
+  .scard__in { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+  .scard__vis { order: -1; border-left: 0; border-bottom: 1px solid var(--line); padding: 22px 22px 18px; min-height: 0; }
+  .scard__fig { display: none; }
+  .scard__stat { font-size: 3.2rem; }
+  .scard__text { padding: 22px; justify-content: flex-start; }
+  .scard__text .tags { display: none; }
+  .scard__h { font-size: 1.45rem; }
   .skillgrid { grid-template-columns: 1fr; }
   .top__nav { gap: 18px; }
 }
@@ -313,5 +355,4 @@ main, .foot, .top { position: relative; z-index: 1; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: 0.001ms !important; animation-duration: 0.001ms !important; }
-  .tile:hover { transform: none; }
 }

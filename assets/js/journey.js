@@ -18,7 +18,10 @@
       Scotland.
    ============================================================ */
 
-import * as THREE from './vendor/three.module.min.js';
+import * as THREE from 'three';
+import { EffectComposer } from './vendor/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from './vendor/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from './vendor/addons/postprocessing/UnrealBloomPass.js';
 import { makeShapes } from './shapes.js';
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -28,6 +31,9 @@ const small = window.innerWidth < 900;
 const gsap = window.gsap;
 const ScrollTrigger = window.ScrollTrigger;
 if (gsap && ScrollTrigger) { gsap.registerPlugin(ScrollTrigger); }
+
+/* Strong ease-out for every entrance. */
+const EASE_OUT = 'expo.out';
 
 /* Shape name -> motion mode used by the shader. */
 const MODES = { dna: 1, cell: 2, virus: 3, milk: 4, protein: 5, bacterium: 6, tree: 7, cow: 8, pangenome: 9, fly: 10, dust: 11 };
@@ -64,6 +70,13 @@ function startEngine() {
   if (!canvas) { return null; }
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: true, powerPreference: 'high-performance' });
   if (!renderer.getContext()) { return null; }
+  /* Opaque, painted the page colour: bloom needs a solid background to
+     composite against, and it saves the browser blending the canvas. */
+  renderer.setClearColor(new THREE.Color().setRGB(7 / 255, 10 / 255, 14 / 255, THREE.LinearSRGBColorSpace), 1);
+  /* Colours here are already screen colours. Tell three.js not to
+     convert them on the way out (the bloom pass's final copy to the
+     screen would otherwise brighten everything to grey). */
+  renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
 
   const N = small ? 15000 : 32000;
   const shapes = makeShapes(N);
@@ -373,6 +386,48 @@ function startEngine() {
   const tintA = new THREE.Color('#e3a857');
   const tintB = new THREE.Color('#6f8fbc');
 
+  /* ---------- Glow ----------
+     A bloom pass makes the dense parts of each shape glow, the way
+     light scatters in a lens. Desktop only: it is several full-screen
+     passes, too much fill rate for most phones. */
+
+  let composer = null;
+  let bloom = null;
+  if (!small) {
+    composer = new EffectComposer(renderer);
+    composer.addPass(new RenderPass(scene, camera));
+    /* No colour-space output pass: the particle colours are already
+       written as screen colours, and converting them again washes the
+       scene out. Threshold high enough that only dense, bright parts
+       of a shape glow, not the faint background stream. */
+    bloom = new UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), 0.5, 0.45, 0.45);
+    composer.addPass(bloom);
+  }
+
+  /* ---------- Adaptive quality ----------
+     Watch real frame times. If the device is struggling (under about
+     45 fps for two seconds), step down: first drop the glow, then
+     render at a lower pixel ratio. Never steps back up, so it cannot
+     flicker between levels. */
+
+  const perf = { acc: 0, frames: 0, level: 0 };
+  function adapt(dt) {
+    if (perf.level >= 2) { return; }
+    perf.acc += dt; perf.frames++;
+    if (perf.acc < 2) { return; }
+    const avg = perf.acc / perf.frames;
+    perf.acc = 0; perf.frames = 0;
+    if (avg <= 1 / 45) { return; }
+    perf.level++;
+    if (perf.level === 1 && composer) {
+      composer = null;
+    } else {
+      uniforms.uPR.value = 1;
+      place();
+      perf.level = 2;
+    }
+  }
+
   /* ---------- Layout ---------- */
 
   const layout = { x: 0, y: 0, scale: 1, halfW: 1, halfH: 1 };
@@ -380,6 +435,7 @@ function startEngine() {
     const w = window.innerWidth, h = window.innerHeight;
     renderer.setPixelRatio(uniforms.uPR.value);
     renderer.setSize(w, h, false);
+    if (composer) { composer.setPixelRatio(uniforms.uPR.value); composer.setSize(w, h); }
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
     layout.halfH = Math.tan((camera.fov * Math.PI / 180) / 2) * camera.position.z;
@@ -391,7 +447,7 @@ function startEngine() {
     } else {
       layout.scale = Math.min(0.85, (layout.halfW * 0.94) / 2.9);
       layout.x = 0;
-      layout.y = layout.halfH * 0.42;
+      layout.y = layout.halfH * 0.5;
     }
   }
   place();
@@ -448,6 +504,7 @@ function startEngine() {
       onComplete: () => { formedAt = clock.elapsedTime; }
     });
     gsap.to(uniforms.uOpacity, { value: dim, duration: 1.2, overwrite: true });
+    if (bloom) { gsap.to(bloom, { strength: dim < 0.6 ? 0.2 : 0.5, duration: 1.2, overwrite: true }); }
   }
 
   /* ---------- Pointer ---------- */
@@ -574,7 +631,8 @@ function startEngine() {
     flap += (flapTarget - flap) * 0.08;
     uniforms.uFlap.value = flap;
 
-    renderer.render(scene, camera);
+    if (composer) { composer.render(dt); } else { renderer.render(scene, camera); }
+    if (!reduceMotion) { adapt(dt); }
     requestAnimationFrame(loop);
   }
 
@@ -637,20 +695,66 @@ function wireYear() {
   });
 }
 
-/* ---------- Text arrives as you reach it ---------- */
+/* ---------- Text arrives as you reach it ----------
+   Entrances use a strong ease-out and short staggers (30 to 80 ms
+   between items, uneven so they read as one motion, not a queue).
+   With reduced motion the content still fades in, but nothing moves. */
+
 
 function wireReveals() {
-  if (!gsap || !ScrollTrigger || reduceMotion) { return; }
+  if (!gsap || !ScrollTrigger) { return; }
   document.documentElement.classList.add('js-anim');
+  const lift = reduceMotion ? 0 : 1;
+
+  /* Hero: one entrance for the group. Name first, then the line under
+     it, then the buttons, overlapping so it never feels like a queue. */
+  const hero = document.querySelector('.hero__copy');
+  if (hero) {
+    const tl = gsap.timeline({ defaults: { ease: EASE_OUT } });
+    tl.fromTo(hero.querySelector('.kicker'), { opacity: 0, y: 10 * lift }, { opacity: 1, y: 0, duration: 0.7 }, 0.1)
+      .fromTo(hero.querySelectorAll('.w'), { yPercent: 110 * lift, opacity: reduceMotion ? 0 : 1 }, { yPercent: 0, opacity: 1, duration: 1.2, stagger: 0.07 }, 0.15)
+      .fromTo(hero.querySelector('.hero__sub'), { opacity: 0, y: 14 * lift }, { opacity: 1, y: 0, duration: 0.9 }, 0.45)
+      .fromTo(hero.querySelectorAll('.btn'), { opacity: 0, y: 12 * lift }, { opacity: 1, y: 0, duration: 0.8, stagger: 0.06 }, 0.6);
+  }
+
+  /* Single blocks: headings, chapter cards, the contact copy. */
   gsap.utils.toArray('.rv').forEach((el) => {
-    gsap.fromTo(el, { opacity: 0, y: 28 }, {
-      opacity: 1, y: 0, duration: 0.9, ease: 'power3.out',
+    if (el.matches('.skillgrid, .publist')) { return; }
+    gsap.fromTo(el, { opacity: 0, y: 28 * lift }, {
+      opacity: 1, y: 0, duration: 0.9, ease: EASE_OUT,
       scrollTrigger: { trigger: el, start: 'top 88%', once: true }
     });
   });
-  const h1 = document.querySelector('.hero__name');
-  if (h1) {
-    gsap.fromTo(h1.querySelectorAll('.w'), { yPercent: 110 }, { yPercent: 0, duration: 1.2, ease: 'expo.out', stagger: 0.08, delay: 0.15 });
+
+  /* Lists: items arrive together with a short stagger. */
+  ['.skillgrid > div', '.publist > li'].forEach((sel) => {
+    const items = document.querySelectorAll(sel);
+    if (!items.length) { return; }
+    gsap.set(items, { opacity: 0, y: 18 * lift });
+    items[0].parentElement.style.opacity = 1;
+    ScrollTrigger.batch(items, {
+      start: 'top 90%',
+      once: true,
+      onEnter: (batch) => gsap.to(batch, { opacity: 1, y: 0, duration: 0.8, ease: EASE_OUT, stagger: 0.06 })
+    });
+  });
+
+  /* Work cards: as a card slides up, its contents settle in a beat
+     later: the number first (the thing to remember), then the words. */
+  document.querySelectorAll('.scard').forEach((card) => {
+    const parts = [card.querySelector('.scard__stat'), card.querySelector('.scard__label'),
+      card.querySelector('.scard__meta'), card.querySelector('.scard__h'), card.querySelector('.scard__p'),
+      card.querySelector('.tags'), card.querySelector('.scard__text .link')].filter(Boolean);
+    gsap.fromTo(parts, { opacity: 0, y: 16 * lift }, {
+      opacity: 1, y: 0, duration: 0.8, ease: EASE_OUT, stagger: 0.05,
+      scrollTrigger: { trigger: card, start: 'top 75%', once: true }
+    });
+  });
+
+  /* Trigger positions depend on text height, so measure again once the
+     web fonts have arrived (they change line breaks). */
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => ScrollTrigger.refresh());
   }
 }
 

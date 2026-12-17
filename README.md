@@ -38,6 +38,9 @@ morphs into that shape.
 - `assets/css/journey.css` holds all styling.
 
 Three.js r160 is vendored at `assets/js/vendor/three.module.min.js`; GSAP and ScrollTrigger sit beside it.
+An import map in `index.html` points `three` at that file, so the bloom add-ons in `assets/js/vendor/addons/`
+(EffectComposer, RenderPass, UnrealBloomPass) share the same copy. Bloom runs on desktop only, and the page
+drops it, then lowers resolution, if frame rate falls under about 45 fps.
 
 Reduced motion: shapes switch instantly and hold still. Without WebGL the page falls back to a static glow
 and all content still reads.

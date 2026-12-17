@@ -3,7 +3,7 @@
 Static portfolio. No build step, no framework. Open `index.html` and it runs.
 
 Structure mirrors the previous version of this site section for section:
-side rail, numbered section labels (`01 / About` through `06 / Get in touch`),
+side rail, plain section labels (numbering removed Dec 2026),
 and translucent content panels floating over a full-page DNA backdrop. The
 backdrop is a 4K clip instead of the CSS letter helix, and the theme is dark so
 the clip's black field composites away cleanly.

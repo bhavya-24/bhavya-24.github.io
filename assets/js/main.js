@@ -265,12 +265,17 @@
     var done = 0;
     var settled = false;
 
+    /* The page opens once the first stretch of the helix is in. The
+       rest keeps streaming behind it, and nearestLoaded() covers any
+       frame that has not arrived yet, so nobody waits for all 180. */
+    var READY_AT = 24;
+
     function tick() {
       done++;
       loadedCount = done;
-      setProgress(Math.min(99, Math.round(done / FRAME_COUNT * 100)));
+      setProgress(Math.min(99, Math.round(Math.min(done / READY_AT, 1) * 100)));
       if (done === 1) { renderFrame(0); }
-      if (done >= FRAME_COUNT && !settled) { settled = true; reveal(); }
+      if (done >= READY_AT && !settled) { settled = true; reveal(); }
     }
 
     loadFrame(0).then(function () {
@@ -281,14 +286,14 @@
     });
 
     /* A slow connection should not trap the visitor behind the
-       loader. Release once a fifth is in and paint whatever has
-       arrived from then on. */
+       loader. Release once the first frame is in, and never hold
+       the page longer than a few seconds. */
     window.setTimeout(function () {
-      if (!settled && loadedCount > FRAME_COUNT * 0.2) { settled = true; reveal(); }
-    }, 7000);
+      if (!settled && loadedCount > 0) { settled = true; reveal(); }
+    }, 2500);
     window.setTimeout(function () {
       if (!settled) { settled = true; reveal(); }
-    }, 15000);
+    }, 5000);
   }
 
   /* ---------- Scroll wiring -------------------------------- */
@@ -582,11 +587,18 @@
       var nodes = Array.prototype.filter.call(el.childNodes, function (n) {
         return n.nodeType === 3 && n.textContent.trim().length;
       });
+      if (!nodes.length) { return; }
+
+      /* The link keeps its plain name for screen readers, and the
+         letter cells are hidden from them, so "Home" is never read
+         out one character at a time. */
+      el.setAttribute('aria-label', el.textContent.replace(/\s+/g, ' ').trim());
 
       nodes.forEach(function (node) {
         var text = node.textContent;
         var wrap = document.createElement('span');
         wrap.className = 'roll';
+        wrap.setAttribute('aria-hidden', 'true');
 
         for (var i = 0; i < text.length; i++) {
           var ch = text.charAt(i);
@@ -594,22 +606,21 @@
           cell.className = 'roll__c';
           cell.style.setProperty('--i', String(i));
 
+          /* The duplicate letter is a CSS ::after drawn from data-c,
+             so it never enters the page text. Copying, search engines
+             and reader modes see "Home", not "HHOOMMEE". */
           var a = document.createElement('span');
           a.className = 'roll__a';
-          var b = document.createElement('span');
-          b.className = 'roll__b';
-          b.setAttribute('aria-hidden', 'true');
 
           if (ch === ' ') {
             a.innerHTML = '&nbsp;';
-            b.innerHTML = '&nbsp;';
+            a.setAttribute('data-c', ' ');
           } else {
             a.textContent = ch;
-            b.textContent = ch;
+            a.setAttribute('data-c', ch);
           }
 
           cell.appendChild(a);
-          cell.appendChild(b);
           wrap.appendChild(cell);
         }
 
@@ -659,7 +670,9 @@
     if (hero) {
       var heroSplit = null;
       try {
-        heroSplit = new window.SplitText(hero, { type: 'chars', charsClass: 'ch' });
+        /* Words as well as chars, so a line can only break between
+           "Bhavya" and "Kaushal", never inside a word. */
+        heroSplit = new window.SplitText(hero, { type: 'words,chars', wordsClass: 'hw', charsClass: 'ch' });
       } catch (e) { heroSplit = null; }
 
       if (heroSplit && heroSplit.chars && heroSplit.chars.length) {

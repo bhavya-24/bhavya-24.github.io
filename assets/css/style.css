@@ -242,7 +242,7 @@ a { color: inherit; }
 /* ScrollProgress. */
 .progress {
   position: fixed;
-  top: 0; left: 0; right: 0;
+  top: 0; left: 0; width: 100%;
   height: 2px;
   z-index: 70;
   pointer-events: none;
@@ -349,6 +349,11 @@ a { color: inherit; }
    fixed, so main is not offset by it; instead the column is capped
    so it never reaches the rail on narrower desktops. */
 .sec { position: relative; z-index: 1; padding-block: clamp(80px, 11vw, 150px); }
+/* Panels start pushed sideways and the hero has a wide shadow
+   behind it. Clip both at the edge of the page, so a phone can
+   never be scrolled sideways. clip, unlike hidden, does not make a
+   scroll container, so ScrollTrigger measurements are unchanged. */
+.sec, .foot { overflow-x: clip; }
 .sec__in {
   max-width: calc(100vw - var(--rail) * 2);
   width: min(1320px, calc(100vw - var(--rail) * 2));
@@ -442,22 +447,28 @@ a { color: inherit; }
 /* TextRoll. Characters swap for a duplicate sliding up from below,
    staggered left to right. Hover only, so it never fires on its
    own. */
-.roll { display: inline-flex; }
+/* Everything stays inline. Flex items and absolutely positioned
+   elements count as blocks, and a block per letter makes copied text
+   and reader modes break the word one letter a line. The duplicate
+   letter is an ::after, which never enters the page text. */
+.roll { display: inline-block; white-space: nowrap; }
 .roll__c {
   display: inline-block;
-  position: relative;
   overflow: hidden;
   height: 1.25em;
   line-height: 1.25em;
+  vertical-align: top;
 }
-.roll__a, .roll__b {
-  display: block;
+.roll__a {
+  display: inline-block;
+  position: relative;
+  vertical-align: top;
   transition: transform 0.42s var(--ease);
   transition-delay: calc(var(--i) * 20ms);
 }
-.roll__b { position: absolute; left: 0; top: 100%; }
-a:hover .roll__a, a:hover .roll__b,
-a:focus-visible .roll__a, a:focus-visible .roll__b { transform: translateY(-100%); }
+.roll__a::after { content: attr(data-c); position: absolute; left: 0; top: 100%; }
+a:hover .roll__a,
+a:focus-visible .roll__a { transform: translateY(-100%); }
 .kicker { color: var(--ink-3); margin-top: 14px; }
 .home__h1 {
   margin-top: 22px;
@@ -465,6 +476,7 @@ a:focus-visible .roll__a, a:focus-visible .roll__b { transform: translateY(-100%
   font-weight: 400;
   letter-spacing: -0.04em;
 }
+.home__h1 .hw { white-space: nowrap; }
 /* Kept short of the centre band so the bare hero copy never runs
    into the bright core of the helix. */
 .home__p { margin-top: 20px; max-width: 40ch; color: var(--ink-2); font-size: clamp(1rem, 1.1vw, 1.14rem); }
@@ -670,5 +682,5 @@ a:focus-visible .roll__a, a:focus-visible .roll__b { transform: translateY(-100%
   .trail { animation: none; opacity: 0.5; }
   .progress span { transform: scaleX(1); }
   .strip { animation: none; }
-  .roll__a, .roll__b { transition: none; }
+  .roll__a { transition: none; }
 }

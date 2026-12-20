@@ -1,13 +1,9 @@
 // Illustrative circular genome tracks and ribbons, with no sample data.
-function genomeArt() {
-  const frame = document.querySelector('.genome-frame')
-  const canvas = frame.querySelector('canvas')
-  const ctx = canvas.getContext('2d')
+function genomeRenderer(canvas) {
+  const ctx=canvas.getContext('2d',{willReadFrequently:true})
   const tau = Math.PI*2
   const ink='#22231f', red='#df4025', stone='#b5b4a7', teal='#377c72'
   const colors = [ink,red,ink,teal,ink,stone,red,teal]
-  const state={p:0}
-  let w,h
   function ease(p,a,b) {
     const v=Math.max(0,Math.min(1,(p-a)/(b-a)))
     return v*v*(3-2*v)
@@ -19,13 +15,19 @@ function genomeArt() {
     ctx.strokeStyle=color
     ctx.stroke()
   }
-  function draw() {
-    const p=state.p
+  return function draw({p,w,h,scale}) {
+    const width=Math.round(w*scale), height=Math.round(h*scale)
+    if(canvas.width!==width || canvas.height!==height) {
+      canvas.width=width
+      canvas.height=height
+      ctx.setTransform(scale,0,0,scale,0,0)
+    }
     const reveal=ease(p,0,.42), open=ease(p,.58,1)
     const unit=Math.min(w*.405,h*.36)
     const radius=unit+(w*.66-unit)*open
     const turn=p*1.52+(1-reveal)*-1.4
     ctx.clearRect(0,0,w,h)
+    if(p>=.98) return
     ctx.save()
     ctx.translate(w/2,h/2)
     ctx.rotate(turn)
@@ -45,10 +47,18 @@ function genomeArt() {
     }
     // Calibration marks orbit independently of the bands.
     ctx.rotate(-p*2.45)
-    for(let i=0;i<180;i++) {
-      const a=tau*i/180
-      const length=i%15===0 ? .07 : i%5===0 ? .042 : .018
-      arc(radius+unit*(.064+length/2),a,a+.003,length*unit,ink)
+    // Stroke all marks of the same weight together.
+    ctx.strokeStyle=ink
+    for(const length of [.07,.042,.018]) {
+      ctx.beginPath()
+      for(let i=0;i<180;i++) {
+        if((i%15===0 ? .07 : i%5===0 ? .042 : .018)!==length) continue
+        const a=tau*i/180, r=radius+unit*(.064+length/2)
+        ctx.moveTo(r*Math.cos(a),r*Math.sin(a))
+        ctx.arc(0,0,r,a,a+.003)
+      }
+      ctx.lineWidth=length*unit
+      ctx.stroke()
     }
     ctx.rotate(p*2.45)
     const connect=ease(p,.14,.51)*(1-ease(p,.55,.75))
@@ -76,13 +86,77 @@ function genomeArt() {
     }
     ctx.restore()
   }
+}
+
+function genomeWorker() {
+  let paint
+  self.onmessage=({data})=>{
+    if(data.canvas) paint=genomeRenderer(data.canvas)
+    else {
+      paint(data)
+      self.postMessage(null)
+    }
+  }
+}
+
+function genomeArt() {
+  const frame=document.querySelector('.genome-frame')
+  let canvas=frame.querySelector('canvas')
+  const state={p:0}
+  let w,h,scale,worker,paint,busy=false,pending=false,transferred=false
+  // Keep just the latest scroll position, even on a fast direction change.
+  function draw() {
+    if(!w || !h) return
+    if(busy) { pending=true; return }
+    pending=false
+    const data={p:state.p,w,h,scale}
+    if(worker) {
+      busy=true
+      worker.postMessage(data)
+    } else paint(data)
+  }
+  function release() {
+    worker?.terminate()
+    worker=null
+    if(transferred) {
+      const fresh=canvas.cloneNode(false)
+      canvas.replaceWith(fresh)
+      canvas=fresh
+      transferred=false
+    }
+  }
+  function fallback() {
+    release()
+    busy=false
+    paint=genomeRenderer(canvas)
+    draw()
+  }
+  if(window.Worker && canvas.transferControlToOffscreen) {
+    const source=genomeRenderer.toString()+'\n('+genomeWorker.toString()+')()'
+    const url=URL.createObjectURL(new Blob([source],{type:'text/javascript'}))
+    try {
+      worker=new Worker(url,{name:'Genome tracks'})
+      worker.onerror=fallback
+      worker.onmessage=()=>{
+        busy=false
+        if(pending) draw()
+      }
+      const surface=canvas.transferControlToOffscreen()
+      transferred=true
+      worker.postMessage({canvas:surface},[surface])
+    } catch {
+      fallback()
+    } finally {
+      URL.revokeObjectURL(url)
+    }
+  } else fallback()
   function fit() {
-    w=frame.clientWidth
-    h=frame.clientHeight
-    const scale=Math.min(devicePixelRatio,2)
-    canvas.width=w*scale
-    canvas.height=h*scale
-    ctx.setTransform(scale,0,0,scale,0,0)
+    const width=frame.clientWidth, height=frame.clientHeight
+    const ratio=Math.min(devicePixelRatio,2,Math.sqrt(1500000/(width*height)))
+    if(width===w && height===h && ratio===scale) return
+    w=width
+    h=height
+    scale=ratio
     draw()
   }
   fit()
@@ -96,7 +170,7 @@ function genomeArt() {
     .to(state,{p:1,duration:1,ease:'none',onUpdate:draw},0)
     .from('#projects h2',{opacity:0,scale:.68,yPercent:-28,duration:.27,ease:'power2.out'},.71)
     .from('#projects>.label',{opacity:0,y:15,duration:.19},.81)
-  return ()=>observer.disconnect()
+  return ()=>{observer.disconnect();release()}
 }
 
 
@@ -307,7 +381,7 @@ function sequenceArt(stage=document.querySelector('.interlude .stage'),manual=fa
   function fit() {
     w=stage.clientWidth
     h=stage.clientHeight
-    const ratio = Math.min(devicePixelRatio,2)
+    const ratio = Math.min(devicePixelRatio,2,Math.sqrt(1800000/(w*h)))
     canvas.width=w*ratio
     canvas.height=h*ratio
     ctx.setTransform(ratio,0,0,ratio,0,0)
@@ -388,6 +462,61 @@ function creativeNavigation() {
 }
 
 // Keep each heading's original semantic text and italic styling.
+// Keep the static SVG for reduced motion. Animate the same geometry
+// on one small surface so scrolling never needs to repaint 36 SVG transforms.
+function medalArt() {
+  const badge=document.querySelector('.medal')
+  const svg=badge.querySelector('svg')
+  const surface=document.createElement('canvas')
+  surface.width=surface.height=Math.min(960,Math.ceil(badge.clientWidth*devicePixelRatio))
+  surface.style.cssText='position:static;display:block;height:auto'
+  const ctx=surface.getContext('2d',{willReadFrequently:true})
+  const star=new Path2D(svg.querySelector('.medal-star path').getAttribute('d'))
+  const rays=[...svg.querySelectorAll('.medal-ray')].map(el=>({
+    length:parseFloat(el.getAttribute('d').split('V')[1])-16,
+    width:Number(el.getAttribute('stroke-width'))
+  }))
+  const red=svg.getAttribute('stroke')
+  const state={time:0}
+  svg.style.display='none'
+  badge.append(surface)
+  const scale=surface.width/300
+  ctx.setTransform(scale,0,0,scale,150*scale,150*scale)
+  function ease(t) {
+    return 1-(1-Math.max(0,Math.min(1,t)))**2
+  }
+  function draw() {
+    ctx.clearRect(-150,-150,300,300)
+    ctx.save()
+    ctx.fillStyle=red
+    rays.forEach(({length,width},i)=>{
+      const extent=ease((state.time-i*.018)/.36)
+      if(extent>0) ctx.fillRect(-width/2,-134+length*(1-extent),width,length*extent)
+      ctx.rotate(2*Math.PI/rays.length)
+    })
+    ctx.restore()
+    ctx.strokeStyle='#1b1b18'
+    ctx.lineWidth=2
+    ctx.beginPath()
+    ctx.arc(0,0,81,0,2*Math.PI*ease(state.time/.9))
+    ctx.stroke()
+    const pop=ease((state.time-.22)/.7)
+    if(!pop) return
+    ctx.save()
+    ctx.rotate((pop-1)*110*Math.PI/180)
+    ctx.scale(pop,pop)
+    ctx.translate(-150,-150)
+    ctx.fillStyle=red
+    ctx.fill(star)
+    ctx.restore()
+  }
+  gsap.to(state,{time:1,ease:'none',onUpdate:draw,
+    scrollTrigger:{trigger:badge,start:'top 95%',end:'top 50%',scrub:.3}})
+  gsap.to(surface,{rotation:100,ease:'none',scrollTrigger:{
+    trigger:'#achievements',start:'top bottom',end:'bottom top',scrub:.35}})
+  return ()=>{surface.remove();svg.style.removeProperty('display')}
+}
+
 function splitTitle(title) {
   const walker=document.createTreeWalker(title,NodeFilter.SHOW_TEXT)
   const nodes=[]
@@ -414,6 +543,7 @@ function splitTitle(title) {
 }
 
 if (window.gsap && window.ScrollTrigger) {
+  ScrollTrigger.config({ignoreMobileResize:true})
   creativeNavigation()
   for (const group of document.querySelectorAll('.honour-list details')) {
     group.addEventListener('toggle',()=>{
@@ -428,7 +558,7 @@ if (window.gsap && window.ScrollTrigger) {
     document.body.classList.add('choreography')
     // Advance wheel easing before GSAP samples the scroll position.
     // Keep touch gestures, keyboard input and browser history native.
-    const wheel = window.Lenis ? new Lenis({lerp:.135,syncTouch:false}) : null
+    const wheel = window.Lenis ? new Lenis({lerp:.095,syncTouch:false}) : null
     const tick = time=>wheel.raf(time*1000)
     if (wheel) {
       wheel.on('scroll',ScrollTrigger.update)
@@ -478,13 +608,7 @@ if (window.gsap && window.ScrollTrigger) {
           scrollTrigger:{trigger:item,start:'top 90%',end:'top 76%',scrub:.13}})
       }
     }
-    const badge = document.querySelector('.medal')
-    gsap.timeline({scrollTrigger:{trigger:badge,start:'top 95%',end:'top 50%',scrub:.3}})
-      .from('.medal-ray',{scaleY:0,transformOrigin:'50% 100%',stagger:.018,duration:.36},0)
-      .from('.medal-ring',{strokeDashoffset:510,duration:.9},0)
-      .from('.medal-star',{rotation:-110,scale:0,transformOrigin:'center',duration:.7},.22)
-    gsap.to('.medal svg',{rotation:100,ease:'none',scrollTrigger:{
-      trigger:'#achievements',start:'top bottom',end:'bottom top',scrub:.35}})
+    const disposeMedal=medalArt()
     for(const item of document.querySelectorAll('.honour-list details')){
       gsap.from(item,{opacity:0,y:22,duration:.58,scrollTrigger:{trigger:item,start:'top 96%',once:true}})
     }
@@ -504,6 +628,7 @@ if (window.gsap && window.ScrollTrigger) {
         gsap.ticker.remove(tick)
         wheel.destroy()
       }
+      disposeMedal()
       disposeGenome()
       dispose()
       document.body.classList.remove('choreography')

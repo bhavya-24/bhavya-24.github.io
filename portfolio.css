@@ -92,6 +92,13 @@ footer h2{font-size:min(13vw,215px);margin-bottom:28px}
 .slide:not([hidden]){display:grid;grid-template-columns:48% 1fr;align-items:center;gap:6%;width:100%;top:0}
 .plate{cursor:grab;user-select:none;overflow:hidden}
 .plate svg{width:100%;display:block}
+.cattle{position:relative;aspect-ratio:600/460;margin:auto;isolation:isolate;background:inherit}
+.cattle .grow{position:absolute;left:25.67%;top:10.65%;width:48.66%;aspect-ratio:1;background:#ee4929;border-radius:50%}
+.cattle .rise{position:absolute;left:8.33%;top:-2.83%;width:83.33%;height:95.65%;object-fit:contain;mix-blend-mode:multiply}
+.calibration{position:absolute;left:6.67%;right:6.67%;top:87.17%;height:3.48%;transform-origin:left;
+ background:linear-gradient(to right,var(--ink) 1px,transparent 1px) left top / calc(100% / 52) 38% repeat-x,
+ linear-gradient(to right,var(--ink) 1px,transparent 1px) left top / calc(100% / 13) 100% repeat-x;
+ border-right:1px solid var(--ink)}
 .story h3{font-size:clamp(36px,3.5vw,65px);line-height:1.04;margin:18px 0}
 .story p{margin:0 0 24px;line-height:1.62;opacity:.84}
 #creative h3{font-size:clamp(48px,6vw,110px)}
@@ -118,6 +125,7 @@ nav.show{display:grid}
 .bio,.cv-grid,.pub{grid-template-columns:1fr;gap:22px}
 .slide:not([hidden]){grid-template-columns:1fr;gap:26px}
 .plate svg{max-height:42svh}
+.cattle{max-width:54.78svh}
 .controls{margin-bottom:20px}
 }
 @media(max-width:700px){

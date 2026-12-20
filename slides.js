@@ -9,6 +9,7 @@ function illustrate(slide) {
   animate('.story > *',{y:25,opacity:0,duration:.72,stagger:.07},.1)
   animate('.grow',{scale:0,rotation:-18,transformOrigin:'center',duration:.95,stagger:{amount:.65}},.12)
   animate('.rise',{y:38,opacity:0,duration:.82,stagger:{amount:.5}},.24)
+  animate('.calibration',{scaleX:0,opacity:0,duration:.88},.14)
   animate('.trace',{opacity:0,scale:.05,transformOrigin:'left center',duration:.85,stagger:{amount:.7}},.14)
   animate('.pan',{x:i=>-35*(i+1),duration:3.5,ease:'sine.inOut'},0)
   animate('.board,.bench',{scale:1.12,duration:1.8,ease:'power2.out'},0)

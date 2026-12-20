@@ -434,6 +434,8 @@ if (window.gsap && window.ScrollTrigger) {
       wheel.on('scroll',ScrollTrigger.update)
       gsap.ticker.add(tick,false,true)
     }
+    gsap.from('.work-copy',{y:22,opacity:0,ease:'power1.out',
+      scrollTrigger:{trigger:'#work',start:'top 96%',end:'top 62%',scrub:.12}})
     const families=document.querySelectorAll('.family-link')
     const generations=document.querySelectorAll('.generation')
     gsap.timeline({scrollTrigger:{trigger:'.pedigree',start:'top 96%',end:'center 64%',scrub:.22}})
@@ -447,7 +449,7 @@ if (window.gsap && window.ScrollTrigger) {
     const dispose=sequenceArt()
     const originals=new Map()
     for (const title of document.querySelectorAll('main h2')) {
-      if (title.closest('#projects,#creative')) continue
+      if (title.closest('#projects,#creative,#work')) continue
       originals.set(title,title.innerHTML)
       splitTitle(title)
       gsap.from(title.querySelectorAll('.letter'),{

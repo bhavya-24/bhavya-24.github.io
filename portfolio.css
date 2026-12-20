@@ -21,7 +21,7 @@ nav{gap:clamp(16px,1.65vw,42px)}
 .contact-link:hover{background:var(--ink);color:white}
 .contact-link:hover span{transform:translate(2px,-2px)}
 #menu{display:none}
-#home{position:relative;isolation:isolate;overflow:hidden;border-bottom:1px solid var(--line)}
+#home{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(to bottom,var(--paper) 65%,#e1ebe3)}
 .intro{min-height:calc(100svh - var(--bar) - 2px);display:flex;flex-direction:column}
 .copy{text-align:center;padding:clamp(36px,6svh,92px) 0 12px;margin-block:0}
 .summary{max-width: min(94%, 74ch);margin-inline:auto}
@@ -43,7 +43,7 @@ h1 strong{font-weight:400;color:var(--red)}
 .base{width:min(87%,1480px);margin:0 auto;padding:12px 0 22px;font-size:11px}
 .location,#motion{gap:10px}
 .location svg{width:16px}
-#motion{background:var(--paper);border-radius:32px;padding-right:8px}
+#motion{background:transparent;border-radius:32px;padding-right:8px}
 #motion i{display:grid;place-items:center;width:34px;height:34px;border:1px solid #aaa99e;border-radius:50%}
 #motion i:before{content:"";width:3px;height:10px;border-inline:2px solid}
 #motion.paused i:before{width:0;height:0;border:6px solid transparent;border-left:9px solid;margin-left:8px}

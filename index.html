@@ -1,356 +1,375 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
+<!doctype html>
+<html lang="en"><head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bhavya Kaushal - Bioinformatics</title>
-<meta name="description" content="Bioinformatician with an MSc from the University of Edinburgh. From a biotech lab in India to long-read genomes and pangenomes in Scotland.">
-<meta name="theme-color" content="#070a0e">
-<link rel="canonical" href="https://bhavya-24.github.io/">
-
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://bhavya-24.github.io/">
-<meta property="og:title" content="Bhavya Kaushal - Bioinformatics">
-<meta property="og:description" content="From a biotech lab in India to long-read genomes and pangenomes in Scotland, drawn in particles.">
-<meta property="og:image" content="https://bhavya-24.github.io/assets/img/still-c.webp">
-<meta name="twitter:card" content="summary_large_image">
-
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Bhavya Kaushal","jobTitle":"Bioinformatician","url":"https://bhavya-24.github.io/","alumniOf":{"@type":"CollegeOrUniversity","name":"University of Edinburgh"},"sameAs":["https://github.com/bhavya-24","https://linkedin.com/in/bhavyakaushal","https://scholar.google.com/citations?user=6O9cEboAAAAJ"]}
-</script>
-
-<link rel="preload" href="./assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="./assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="./assets/css/journey.css">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bhavya Kaushal | Quantitative genetics and bioinformatics</title>
+<meta name="description" content="Bhavya Kaushal works in quantitative genetics at Beta Bugs. Explore projects in sensor design, machine learning and bioinformatics.">
+<link rel="stylesheet" href="portfolio.css?v=20261220-4">
+<script defer src="assets/gsap.min.js"></script>
+<script defer src="assets/ScrollTrigger.min.js"></script>
+<script defer src="portfolio.js?v=20261220-4"></script>
+<script defer src="slides.js?v=20261220-4"></script>
+<script defer src="assets/lenis.min.js"></script>
+<script defer src="scroll.js?v=20261220-4"></script>
 </head>
 <body>
-
-<a class="skip" href="#journey">Skip to content</a>
-
-<canvas id="gl" aria-hidden="true"></canvas>
-
-<header class="top">
-  <a class="top__name" href="#home">Bhavya Kaushal</a>
-  <nav aria-label="Sections">
-    <ul class="top__nav">
-      <li><a href="#journey">Journey</a></li>
-      <li><a href="#work">Work</a></li>
-      <li><a href="#publications">Publications</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-  </nav>
-</header>
-
-<!-- Year that follows the reader through the journey. -->
-<div class="yearmark" id="yearmark" aria-hidden="true">
-  <span class="yearmark__track"><span class="yearmark__fill" id="meterFill"></span></span>
-  <span class="yearmark__clip"><span class="yearmark__v">2021</span></span>
-</div>
-
+<header><div class="wrap bar">
+<a class="brand" href="#home"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><g transform="rotate(38 20 20)"><path d="M9 0C9 22 31 18 31 40M31 0C31 22 9 18 9 40M10 5H30M13 11H27M13 29H27M10 35H30"/></g></svg>Bhavya Kaushal</a>
+<nav id="links"><a href="#work">Current work</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#achievements">Achievements</a><a href="#publications">Publications</a><a href="#creative">Creative</a></nav>
+<a class="contact-link" href="#contact">Get in touch <span>↗</span></a>
+<button id="menu" aria-expanded="false" aria-controls="links" aria-label="Menu"></button>
+</div></header>
 <main>
-
-  <section class="hero" id="home" data-shape="dna">
-    <div class="wrap">
-      <div class="hero__copy">
-        <p class="kicker mono">Bioinformatician, Edinburgh</p>
-        <h1 class="hero__name"><span class="line"><span class="w">Bhavya</span></span> <span class="line"><span class="w">Kaushal</span></span></h1>
-        <p class="hero__sub">I started at a biotech bench in India and now build genomes from long reads. This page follows how that happened.</p>
-        <div class="btns">
-          <a class="btn btn--solid" href="#journey">Follow the journey</a>
-          <a class="btn btn--ghost" href="#work">See projects</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="journey" id="journey" aria-labelledby="journey-h">
-    <div class="wrap">
-      <header class="journey__head rv">
-        <h2 class="h2" id="journey-h">How the work changed shape</h2>
-        <p class="lede">Each stage of my training, drawn in particles. The cloud rebuilds itself as the work moved from cells to code.</p>
-      </header>
-
-      <article class="chapter" data-shape="cell" data-year="2021">
-        <div class="chapter__card rv">
-          <p class="chapter__when mono">2021</p>
-          <h3 class="chapter__h">Starting at the bench</h3>
-          <p>I began a B.Tech in Biotechnology at Sharda University in India. Cell biology, microbiology and lab technique came first, long before any code.</p>
-          <p class="chapter__shape">Drawn as a cell: membrane, nucleus and mitochondria.</p>
-        </div>
-      </article>
-
-      <article class="chapter" data-shape="virus" data-year="2022">
-        <div class="chapter__card rv">
-          <p class="chapter__when mono">2022 to 2023</p>
-          <h3 class="chapter__h">Testing through the pandemic</h3>
-          <p>As a research intern with BioSetup and the district hospital (ASMC) in Pilibhit, I worked in a BSL-2 lab on COVID-19 testing, learned pathology lab routines, and had my first go at genomics and biostatistics.</p>
-          <p class="chapter__shape">Drawn as a coronavirus with its spike proteins.</p>
-        </div>
-      </article>
-
-      <article class="chapter" data-shape="milk" data-year="2023">
-        <div class="chapter__card rv">
-          <p class="chapter__when mono">2023 to 2024</p>
-          <h3 class="chapter__h">Milk, sensors and engineers</h3>
-          <p>On a Chanakya fellowship at IIT Roorkee I co-developed a field sensor for milk adulteration with electronics engineers, and designed and ran the assays that validated its readings. The paper was selected for IEEE CONNECT 2025.</p>
-          <p class="chapter__shape">Drawn as a drop of milk landing.</p>
-        </div>
-      </article>
-
-      <article class="chapter" data-shape="protein" data-year="2024">
-        <div class="chapter__card rv">
-          <p class="chapter__when mono">2024</p>
-          <h3 class="chapter__h">From pipettes to models</h3>
-          <p>In the structural biology lab at Sharda I moved onto the computer: homology modelling, docking and GROMACS molecular dynamics, with Python and R scripts to automate virtual screening against LpxB in <i>Acinetobacter baumannii</i>.</p>
-          <p class="chapter__shape">Drawn as a folded protein chain, coloured from one end to the other.</p>
-        </div>
-      </article>
-
-      <article class="chapter" data-shape="bacterium" data-year="2025">
-        <div class="chapter__card rv">
-          <p class="chapter__when mono">2025</p>
-          <h3 class="chapter__h">Antibiotic resistance, on paper</h3>
-          <p>I finished the B.Tech (CGPA 8.02 / 10) and presented the LpxB work at the JMI International Conference. A review on antibiotic resistance that I co-wrote followed in <i>Future Microbiology</i>.</p>
-          <p class="chapter__shape">Drawn as a rod-shaped bacterium with flagella.</p>
-        </div>
-      </article>
-
-      <article class="chapter" data-shape="tree" data-year="2025">
-        <div class="chapter__card rv">
-          <p class="chapter__when mono">2025 to 2026</p>
-          <h3 class="chapter__h">Learning to read genomes</h3>
-          <p>I moved to Scotland for the MSc in Bioinformatics at the University of Edinburgh: RNA-seq, phylogenetics, genome assembly and databases, mostly on an HPC cluster. My team won first prize at the PRIMED Bio-hackathon.</p>
-          <p class="chapter__shape">Drawn as a branching tree of life.</p>
-        </div>
-      </article>
-
-      <article class="chapter" data-shape="cow" data-year="2026">
-        <div class="chapter__card rv">
-          <p class="chapter__when mono">Summer 2026</p>
-          <h3 class="chapter__h">A cattle genome from long reads</h3>
-          <p>For my dissertation at the Roslin Institute I assembled a 3.17 Gb cattle genome from Oxford Nanopore and Illumina reads (contig N50 4.9 Mb), to look for the cause of an inherited infertility.</p>
-          <p class="chapter__shape">Drawn as a Highland cow, fringe and horns included.</p>
-        </div>
-      </article>
-
-      <article class="chapter" data-shape="pangenome" data-year="2026">
-        <div class="chapter__card rv">
-          <p class="chapter__when mono">August 2026</p>
-          <h3 class="chapter__h">Into the pangenome</h3>
-          <p>I placed the assembly in a multi-breed pangenome graph and genotyped SNPs and structural variants across affected and control animals. The MSc was awarded with Merit.</p>
-          <p class="chapter__shape">Drawn as a pangenome graph: genomes that share a path, split into bubbles and rejoin.</p>
-        </div>
-      </article>
-
-      <article class="chapter" data-shape="fly" data-year="Now">
-        <div class="chapter__card rv">
-          <p class="chapter__when mono">Now</p>
-          <h3 class="chapter__h">Breeding with data</h3>
-          <p>I now analyse data for an insect breeding programme, using quantitative genetics to help choose which black soldier flies to breed from.</p>
-          <p class="chapter__shape">Drawn as a black soldier fly, long antennae and all.</p>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <section class="work" id="work" data-shape="dust" data-dim="0.35" aria-labelledby="work-h">
-    <div class="wrap">
-      <h2 class="h2 rv" id="work-h">Selected work</h2>
-
-      <div class="stack">
-        <article class="scard" style="--i:0; --tint:227,168,87">
-          <div class="scard__in">
-            <div class="scard__text">
-              <p class="scard__meta mono">MSc dissertation, Roslin Institute, 2026</p>
-              <h3 class="scard__h">Building a cattle genome to find an inherited infertility</h3>
-              <p class="scard__p">Oxford Nanopore and Illumina reads through QC, assembly and polishing on the Edinburgh HPC, then into a multi-breed pangenome graph to rank SNPs and structural variants for a recessive infertility.</p>
-              <ul class="tags"><li>ONT</li><li>Hifiasm</li><li>Pangenome graphs</li><li>SV calling</li><li>HPC</li></ul>
-            </div>
-            <div class="scard__vis">
-              <div class="scard__fig scard__fig--art"><img src="./assets/img/cattle.webp" alt="Line drawing of two Highland cattle" loading="lazy" decoding="async"></div>
-              <p class="scard__stat">3.17 <span>Gb</span></p>
-              <p class="scard__label">genome assembled, contig N50 4.9 Mb</p>
-            </div>
-          </div>
-        </article>
-        <article class="scard" style="--i:1; --tint:95,191,168">
-          <div class="scard__in">
-            <div class="scard__text">
-              <p class="scard__meta mono">Independent, 2026</p>
-              <h3 class="scard__h">Checking a Nanopore workflow before trusting it</h3>
-              <p class="scard__p">Requirements and expected counts written by hand before running Oxford Nanopore's unmodified wf-aav-qc component. Found an input that reports 101.06% mapped and still exits successfully.</p>
-              <ul class="tags"><li>Python</li><li>pandas</li><li>SeqKit</li><li>GitHub Actions</li></ul>
-              <a class="link" href="https://github.com/bhavya-24/epi2me-aav-verification" target="_blank" rel="noopener">View code</a>
-            </div>
-            <div class="scard__vis">
-              <div class="scard__fig"><img src="./assets/img/fig-verification.svg" alt="Observed values matched to expected values, one extra value flagged" loading="lazy" decoding="async"></div>
-              <p class="scard__stat">8/8</p>
-              <p class="scard__label">contract checks pass, plus 28 automated tests</p>
-            </div>
-          </div>
-        </article>
-        <article class="scard" style="--i:2; --tint:212,131,124">
-          <div class="scard__in">
-            <div class="scard__text">
-              <p class="scard__meta mono">MSc coursework</p>
-              <h3 class="scard__h">What breaks in an Isl1-mutant embryo</h3>
-              <p class="scard__p">Bulk RNA-seq on a published mouse dataset. Hypoxia, EMT and angiogenesis pathways shifted, which fits the placental blood-vessel defects reported for this gene.</p>
-              <ul class="tags"><li>STAR</li><li>DESeq2</li><li>fgsea</li><li>R</li></ul>
-              <a class="link" href="https://github.com/bhavya-24/isl1-allantois-rnaseq" target="_blank" rel="noopener">View code</a>
-            </div>
-            <div class="scard__vis">
-              <div class="scard__fig"><img src="./assets/img/fig-expression.svg" alt="Volcano plot of differential expression" loading="lazy" decoding="async"></div>
-              <p class="scard__stat">E8.25</p>
-              <p class="scard__label">mouse allantois, wild type against Isl1 mutant</p>
-            </div>
-          </div>
-        </article>
-        <article class="scard" style="--i:3; --tint:230,197,106">
-          <div class="scard__in">
-            <div class="scard__text">
-              <p class="scard__meta mono">PRIMED Bio-hackathon, 2026</p>
-              <h3 class="scard__h">Spotting protein filaments in living cells</h3>
-              <p class="scard__p">A team tool that segments yeast cells with Cellpose and tracks short-lived filaments in microscopy footage, wrapped in a browser dashboard so biologists can run it without setup.</p>
-              <ul class="tags"><li>Python</li><li>Cellpose</li><li>Image analysis</li><li>Web app</li></ul>
-              <a class="link" href="https://github.com/bhavya-24/biohack" target="_blank" rel="noopener">View code</a>
-            </div>
-            <div class="scard__vis">
-              <div class="scard__fig"><img src="./assets/img/fig-filaments.svg" alt="Microscopy filaments with three detections bracketed" loading="lazy" decoding="async"></div>
-              <p class="scard__stat">1st <span>prize</span></p>
-              <p class="scard__label">academic track, PRIMED Bio-hackathon</p>
-            </div>
-          </div>
-        </article>
-        <article class="scard" style="--i:4; --tint:111,143,188">
-          <div class="scard__in">
-            <div class="scard__text">
-              <p class="scard__meta mono">MSc coursework</p>
-              <h3 class="scard__h">A sequence-alignment toolkit that doesn't fall over</h3>
-              <p class="scard__p">One command-line interface over BLAST-style search and Smith-Waterman, with input validation and configurable scoring. Code review turned up five real bugs, fixed and documented.</p>
-              <ul class="tags"><li>Python</li><li>argparse</li><li>unittest</li></ul>
-              <a class="link" href="https://github.com/bhavya-24/Sequence_Alignment_Toolkit" target="_blank" rel="noopener">View code</a>
-            </div>
-            <div class="scard__vis">
-              <div class="scard__fig"><img src="./assets/img/fig-alignment.svg" alt="Dot plot of local alignments along the diagonal" loading="lazy" decoding="async"></div>
-              <p class="scard__stat">32 <span>tests</span></p>
-              <p class="scard__label">in the suite, five bugs found and fixed</p>
-            </div>
-          </div>
-        </article>
-        <article class="scard" style="--i:5; --tint:157,143,216">
-          <div class="scard__in">
-            <div class="scard__text">
-              <p class="scard__meta mono">MSc coursework</p>
-              <h3 class="scard__h">Two questions about deep evolutionary history</h3>
-              <p class="scard__p">Where horseshoe crabs sit among arachnids, tested under many models, and which cyanobacteria fix nitrogen, predicted from which genes each genome carries.</p>
-              <ul class="tags"><li>MAFFT</li><li>IQ-TREE 2</li><li>OrthoFinder</li><li>DIAMOND</li></ul>
-            </div>
-            <div class="scard__vis">
-              <div class="scard__fig"><img src="./assets/img/fig-phylogeny.svg" alt="Cladogram with one clade highlighted" loading="lazy" decoding="async"></div>
-              <p class="scard__stat">81%</p>
-              <p class="scard__label">of predictions matched documented roles</p>
-            </div>
-          </div>
-        </article>
-        <article class="scard" style="--i:6; --tint:121,195,143">
-          <div class="scard__in">
-            <div class="scard__text">
-              <p class="scard__meta mono">MSc coursework</p>
-              <h3 class="scard__h">Can one willow genome stand in for its relatives?</h3>
-              <p class="scard__p">Two assembly approaches compared on Darwin Tree of Life data for a rare Scottish montane willow, then reads from related willows mapped back to the winner.</p>
-              <ul class="tags"><li>Hifiasm</li><li>Miniasm</li><li>bwa-mem2</li><li>IGV</li></ul>
-            </div>
-            <div class="scard__vis">
-              <div class="scard__fig"><img src="./assets/img/fig-assembly.svg" alt="A fragmented assembly above a contiguous one" loading="lazy" decoding="async"></div>
-              <p class="scard__stat">5%</p>
-              <p class="scard__label">drop in mapping across species</p>
-            </div>
-          </div>
-        </article>
-        <article class="scard" style="--i:7; --tint:169,194,230">
-          <div class="scard__in">
-            <div class="scard__text">
-              <p class="scard__meta mono">MSc coursework</p>
-              <h3 class="scard__h">Pulling three databases into one answer</h3>
-              <p class="scard__p">Queried Ensembl BioMart, STRING and GEO for a set of mouse genes, scored functional similarity and stored the result in a relational database. Also built MINT, an R Shiny app, for the Digital Skills Specialist Edinburgh Award.</p>
-              <ul class="tags"><li>R</li><li>BioMart</li><li>STRING</li><li>MySQL</li><li>R Shiny</li></ul>
-            </div>
-            <div class="scard__vis">
-              <div class="scard__fig"><img src="./assets/img/fig-databases.svg" alt="Three database sources converging into one record" loading="lazy" decoding="async"></div>
-              <p class="scard__stat">3 <span>databases</span></p>
-              <p class="scard__label">queried together and merged into one schema</p>
-            </div>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="skills" id="skills" data-shape="dust" data-dim="0.4" aria-labelledby="skills-h">
-    <div class="wrap">
-      <h2 class="h2 rv" id="skills-h">What I work with</h2>
-      <div class="skillgrid rv">
-        <div><h3 class="skill__h">Languages and workflow</h3><ul class="tags"><li>Python</li><li>R</li><li>Bash</li><li>SQL</li><li>HPC / SLURM</li><li>Conda</li><li>Git</li><li>GitHub Actions</li><li>Software testing</li></ul></div>
-        <div><h3 class="skill__h">Sequencing and assembly</h3><ul class="tags"><li>ONT</li><li>Illumina</li><li>PacBio HiFi</li><li>Hifiasm</li><li>NextPolish</li><li>BUSCO</li><li>Pangenome graphs</li><li>SNP and SV calling</li></ul></div>
-        <div><h3 class="skill__h">Analysis</h3><ul class="tags"><li>STAR</li><li>featureCounts</li><li>DESeq2</li><li>fgsea</li><li>bwa-mem2</li><li>Minimap2</li><li>samtools</li><li>scanpy</li><li>IQ-TREE 2</li><li>OrthoFinder</li></ul></div>
-        <div><h3 class="skill__h">Data and visualisation</h3><ul class="tags"><li>ggplot2</li><li>pheatmap</li><li>R Shiny</li><li>Ensembl BioMart</li><li>STRING</li><li>GEO</li><li>Relational databases</li></ul></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="pubs" id="publications" data-shape="dust" data-dim="0.4" aria-labelledby="pubs-h">
-    <div class="wrap">
-      <h2 class="h2 rv" id="pubs-h">Published and presented</h2>
-      <ol class="publist rv">
-        <li>
-          <p class="pub__kind mono">Review, 2026</p>
-          <h3 class="pub__h"><a href="https://www.tandfonline.com/doi/10.1080/17460913.2026.2627823" target="_blank" rel="noopener">Combatting antibiotic resistance: challenges and emerging therapeutic strategies</a></h3>
-          <p class="pub__meta">Future Microbiology (Taylor &amp; Francis)</p>
-        </li>
-        <li>
-          <p class="pub__kind mono">Conference, 2025</p>
-          <h3 class="pub__h">Sustainable Milk Adulterant Testing in the Field</h3>
-          <p class="pub__meta">Selected for IEEE CONNECT International Conference, Bangalore</p>
-        </li>
-        <li>
-          <p class="pub__kind mono">Abstract, 2025</p>
-          <h3 class="pub__h">LpxB enzyme in <i>Acinetobacter baumannii</i>: protein modelling, virtual screening, MD</h3>
-          <p class="pub__meta">JMI International Conference</p>
-        </li>
-        <li>
-          <p class="pub__kind mono">Abstracts, 2022 to 2024</p>
-          <h3 class="pub__h">Three further conference abstracts</h3>
-        </li>
-      </ol>
-      <a class="link rv" href="https://scholar.google.com/citations?user=6O9cEboAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar profile</a>
-    </div>
-  </section>
-
-  <section class="contact" id="contact" data-shape="dna" aria-labelledby="contact-h">
-    <div class="wrap">
-      <div class="contact__copy rv">
-        <h2 class="contact__h" id="contact-h">Happy to talk genomics, pipelines and data.</h2>
-        <p class="lede">Based in the UK, with the right to work here until December 2028. Email is the quickest way to reach me.</p>
-        <div class="btns">
-          <a class="btn btn--solid" href="mailto:bhavyakaushal24@gmail.com">Email me</a>
-          <a class="btn btn--ghost" href="https://github.com/bhavya-24" target="_blank" rel="noopener">GitHub</a>
-          <a class="btn btn--ghost" href="https://linkedin.com/in/bhavyakaushal" target="_blank" rel="noopener">LinkedIn</a>
-        </div>
-      </div>
-    </div>
-  </section>
-</main>
-
-<footer class="foot">
-  <div class="wrap foot__in">
-    <p>Bhavya Kaushal</p>
-    <p>Particle shapes written from scratch in Three.js</p>
+<section id="home">
+<div class="flight" aria-hidden="true"><svg viewBox="-104 -104 208 208" id="fly-illustration" class="soldier-fly" aria-hidden="true" fill="#1c1d1b" stroke="#171816" stroke-linecap="round" stroke-linejoin="round">
+<g transform="rotate(33)">
+<g class="insect">
+<g fill="none" stroke-width="3">
+<path d="M-8 -38Q-28 -46 -29 -68L-42 -85M-13 -25L-44 -17 -57 9 -67 15M-10 -12L-37 14 -29 58 -39 74"/>
+<path d="M8 -38Q28 -46 29 -68L42 -85M13 -25L44 -17 57 9 67 15M10 -12L37 14 29 58 39 74"/>
+<path stroke="#a19684" d="M-29 56l-5 10M29 56l5 10M-30 -69l-6 -8M30 -69l6 -8"/>
+<path stroke-width="3.5" d="M-3 -62L-11 -85M3 -62L11 -85"/>
+</g>
+<path d="M-11 -14C-17 1 -20 43 -9 63L0 74 9 63C20 43 17 1 11 -14Z"/>
+<path d="M-11 -4L-4 -1 -5 10 -14 8ZM11 -4L4 -1 5 10 14 8Z" fill="#f6e6be"/>
+<path fill="none" stroke="#807769" stroke-width="1.6" d="M-15 16Q0 21 15 16M-15 30Q0 35 15 30M-13 44Q0 49 13 44M-10 57Q0 62 10 57"/>
+<ellipse cy="-29" rx="17" ry="25"/>
+<ellipse cy="-57" rx="16" ry="12"/>
+<g fill="#52716a" stroke-width="2"><ellipse cx="-10" cy="-58" rx="7" ry="10"/><ellipse cx="10" cy="-58" rx="7" ry="10"/></g>
+<path stroke="#e5ddd0" stroke-width="2" d="M-13 -61l2 -3M8 -62l2 -3M-6 -45l-2 12M6 -45l2 12"/>
+<g class="fly-wing"><path d="M12 -33C30 -30 66 26 65 53C64 81 43 61 28 31Q19 13 12 -33Z" stroke-width="2.4" fill="#aebeba" fill-opacity=".72"/>
+<path d="M12 -33Q42 -3 61 59M20 -22L29 6 43 12 53 12M29 6L30 24 43 44 60 56M43 12L40 24 50 36M40 24L30 24M43 44L44 55" fill="none" stroke-width="1.4"/></g><g transform="scale(-1 1)"><g class="fly-wing"><path d="M12 -33C30 -30 66 26 65 53C64 81 43 61 28 31Q19 13 12 -33Z" stroke-width="2.4" fill="#aebeba" fill-opacity=".72"/>
+<path d="M12 -33Q42 -3 61 59M20 -22L29 6 43 12 53 12M29 6L30 24 43 44 60 56M43 12L40 24 50 36M40 24L30 24M43 44L44 55" fill="none" stroke-width="1.4"/></g></g>
+</g></g></svg></div>
+<div class="intro">
+<div class="wrap copy"><div>
+<h1><span>Bhavya</span> <span><em>Kaushal</em><strong>.</strong></span></h1></div>
+<div class="summary">
+<p>I work in quantitative genetics at <a href="#work"><strong>Beta Bugs</strong></a>. My projects span sensor design, machine learning and bioinformatics.</p>
+<div class="actions"><a class="button" href="#projects">Explore projects <span>↓</span></a>
+<a class="github" href="https://github.com/bhavya-24"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1a11 11 0 0 0-3.48 21.44c.55.1.75-.24.75-.53v-2.06c-3.06.66-3.7-1.3-3.7-1.3-.5-1.27-1.22-1.61-1.22-1.61-1-.68.08-.67.08-.67 1.1.08 1.69 1.13 1.69 1.13.98 1.68 2.58 1.2 3.2.92.1-.71.38-1.2.7-1.48-2.45-.28-5.02-1.23-5.02-5.44 0-1.2.43-2.19 1.13-2.96-.11-.28-.49-1.4.11-2.92 0 0 .93-.3 3.03 1.13a10.53 10.53 0 0 1 5.5 0c2.1-1.43 3.03-1.13 3.03-1.13.6 1.52.22 2.64.11 2.92.7.77 1.13 1.76 1.13 2.96 0 4.22-2.58 5.15-5.03 5.43.4.35.75 1.02.75 2.06v3.02c0 .29.2.64.76.53A11 11 0 0 0 12 1Z"/></svg>GitHub ↗</a></div>
+</div></div>
+<div class="art"><canvas aria-hidden="true"></canvas>
+<i class="cross"></i><i class="cross"></i><i class="cross"></i><i class="cross"></i>
+</div>
+<div class="base label"><span class="location"><svg viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M10 21Q-4 7 6 3A8 8 0 0 1 14 3Q24 7 10 21Z"/><circle cx="10" cy="9" r="2.5"/></svg>Edinburgh, UK</span>
+<button id="motion" aria-label="Pause animation"><i></i>Fig. 01 &nbsp; / &nbsp; DNA helix</button></div>
+</div></section>
+<section id="work" aria-labelledby="work-title">
+<div class="wrap block current">
+<div class="work-copy">
+<div class="label">Current work / Beta Bugs</div>
+<h2 id="work-title">Quantitative<br><em>genetics</em></h2>
+<p class="work-role">Data Analyst (Geneticist)</p>
+<p>I work on the commercial breeding programme for black soldier flies at Beta&nbsp;Bugs.</p>
+<p>Take growth rate, for example. Across a population of flies, how much of the variation can we trace back to inherited differences? How much comes from the conditions the flies grew up in?</p>
+<p>What interests me about genetic evaluation is how we use those records to estimate what a fly might pass on to the next generation.</p>
+</div>
+<figure class="pedigree">
+<svg viewBox="0 0 600 510" role="img" aria-label="Illustration of three generations of black soldier flies. Lines connect each pair of parents to their offspring.">
+<g stroke="#426a5d" stroke-width="2" fill="none">
+<path class="family-link" pathLength="1" d="M84 95V141Q84 154 97 154H156V193"/>
+<path class="family-link" pathLength="1" d="M228 95V141Q228 154 215 154H156V193"/>
+<path class="family-link" pathLength="1" d="M372 95V141Q372 154 385 154H444V193"/>
+<path class="family-link" pathLength="1" d="M516 95V141Q516 154 503 154H444V193"/>
+<path class="family-link" pathLength="1" d="M156 285V311Q156 324 169 324H300V366"/>
+<path class="family-link" pathLength="1" d="M444 285V311Q444 324 431 324H300V366"/>
+</g>
+<g class="generation"><g transform="translate(84 69)"><circle r="50" fill="#faf8ee" stroke="#345952" stroke-width="1.6"/><use href="#fly-illustration" x="-45.0" y="-45.0" width="90.0" height="90.0"/></g><g transform="translate(228 69)"><circle r="50" fill="#faf8ee" stroke="#345952" stroke-width="1.6"/><use href="#fly-illustration" x="-45.0" y="-45.0" width="90.0" height="90.0"/></g><g transform="translate(372 69)"><circle r="50" fill="#faf8ee" stroke="#345952" stroke-width="1.6"/><use href="#fly-illustration" x="-45.0" y="-45.0" width="90.0" height="90.0"/></g><g transform="translate(516 69)"><circle r="50" fill="#faf8ee" stroke="#345952" stroke-width="1.6"/><use href="#fly-illustration" x="-45.0" y="-45.0" width="90.0" height="90.0"/></g></g><g class="generation"><g transform="translate(156 234)"><circle r="60" fill="#faf8ee" stroke="#345952" stroke-width="1.6"/><use href="#fly-illustration" x="-54.0" y="-54.0" width="108.0" height="108.0"/></g><g transform="translate(444 234)"><circle r="60" fill="#faf8ee" stroke="#345952" stroke-width="1.6"/><use href="#fly-illustration" x="-54.0" y="-54.0" width="108.0" height="108.0"/></g></g><g class="generation"><g transform="translate(300 412)"><circle r="76" fill="#ff663c" stroke="#345952" stroke-width="1.6"/><use href="#fly-illustration" x="-68.4" y="-68.4" width="136.8" height="136.8"/></g></g>
+</svg>
+<figcaption>Illustrative pedigree · Three generations</figcaption>
+</figure>
+</div>
+</section>
+<div class="project-map" aria-hidden="true">
+  <div class="genome-frame"><canvas></canvas></div>
+</div>
+<section class="block wrap" id="projects"><div class="label">01 / Research</div><h2>Selected <em>projects</em></h2>
+<div class="deck" role="region" aria-roledescription="carousel" aria-label="Research projects">
+<div class="controls"><button class="prev" aria-label="Previous slide">←</button><div class="choices"></div><button class="next" aria-label="Next slide">→</button></div>
+<div class="window"><div class="rail"><article class="slide">
+<div class="plate" style="background:#e8e5d9" aria-hidden="true"><svg viewBox="0 0 600 460"><g class="grow"><circle cx="300" cy="195" r="146" fill="#ee4929"/></g><image class="rise" href="assets/cows.png" x="50" y="-13" width="500" height="440" style="mix-blend-mode:multiply"/><path class="trace" d="M40 401v16" stroke="#1b1b18" stroke-width="1" fill="none" stroke-linecap="round"/><path class="trace" d="M50 401v6" stroke="#1b1b18" stroke-width="1" fill="none" stroke-linecap="round"/><path class="trace" d="M60 401v6" stroke="#1b1b18" stroke-width="1" fill="none" stroke-linecap="round"/><path class="trace" d="M70 401v6" stroke="#1b1b18" stroke-width="1" fill="none" stroke-linecap="round"/><path class="trace" d="M80 401v16" stroke="#1b1b18" stroke-width="1" fill="none" stroke-linecap="round"/><path class="trace" d="M90 401v6" stroke="#1b1b18" stroke-width="1" fill="none" stroke-linecap="round"/><path class="trace" d="M100 401v6" stroke="#1b1b18" stroke-width="1" fill="none" stroke-linecap="round"/><path class="trace" d="M110 401v6" stroke="#1b1b18" stroke-width="1" fill="none" stroke-linecap="round"/><path class="trace" d="M120 401v16" stroke="#1b1b18" stroke-width="1" fill="none" stroke-linecap="round"/><path class="trace" d="M130 401v6" stroke="#1b1b18" stroke-width="1" fill="none" stroke-linecap="round"/><path class="trace" d="M140 401v6" stroke="#1b1b18" stroke-width="1" fill="none" stroke-linecap="round"/><path class="trace" d="M150 401v6" stroke="#1b1b18" stroke-width="1" fill="none" stroke-linecap="round"/><path class="trace" d="M160 401v16" stroke="#1b1b18" stroke-width="1" fill="none" stroke-linecap="round"/><path class="trace" d="M170 401v6" stroke="#1b1b18" stroke-width="1" fill="none" stroke-linecap="round"/><path class="trace" d="M180 401v6" stroke="#1b1b18" stroke-width="1" fill="none" stroke-linecap="round"/><path class="trace" d="M190 401v6" stroke="#1b1b18" stroke-width="1" fill="none" stroke-linecap="round"/><path class="trace" d="M200 401v16" stroke="#1b1b18" stroke-width="1" fill="none" stroke-linecap="round"/><path class="trace" d="M210 401v6" stroke="#1b1b18" stroke-width="1" fill="none" stroke-linecap="round"/><path class="trace" d="M220 401v6" stroke="#1b1b18" stroke-width="1" fill="none" stroke-linecap="round"/><path class="trace" d="M230 401v6" stroke="#1b1b18" stroke-width="1" fill="none" stroke-linecap="round"/><path class="trace" d="M240 401v16" stroke="#1b1b18" stroke-width="1" fill="none" stroke-linecap="round"/><path class="trace" d="M250 401v6" stroke="#1b1b18" stroke-width="1" fill="none" stroke-linecap="round"/><path class="trace" d="M260 401v6" stroke="#1b1b18" stroke-width="1" fill="none" stroke-linecap="round"/><path class="trace" d="M270 401v6" stroke="#1b1b18" stroke-width="1" fill="none" stroke-linecap="round"/><path class="trace" d="M280 401v16" stroke="#1b1b18" stroke-width="1" fill="none" stroke-linecap="round"/><path class="trace" d="M290 401v6" stroke="#1b1b18" stroke-width="1" fill="none" stroke-linecap="round"/><path class="trace" d="M300 401v6" stroke="#1b1b18" stroke-width="1" fill="none" stroke-linecap="round"/><path class="trace" d="M310 401v6" stroke="#1b1b18" stroke-width="1" fill="none" stroke-linecap="round"/><path class="trace" d="M320 401v16" stroke="#1b1b18" stroke-width="1" fill="none" stroke-linecap="round"/><path class="trace" d="M330 401v6" stroke="#1b1b18" stroke-width="1" fill="none" stroke-linecap="round"/><path class="trace" d="M340 401v6" stroke="#1b1b18" stroke-width="1" fill="none" stroke-linecap="round"/><path class="trace" d="M350 401v6" stroke="#1b1b18" stroke-width="1" fill="none" stroke-linecap="round"/><path class="trace" d="M360 401v16" stroke="#1b1b18" stroke-width="1" fill="none" stroke-linecap="round"/><path class="trace" d="M370 401v6" stroke="#1b1b18" stroke-width="1" fill="none" stroke-linecap="round"/><path class="trace" d="M380 401v6" stroke="#1b1b18" stroke-width="1" fill="none" stroke-linecap="round"/><path class="trace" d="M390 401v6" stroke="#1b1b18" stroke-width="1" fill="none" stroke-linecap="round"/><path class="trace" d="M400 401v16" stroke="#1b1b18" stroke-width="1" fill="none" stroke-linecap="round"/><path class="trace" d="M410 401v6" stroke="#1b1b18" stroke-width="1" fill="none" stroke-linecap="round"/><path class="trace" d="M420 401v6" stroke="#1b1b18" stroke-width="1" fill="none" stroke-linecap="round"/><path class="trace" d="M430 401v6" stroke="#1b1b18" stroke-width="1" fill="none" stroke-linecap="round"/><path class="trace" d="M440 401v16" stroke="#1b1b18" stroke-width="1" fill="none" stroke-linecap="round"/><path class="trace" d="M450 401v6" stroke="#1b1b18" stroke-width="1" fill="none" stroke-linecap="round"/><path class="trace" d="M460 401v6" stroke="#1b1b18" stroke-width="1" fill="none" stroke-linecap="round"/><path class="trace" d="M470 401v6" stroke="#1b1b18" stroke-width="1" fill="none" stroke-linecap="round"/><path class="trace" d="M480 401v16" stroke="#1b1b18" stroke-width="1" fill="none" stroke-linecap="round"/><path class="trace" d="M490 401v6" stroke="#1b1b18" stroke-width="1" fill="none" stroke-linecap="round"/><path class="trace" d="M500 401v6" stroke="#1b1b18" stroke-width="1" fill="none" stroke-linecap="round"/><path class="trace" d="M510 401v6" stroke="#1b1b18" stroke-width="1" fill="none" stroke-linecap="round"/><path class="trace" d="M520 401v16" stroke="#1b1b18" stroke-width="1" fill="none" stroke-linecap="round"/><path class="trace" d="M530 401v6" stroke="#1b1b18" stroke-width="1" fill="none" stroke-linecap="round"/><path class="trace" d="M540 401v6" stroke="#1b1b18" stroke-width="1" fill="none" stroke-linecap="round"/><path class="trace" d="M550 401v6" stroke="#1b1b18" stroke-width="1" fill="none" stroke-linecap="round"/><path class="trace" d="M560 401v16" stroke="#1b1b18" stroke-width="1" fill="none" stroke-linecap="round"/></svg></div>
+<div class="story"><small>MSc dissertation</small><h3>A genetic variant linked to infertility in cattle</h3>
+    <p class="p-body">For my MSc, I studied a highly penetrant genetic variant linked to infertility in one breed of cattle. Before I could investigate the variant, I needed a reference genome. I assembled one from scratch using Oxford Nanopore and Illumina reads, then polished the assembly and used it for my analysis. The work is ongoing and a non-disclosure agreement limits what I can share.</p>
+    <div class="p-tools"><span class="tag">ONT</span><span class="tag">Illumina</span><span class="tag">de novo assembly</span><span class="tag">Polishing</span><span class="tag">HPC</span></div>
   </div>
-</footer>
+</article>
+<article class="slide">
+<div class="plate"><figure class="project-photo"><img decoding="async" loading="lazy" class="board" src="assets/amr-reader.png" alt="3D render of my green reader PCB with its mounted components" width="3840" height="2160"><figcaption>Reader PCB · Design render</figcaption></figure></div>
+<div class="story"><small>AMR-DxC-GE · 2026</small><h3>Designing a reader for the AMR challenge</h3>
+<p>I’m part of a team of students from Edinburgh and Gaza working on the Antimicrobial Diagnostics Challenge. We’re looking at how to make testing for antibiotic resistance more accessible where equipment is limited. My part of the project includes designing the reader’s circuit board. This is a render of my design while the work is still in progress.</p>
+<div class="p-tools"><span>PCB design</span><span>KiCad</span><span>Blender</span></div></div>
+</article>
+<article class="slide">
+<div class="plate"><figure class="project-photo sensor"><img class="bench" src="assets/sensor-test.png" alt="Testing a milk sample with the measuring instrument"><img class="sensor-design" src="assets/milk-sensor.png" alt="Electrode design for the milk sensor"><figcaption>Sensor design and bench testing</figcaption></figure></div>
+<div class="story"><small>Chanakya UG Fellowship · IIT Roorkee</small><h3>Can we test milk for adulteration in the field?</h3>
+<p>I worked with the Electrical and Electronics team at IIT Roorkee to develop a sensor for detecting milk adulteration. I ran assays to check the device’s readings and learnt to work with microcontrollers and an LCR meter. Our paper, <em>Sustainable Milk Adulterant Testing in the Field</em>, was selected for IEEE CONNECT 2025.</p>
+<div class="p-tools"><span>iHUB DivyaSampark</span><span>Sensor design</span><span>Instrumentation</span></div></div>
+</article>
+<article class="slide">
+<div class="plate"><svg viewBox="0 0 600 460" aria-hidden="true" fill="none" style="background:#213d3d"><path class="fold-line" d="M96 278 C73 50 437 62 351 197 S158 344 268 361 S618 168 422 112 Q333 93 134 319" stroke="#f7e9c9" stroke-width="2.2"/><path class="fold-line" d="M99 276 C76 52 433 66 348 199 S161 345 270 359 S615 171 420 114 Q330 95 137 317" stroke="#f7e9c9" stroke-width="2.2"/><path class="fold-line" d="M102 274 C79 54 429 70 345 201 S164 346 272 357 S612 174 418 116 Q327 97 140 315" stroke="#f7e9c9" stroke-width="2.2"/><path class="fold-line" d="M105 272 C82 56 425 74 342 203 S167 347 274 355 S609 177 416 118 Q324 99 143 313" stroke="#f7e9c9" stroke-width="2.2"/><path class="fold-line" d="M108 270 C85 58 421 78 339 205 S170 348 276 353 S606 180 414 120 Q321 101 146 311" stroke="#f7e9c9" stroke-width="2.2"/><path class="fold-line" d="M111 268 C88 60 417 82 336 207 S173 349 278 351 S603 183 412 122 Q318 103 149 309" stroke="#f7e9c9" stroke-width="2.2"/><path class="fold-line" d="M114 266 C91 62 413 86 333 209 S176 350 280 349 S600 186 410 124 Q315 105 152 307" stroke="#f7e9c9" stroke-width="2.2"/><path class="fold-line" d="M117 264 C94 64 409 90 330 211 S179 351 282 347 S597 189 408 126 Q312 107 155 305" stroke="#f7e9c9" stroke-width="2.2"/><path class="fold-line" d="M120 262 C97 66 405 94 327 213 S182 352 284 345 S594 192 406 128 Q309 109 158 303" stroke="#f7e9c9" stroke-width="2.2"/><path class="fold-line" d="M123 260 C100 68 401 98 324 215 S185 353 286 343 S591 195 404 130 Q306 111 161 301" stroke="#f7e9c9" stroke-width="2.2"/><path class="fold-line" d="M126 258 C103 70 397 102 321 217 S188 354 288 341 S588 198 402 132 Q303 113 164 299" stroke="#f67752" stroke-width="2.2"/><path class="fold-line" d="M129 256 C106 72 393 106 318 219 S191 355 290 339 S585 201 400 134 Q300 115 167 297" stroke="#f67752" stroke-width="2.2"/><path class="fold-line" d="M132 254 C109 74 389 110 315 221 S194 356 292 337 S582 204 398 136 Q297 117 170 295" stroke="#f67752" stroke-width="2.2"/><path class="fold-line" d="M135 252 C112 76 385 114 312 223 S197 357 294 335 S579 207 396 138 Q294 119 173 293" stroke="#f67752" stroke-width="2.2"/><path class="fold-line" d="M138 250 C115 78 381 118 309 225 S200 358 296 333 S576 210 394 140 Q291 121 176 291" stroke="#f67752" stroke-width="2.2"/><path class="fold-line" d="M141 248 C118 80 377 122 306 227 S203 359 298 331 S573 213 392 142 Q288 123 179 289" stroke="#f67752" stroke-width="2.2"/><path class="fold-line" d="M144 246 C121 82 373 126 303 229 S206 360 300 329 S570 216 390 144 Q285 125 182 287" stroke="#f67752" stroke-width="2.2"/><path class="fold-line" d="M147 244 C124 84 369 130 300 231 S209 361 302 327 S567 219 388 146 Q282 127 185 285" stroke="#f67752" stroke-width="2.2"/><path class="fold-line" d="M150 242 C127 86 365 134 297 233 S212 362 304 325 S564 222 386 148 Q279 129 188 283" stroke="#f67752" stroke-width="2.2"/><path class="fold-line" d="M153 240 C130 88 361 138 294 235 S215 363 306 323 S561 225 384 150 Q276 131 191 281" stroke="#f67752" stroke-width="2.2"/><path class="fold-line" d="M156 238 C133 90 357 142 291 237 S218 364 308 321 S558 228 382 152 Q273 133 194 279" stroke="#f67752" stroke-width="2.2"/><text x="300" y="423" text-anchor="middle" font-family="Mono,monospace" font-size="14" fill="#f7e9c9">Protein modelling / Illustration</text></svg></div>
+<div class="story"><small>B.Tech dissertation · Sharda University</small><h3>Exploring potential drug targets in <em>Acinetobacter baumannii</em></h3>
+<p>For my biotechnology degree, I studied proteins involved in building the cell wall of <em>Acinetobacter baumannii</em>. I used computational models to look at how potential inhibitors might interact with these proteins. The models helped me compare candidates. Whether those candidates work in the lab is a separate question.</p>
+<div class="p-tools"><span>Protein modelling</span><span>Drug discovery</span><span>Molecular simulations</span></div></div>
+</article>
 
-<script src="./assets/js/vendor/gsap.min.js"></script>
-<script src="./assets/js/vendor/ScrollTrigger.min.js"></script>
-<script type="importmap">{ "imports": { "three": "./assets/js/vendor/three.module.min.js" } }</script>
-<script type="module" src="./assets/js/journey.js"></script>
-</body>
-</html>
+<article class="slide">
+<div class="plate" style="background:#ffdac4" aria-hidden="true"><svg class="mouse" viewBox="0 0 600 460" fill="#201e1c" stroke="#201e1c" stroke-linecap="round" stroke-linejoin="round">
+<circle class="grow" cx="295" cy="215" r="170" fill="#f15b38" stroke="none"/>
+<path d="M58 363H542" stroke-width="3"/>
+<g class="rodent">
+<path class="mouse-tail" d="M193 307C131 360 55 341 58 264S144 214 109 143Q98 122 71 118" fill="none" stroke-width="8"/>
+<path d="M292 318Q301 360 330 361H393Q389 352 370 351L350 306M389 300L411 360H455Q450 351 431 349L427 288"/>
+<path d="M159 311C115 243 193 139 306 146Q363 148 410 207L424 290Q394 332 315 336L253 341Q209 352 159 311Z"/>
+<path fill="#fff2d7" stroke="none" d="M262 319Q361 336 396 249L461 281Q393 353 262 319Z"/>
+<path d="M347 291Q372 318 376 350L398 353 406 362 359 361 325 302" stroke-width="3"/>
+<path d="M168 300Q153 223 236 215Q292 218 273 291L248 329 309 353 316 362H200Q163 343 168 300Z"/>
+<g fill="none" stroke="#fff1d8" stroke-width="3">
+<path d="M194 240Q215 208 251 225Q286 246 257 296L243 328 282 346"/>
+<path d="M202 246l15 -12M207 254l13 -11M214 261l11 -10M191 309l14 20M198 305l16 21M207 304l15 18M262 172l23 -6M266 180l22 -6M272 187l21 -6"/>
+</g>
+<g class="mouse-head">
+<ellipse cx="438" cy="171" rx="39" ry="47" transform="rotate(18 438 171)"/>
+<ellipse cx="440" cy="171" rx="28" ry="36" fill="#faaf98"/>
+<path d="M346 230Q389 136 452 190Q469 204 487 231L532 268Q497 309 395 301Z"/>
+<path d="M375 282Q442 298 511 263L531 271Q493 312 398 302Z" stroke="none" fill="#fff2d7"/>
+<g class="mouse-ear">
+<path d="M393 224C353 237 315 192 324 151C332 110 391 103 408 148Q423 190 393 224Z" stroke-width="3"/>
+<path d="M385 209Q320 169 356 139C390 119 421 179 385 209Z" fill="#faa78e"/>
+<path d="M380 200Q353 182 363 161Q375 147 390 178Q375 171 380 200"/>
+</g>
+<g class="mouse-eye">
+<ellipse cx="448" cy="231" rx="14" ry="15" fill="#fff2d7"/>
+<circle cx="450" cy="231" r="11"/><circle cx="454" cy="227" r="3.6" fill="white" stroke="none"/>
+</g>
+<path d="M430 214l16 -5M402 257l18 6M402 267l14 4M409 278l9 2" stroke="#fff2d7" stroke-width="2.8"/>
+<g class="whiskers" fill="none" stroke-width="2">
+<path d="M493 267Q535 245 560 248M494 271Q530 263 573 272M494 275Q531 276 560 299M498 279Q527 292 536 317"/>
+</g>
+<ellipse cx="530" cy="267" rx="8" ry="7" fill="#ed9276" stroke-width="3"/>
+</g></g>
+<g stroke="none" font-family="Mono,monospace" font-size="15" text-anchor="middle"><text x="300" y="421">Mus musculus  /  Isl1</text></g></svg></div>
+<div class="story"><small>RNA sequencing</small><h3>How does an <em>Isl1</em> mutation affect gene expression?</h3>
+    <p class="p-body">I used published RNA-seq data to compare healthy mouse embryonic tissue with tissue carrying an <em>Isl1</em> mutation. I wanted to keep track of which genes went up or down, so I ranked them using a signed test statistic for the pathway analysis. Raw p-values alone don’t tell you the direction of the change. The clearest differences involved hypoxia, epithelial-to-mesenchymal transition (EMT) and angiogenesis. That fits with the defects in placental blood vessels reported for this mutation.</p>
+    <div class="p-tools"><span class="tag">STAR</span><span class="tag">featureCounts</span><span class="tag">DESeq2</span><span class="tag">fgsea</span><span class="tag">R</span></div>
+  </div>
+</article>
+<article class="slide">
+<div class="plate" style="background:#e3e8d5" aria-hidden="true"><svg viewBox="0 0 600 460" fill="#1b2826" stroke="#1b2826" stroke-linejoin="round" stroke-linecap="round">
+<circle class="grow" cx="300" cy="220" r="174" stroke="none" fill="#9eb9a7"/>
+<g class="crab"><g transform="rotate(52 300 220)">
+<path class="telson" d="M291 300L300 462 309 300Z"/>
+<path d="M217 211L220 258 246 309 287 326H313L354 309 380 258 383 211Z"/>
+<path d="M300 43C182 43 142 160 177 273L218 226Q300 250 382 226L423 273C458 160 418 43 300 43Z"/>
+<g fill="none" stroke="#e3e8d5" stroke-width="3">
+<path d="M185 239C163 118 228 57 300 57S437 118 415 239M209 203Q300 238 391 203M300 79V214M269 87Q226 123 248 206M331 87Q374 123 352 206M300 246V311"/>
+<path d="M235 248l21 3M365 248l-21 3"/><path stroke="#1b2826" stroke-width="5" d="M224 248l-20 17M376 248l20 17"/><path d="M241 259l21 3M359 259l-21 3"/><path stroke="#1b2826" stroke-width="5" d="M230 259l-20 17M370 259l20 17"/><path d="M247 270l21 3M353 270l-21 3"/><path stroke="#1b2826" stroke-width="5" d="M236 270l-20 17M364 270l20 17"/><path d="M253 281l21 3M347 281l-21 3"/><path stroke="#1b2826" stroke-width="5" d="M242 281l-20 17M358 281l20 17"/><path d="M259 292l21 3M341 292l-21 3"/><path stroke="#1b2826" stroke-width="5" d="M248 292l-20 17M352 292l20 17"/><path d="M265 303l21 3M335 303l-21 3"/><path stroke="#1b2826" stroke-width="5" d="M254 303l-20 17M346 303l20 17"/>
+</g>
+<g fill="#f66842"><ellipse cx="220" cy="155" rx="7" ry="13"/><ellipse cx="380" cy="155" rx="7" ry="13"/></g></g></g>
+<text x="300" y="431" text-anchor="middle" font-family="Mono,monospace" font-size="15" stroke="none">Horseshoe crab</text></svg></div>
+<div class="story"><small>Phylogenetics</small><h3>What can a single gene tell us?</h3>
+    <p class="p-body">Where do horseshoe crabs fit in the arachnid family tree? I built maximum-likelihood trees using a mitochondrial marker and a nuclear marker across several evolutionary models. The answer changed depending on which marker I used.</p><p>I also looked at nitrogen fixation in ten species of cyanobacteria. Across more than 43,000 proteins, I searched for genes that occurred in the same species as a key nitrogen-fixation gene. Of the genes I flagged, 81% already had a documented role in nitrogen fixation.</p>
+    <div class="p-tools"><span class="tag">MAFFT</span><span class="tag">IQ-TREE 2</span><span class="tag">OrthoFinder</span><span class="tag">DIAMOND</span></div>
+  </div>
+</article>
+<article class="slide">
+<div class="plate" style="background:#c8d7c2" aria-hidden="true"><svg viewBox="0 0 600 460"><path class="trace" d="M300 426Q310 340 336 277T304 34" stroke="#1b1b18" stroke-width="5" fill="none" stroke-linecap="round"/><g transform="translate(300 385) scale(-1 1) rotate(0)"><path class="rise" d="M0 0Q70 -82 180 -54Q91 10 0 0Z" fill="#1b1b18"/><path class="trace" d="M0 0Q76 -47 154 -50" stroke="#f8f7f1" stroke-width="1.5" fill="none" stroke-linecap="round"/></g><g transform="translate(309 356) scale(1 1) rotate(-3)"><path class="rise" d="M0 0Q70 -82 180 -54Q91 10 0 0Z" fill="#ee4929"/><path class="trace" d="M0 0Q76 -47 154 -50" stroke="#f8f7f1" stroke-width="1.5" fill="none" stroke-linecap="round"/></g><g transform="translate(319 327) scale(-1 1) rotate(-6)"><path class="rise" d="M0 0Q70 -82 180 -54Q91 10 0 0Z" fill="#1b1b18"/><path class="trace" d="M0 0Q76 -47 154 -50" stroke="#f8f7f1" stroke-width="1.5" fill="none" stroke-linecap="round"/></g><g transform="translate(327 298) scale(1 1) rotate(-9)"><path class="rise" d="M0 0Q70 -82 180 -54Q91 10 0 0Z" fill="#1b1b18"/><path class="trace" d="M0 0Q76 -47 154 -50" stroke="#f8f7f1" stroke-width="1.5" fill="none" stroke-linecap="round"/></g><g transform="translate(333 269) scale(-1 1) rotate(-12)"><path class="rise" d="M0 0Q70 -82 180 -54Q91 10 0 0Z" fill="#ee4929"/><path class="trace" d="M0 0Q76 -47 154 -50" stroke="#f8f7f1" stroke-width="1.5" fill="none" stroke-linecap="round"/></g><g transform="translate(337 240) scale(1 1) rotate(-15)"><path class="rise" d="M0 0Q70 -82 180 -54Q91 10 0 0Z" fill="#1b1b18"/><path class="trace" d="M0 0Q76 -47 154 -50" stroke="#f8f7f1" stroke-width="1.5" fill="none" stroke-linecap="round"/></g><g transform="translate(339 211) scale(-1 1) rotate(-18)"><path class="rise" d="M0 0Q70 -82 180 -54Q91 10 0 0Z" fill="#1b1b18"/><path class="trace" d="M0 0Q76 -47 154 -50" stroke="#f8f7f1" stroke-width="1.5" fill="none" stroke-linecap="round"/></g><g transform="translate(339 182) scale(1 1) rotate(-21)"><path class="rise" d="M0 0Q70 -82 180 -54Q91 10 0 0Z" fill="#ee4929"/><path class="trace" d="M0 0Q76 -47 154 -50" stroke="#f8f7f1" stroke-width="1.5" fill="none" stroke-linecap="round"/></g><g transform="translate(336 153) scale(-1 1) rotate(-24)"><path class="rise" d="M0 0Q70 -82 180 -54Q91 10 0 0Z" fill="#1b1b18"/><path class="trace" d="M0 0Q76 -47 154 -50" stroke="#f8f7f1" stroke-width="1.5" fill="none" stroke-linecap="round"/></g><g transform="translate(331 124) scale(1 1) rotate(-27)"><path class="rise" d="M0 0Q70 -82 180 -54Q91 10 0 0Z" fill="#1b1b18"/><path class="trace" d="M0 0Q76 -47 154 -50" stroke="#f8f7f1" stroke-width="1.5" fill="none" stroke-linecap="round"/></g><g transform="translate(323 95) scale(-1 1) rotate(-30)"><path class="rise" d="M0 0Q70 -82 180 -54Q91 10 0 0Z" fill="#ee4929"/><path class="trace" d="M0 0Q76 -47 154 -50" stroke="#f8f7f1" stroke-width="1.5" fill="none" stroke-linecap="round"/></g><g transform="translate(315 66) scale(1 1) rotate(-33)"><path class="rise" d="M0 0Q70 -82 180 -54Q91 10 0 0Z" fill="#1b1b18"/><path class="trace" d="M0 0Q76 -47 154 -50" stroke="#f8f7f1" stroke-width="1.5" fill="none" stroke-linecap="round"/></g></svg></div>
+<div class="story"><small>Genome assembly</small><h3>Can one willow genome stand in for its relatives?</h3>
+    <p class="p-body">A conservation project might have the budget to sequence just one reference genome. I wanted to know how useful it would be for a related species. I used Darwin Tree of Life data for a rare Scottish montane willow to compare two assemblers. I took the more complete, less fragmented assembly and mapped reads from that willow and a related species to it. The mapping rate dropped by about 5% for the second species. For these two willows, a shared reference looks promising.</p>
+    <div class="p-tools"><span class="tag">Hifiasm</span><span class="tag">bwa-mem2</span><span class="tag">Minimap2</span><span class="tag">samtools</span><span class="tag">IGV</span></div>
+  </div>
+</article>
+<article class="slide">
+<div class="plate" style="background:#d7e4ef" aria-hidden="true"><svg viewBox="0 0 600 460"><path class="trace" d="M40 55v16" stroke="#1b1b18" stroke-width="1" fill="none" stroke-linecap="round"/><path class="trace" d="M50 55v6" stroke="#1b1b18" stroke-width="1" fill="none" stroke-linecap="round"/><path class="trace" d="M60 55v6" stroke="#1b1b18" stroke-width="1" fill="none" stroke-linecap="round"/><path class="trace" d="M70 55v6" stroke="#1b1b18" stroke-width="1" fill="none" stroke-linecap="round"/><path class="trace" d="M80 55v16" stroke="#1b1b18" stroke-width="1" fill="none" stroke-linecap="round"/><path class="trace" d="M90 55v6" stroke="#1b1b18" stroke-width="1" fill="none" stroke-linecap="round"/><path class="trace" d="M100 55v6" stroke="#1b1b18" stroke-width="1" fill="none" stroke-linecap="round"/><path class="trace" d="M110 55v6" stroke="#1b1b18" stroke-width="1" fill="none" stroke-linecap="round"/><path class="trace" d="M120 55v16" stroke="#1b1b18" stroke-width="1" fill="none" stroke-linecap="round"/><path class="trace" d="M130 55v6" stroke="#1b1b18" stroke-width="1" fill="none" stroke-linecap="round"/><path class="trace" d="M140 55v6" stroke="#1b1b18" stroke-width="1" fill="none" stroke-linecap="round"/><path class="trace" d="M150 55v6" stroke="#1b1b18" stroke-width="1" fill="none" stroke-linecap="round"/><path class="trace" d="M160 55v16" stroke="#1b1b18" stroke-width="1" fill="none" stroke-linecap="round"/><path class="trace" d="M170 55v6" stroke="#1b1b18" stroke-width="1" fill="none" stroke-linecap="round"/><path class="trace" d="M180 55v6" stroke="#1b1b18" stroke-width="1" fill="none" stroke-linecap="round"/><path class="trace" d="M190 55v6" stroke="#1b1b18" stroke-width="1" fill="none" stroke-linecap="round"/><path class="trace" d="M200 55v16" stroke="#1b1b18" stroke-width="1" fill="none" stroke-linecap="round"/><path class="trace" d="M210 55v6" stroke="#1b1b18" stroke-width="1" fill="none" stroke-linecap="round"/><path class="trace" d="M220 55v6" stroke="#1b1b18" stroke-width="1" fill="none" stroke-linecap="round"/><path class="trace" d="M230 55v6" stroke="#1b1b18" stroke-width="1" fill="none" stroke-linecap="round"/><path class="trace" d="M240 55v16" stroke="#1b1b18" stroke-width="1" fill="none" stroke-linecap="round"/><path class="trace" d="M250 55v6" stroke="#1b1b18" stroke-width="1" fill="none" stroke-linecap="round"/><path class="trace" d="M260 55v6" stroke="#1b1b18" stroke-width="1" fill="none" stroke-linecap="round"/><path class="trace" d="M270 55v6" stroke="#1b1b18" stroke-width="1" fill="none" stroke-linecap="round"/><path class="trace" d="M280 55v16" stroke="#1b1b18" stroke-width="1" fill="none" stroke-linecap="round"/><path class="trace" d="M290 55v6" stroke="#1b1b18" stroke-width="1" fill="none" stroke-linecap="round"/><path class="trace" d="M300 55v6" stroke="#1b1b18" stroke-width="1" fill="none" stroke-linecap="round"/><path class="trace" d="M310 55v6" stroke="#1b1b18" stroke-width="1" fill="none" stroke-linecap="round"/><path class="trace" d="M320 55v16" stroke="#1b1b18" stroke-width="1" fill="none" stroke-linecap="round"/><path class="trace" d="M330 55v6" stroke="#1b1b18" stroke-width="1" fill="none" stroke-linecap="round"/><path class="trace" d="M340 55v6" stroke="#1b1b18" stroke-width="1" fill="none" stroke-linecap="round"/><path class="trace" d="M350 55v6" stroke="#1b1b18" stroke-width="1" fill="none" stroke-linecap="round"/><path class="trace" d="M360 55v16" stroke="#1b1b18" stroke-width="1" fill="none" stroke-linecap="round"/><path class="trace" d="M370 55v6" stroke="#1b1b18" stroke-width="1" fill="none" stroke-linecap="round"/><path class="trace" d="M380 55v6" stroke="#1b1b18" stroke-width="1" fill="none" stroke-linecap="round"/><path class="trace" d="M390 55v6" stroke="#1b1b18" stroke-width="1" fill="none" stroke-linecap="round"/><path class="trace" d="M400 55v16" stroke="#1b1b18" stroke-width="1" fill="none" stroke-linecap="round"/><path class="trace" d="M410 55v6" stroke="#1b1b18" stroke-width="1" fill="none" stroke-linecap="round"/><path class="trace" d="M420 55v6" stroke="#1b1b18" stroke-width="1" fill="none" stroke-linecap="round"/><path class="trace" d="M430 55v6" stroke="#1b1b18" stroke-width="1" fill="none" stroke-linecap="round"/><path class="trace" d="M440 55v16" stroke="#1b1b18" stroke-width="1" fill="none" stroke-linecap="round"/><path class="trace" d="M450 55v6" stroke="#1b1b18" stroke-width="1" fill="none" stroke-linecap="round"/><path class="trace" d="M460 55v6" stroke="#1b1b18" stroke-width="1" fill="none" stroke-linecap="round"/><path class="trace" d="M470 55v6" stroke="#1b1b18" stroke-width="1" fill="none" stroke-linecap="round"/><path class="trace" d="M480 55v16" stroke="#1b1b18" stroke-width="1" fill="none" stroke-linecap="round"/><path class="trace" d="M490 55v6" stroke="#1b1b18" stroke-width="1" fill="none" stroke-linecap="round"/><path class="trace" d="M500 55v6" stroke="#1b1b18" stroke-width="1" fill="none" stroke-linecap="round"/><path class="trace" d="M510 55v6" stroke="#1b1b18" stroke-width="1" fill="none" stroke-linecap="round"/><path class="trace" d="M520 55v16" stroke="#1b1b18" stroke-width="1" fill="none" stroke-linecap="round"/><path class="trace" d="M530 55v6" stroke="#1b1b18" stroke-width="1" fill="none" stroke-linecap="round"/><path class="trace" d="M540 55v6" stroke="#1b1b18" stroke-width="1" fill="none" stroke-linecap="round"/><path class="trace" d="M550 55v6" stroke="#1b1b18" stroke-width="1" fill="none" stroke-linecap="round"/><path class="trace" d="M560 55v16" stroke="#1b1b18" stroke-width="1" fill="none" stroke-linecap="round"/><g class="rise"><text x="60" y="126" fill="#1b1b18" font-family="Mono,monospace" font-size="34">A</text></g><g class="rise"><text x="98" y="126" fill="#1b1b18" font-family="Mono,monospace" font-size="34">T</text></g><g class="rise"><text x="136" y="126" fill="#1b1b18" font-family="Mono,monospace" font-size="34">C</text></g><g class="rise"><text x="174" y="126" fill="#1b1b18" font-family="Mono,monospace" font-size="34">-</text></g><g class="rise"><text x="212" y="126" fill="#ee4929" font-family="Mono,monospace" font-size="34">G</text></g><g class="rise"><text x="250" y="126" fill="#1b1b18" font-family="Mono,monospace" font-size="34">A</text></g><g class="rise"><text x="288" y="126" fill="#1b1b18" font-family="Mono,monospace" font-size="34">A</text></g><g class="rise"><text x="326" y="126" fill="#1b1b18" font-family="Mono,monospace" font-size="34">T</text></g><g class="rise"><text x="364" y="126" fill="#1b1b18" font-family="Mono,monospace" font-size="34">C</text></g><g class="rise"><text x="402" y="126" fill="#ee4929" font-family="Mono,monospace" font-size="34">T</text></g><g class="rise"><text x="440" y="126" fill="#1b1b18" font-family="Mono,monospace" font-size="34">G</text></g><g class="rise"><text x="478" y="126" fill="#1b1b18" font-family="Mono,monospace" font-size="34">A</text></g><g class="rise"><text x="516" y="126" fill="#1b1b18" font-family="Mono,monospace" font-size="34">C</text></g><g class="rise"><text x="60" y="170" fill="#1b1b18" font-family="Mono,monospace" font-size="34">A</text></g><g class="rise"><text x="98" y="170" fill="#1b1b18" font-family="Mono,monospace" font-size="34">T</text></g><g class="rise"><text x="136" y="170" fill="#1b1b18" font-family="Mono,monospace" font-size="34">C</text></g><g class="rise"><text x="174" y="170" fill="#1b1b18" font-family="Mono,monospace" font-size="34">-</text></g><g class="rise"><text x="212" y="170" fill="#ee4929" font-family="Mono,monospace" font-size="34">A</text></g><g class="rise"><text x="250" y="170" fill="#1b1b18" font-family="Mono,monospace" font-size="34">A</text></g><g class="rise"><text x="288" y="170" fill="#1b1b18" font-family="Mono,monospace" font-size="34">A</text></g><g class="rise"><text x="326" y="170" fill="#1b1b18" font-family="Mono,monospace" font-size="34">T</text></g><g class="rise"><text x="364" y="170" fill="#1b1b18" font-family="Mono,monospace" font-size="34">C</text></g><g class="rise"><text x="402" y="170" fill="#ee4929" font-family="Mono,monospace" font-size="34">G</text></g><g class="rise"><text x="440" y="170" fill="#1b1b18" font-family="Mono,monospace" font-size="34">G</text></g><g class="rise"><text x="478" y="170" fill="#1b1b18" font-family="Mono,monospace" font-size="34">A</text></g><g class="rise"><text x="516" y="170" fill="#1b1b18" font-family="Mono,monospace" font-size="34">C</text></g><g class="rise"><text x="60" y="214" fill="#1b1b18" font-family="Mono,monospace" font-size="34">A</text></g><g class="rise"><text x="98" y="214" fill="#1b1b18" font-family="Mono,monospace" font-size="34">T</text></g><g class="rise"><text x="136" y="214" fill="#1b1b18" font-family="Mono,monospace" font-size="34">C</text></g><g class="rise"><text x="174" y="214" fill="#1b1b18" font-family="Mono,monospace" font-size="34">-</text></g><g class="rise"><text x="212" y="214" fill="#ee4929" font-family="Mono,monospace" font-size="34">A</text></g><g class="rise"><text x="250" y="214" fill="#1b1b18" font-family="Mono,monospace" font-size="34">A</text></g><g class="rise"><text x="288" y="214" fill="#1b1b18" font-family="Mono,monospace" font-size="34">A</text></g><g class="rise"><text x="326" y="214" fill="#1b1b18" font-family="Mono,monospace" font-size="34">T</text></g><g class="rise"><text x="364" y="214" fill="#1b1b18" font-family="Mono,monospace" font-size="34">C</text></g><g class="rise"><text x="402" y="214" fill="#ee4929" font-family="Mono,monospace" font-size="34">A</text></g><g class="rise"><text x="440" y="214" fill="#1b1b18" font-family="Mono,monospace" font-size="34">G</text></g><g class="rise"><text x="478" y="214" fill="#1b1b18" font-family="Mono,monospace" font-size="34">A</text></g><g class="rise"><text x="516" y="214" fill="#1b1b18" font-family="Mono,monospace" font-size="34">C</text></g><g class="rise"><text x="60" y="258" fill="#1b1b18" font-family="Mono,monospace" font-size="34">A</text></g><g class="rise"><text x="98" y="258" fill="#1b1b18" font-family="Mono,monospace" font-size="34">T</text></g><g class="rise"><text x="136" y="258" fill="#1b1b18" font-family="Mono,monospace" font-size="34">C</text></g><g class="rise"><text x="174" y="258" fill="#1b1b18" font-family="Mono,monospace" font-size="34">-</text></g><g class="rise"><text x="212" y="258" fill="#ee4929" font-family="Mono,monospace" font-size="34">T</text></g><g class="rise"><text x="250" y="258" fill="#1b1b18" font-family="Mono,monospace" font-size="34">A</text></g><g class="rise"><text x="288" y="258" fill="#1b1b18" font-family="Mono,monospace" font-size="34">A</text></g><g class="rise"><text x="326" y="258" fill="#1b1b18" font-family="Mono,monospace" font-size="34">T</text></g><g class="rise"><text x="364" y="258" fill="#1b1b18" font-family="Mono,monospace" font-size="34">C</text></g><g class="rise"><text x="402" y="258" fill="#ee4929" font-family="Mono,monospace" font-size="34">C</text></g><g class="rise"><text x="440" y="258" fill="#1b1b18" font-family="Mono,monospace" font-size="34">G</text></g><g class="rise"><text x="478" y="258" fill="#1b1b18" font-family="Mono,monospace" font-size="34">A</text></g><g class="rise"><text x="516" y="258" fill="#1b1b18" font-family="Mono,monospace" font-size="34">C</text></g><g class="rise"><text x="60" y="302" fill="#1b1b18" font-family="Mono,monospace" font-size="34">A</text></g><g class="rise"><text x="98" y="302" fill="#1b1b18" font-family="Mono,monospace" font-size="34">T</text></g><g class="rise"><text x="136" y="302" fill="#1b1b18" font-family="Mono,monospace" font-size="34">C</text></g><g class="rise"><text x="174" y="302" fill="#1b1b18" font-family="Mono,monospace" font-size="34">-</text></g><g class="rise"><text x="212" y="302" fill="#ee4929" font-family="Mono,monospace" font-size="34">C</text></g><g class="rise"><text x="250" y="302" fill="#1b1b18" font-family="Mono,monospace" font-size="34">A</text></g><g class="rise"><text x="288" y="302" fill="#1b1b18" font-family="Mono,monospace" font-size="34">A</text></g><g class="rise"><text x="326" y="302" fill="#1b1b18" font-family="Mono,monospace" font-size="34">T</text></g><g class="rise"><text x="364" y="302" fill="#1b1b18" font-family="Mono,monospace" font-size="34">C</text></g><g class="rise"><text x="402" y="302" fill="#ee4929" font-family="Mono,monospace" font-size="34">A</text></g><g class="rise"><text x="440" y="302" fill="#1b1b18" font-family="Mono,monospace" font-size="34">G</text></g><g class="rise"><text x="478" y="302" fill="#1b1b18" font-family="Mono,monospace" font-size="34">A</text></g><g class="rise"><text x="516" y="302" fill="#1b1b18" font-family="Mono,monospace" font-size="34">C</text></g><g class="rise"><text x="60" y="346" fill="#1b1b18" font-family="Mono,monospace" font-size="34">A</text></g><g class="rise"><text x="98" y="346" fill="#1b1b18" font-family="Mono,monospace" font-size="34">T</text></g><g class="rise"><text x="136" y="346" fill="#1b1b18" font-family="Mono,monospace" font-size="34">C</text></g><g class="rise"><text x="174" y="346" fill="#1b1b18" font-family="Mono,monospace" font-size="34">-</text></g><g class="rise"><text x="212" y="346" fill="#ee4929" font-family="Mono,monospace" font-size="34">T</text></g><g class="rise"><text x="250" y="346" fill="#1b1b18" font-family="Mono,monospace" font-size="34">A</text></g><g class="rise"><text x="288" y="346" fill="#1b1b18" font-family="Mono,monospace" font-size="34">A</text></g><g class="rise"><text x="326" y="346" fill="#1b1b18" font-family="Mono,monospace" font-size="34">T</text></g><g class="rise"><text x="364" y="346" fill="#1b1b18" font-family="Mono,monospace" font-size="34">C</text></g><g class="rise"><text x="402" y="346" fill="#ee4929" font-family="Mono,monospace" font-size="34">T</text></g><g class="rise"><text x="440" y="346" fill="#1b1b18" font-family="Mono,monospace" font-size="34">G</text></g><g class="rise"><text x="478" y="346" fill="#1b1b18" font-family="Mono,monospace" font-size="34">A</text></g><g class="rise"><text x="516" y="346" fill="#1b1b18" font-family="Mono,monospace" font-size="34">C</text></g><g class="rise"><text x="60" y="390" fill="#1b1b18" font-family="Mono,monospace" font-size="34">A</text></g><g class="rise"><text x="98" y="390" fill="#1b1b18" font-family="Mono,monospace" font-size="34">T</text></g><g class="rise"><text x="136" y="390" fill="#1b1b18" font-family="Mono,monospace" font-size="34">C</text></g><g class="rise"><text x="174" y="390" fill="#1b1b18" font-family="Mono,monospace" font-size="34">-</text></g><g class="rise"><text x="212" y="390" fill="#ee4929" font-family="Mono,monospace" font-size="34">G</text></g><g class="rise"><text x="250" y="390" fill="#1b1b18" font-family="Mono,monospace" font-size="34">A</text></g><g class="rise"><text x="288" y="390" fill="#1b1b18" font-family="Mono,monospace" font-size="34">A</text></g><g class="rise"><text x="326" y="390" fill="#1b1b18" font-family="Mono,monospace" font-size="34">T</text></g><g class="rise"><text x="364" y="390" fill="#1b1b18" font-family="Mono,monospace" font-size="34">C</text></g><g class="rise"><text x="402" y="390" fill="#ee4929" font-family="Mono,monospace" font-size="34">C</text></g><g class="rise"><text x="440" y="390" fill="#1b1b18" font-family="Mono,monospace" font-size="34">G</text></g><g class="rise"><text x="478" y="390" fill="#1b1b18" font-family="Mono,monospace" font-size="34">A</text></g><g class="rise"><text x="516" y="390" fill="#1b1b18" font-family="Mono,monospace" font-size="34">C</text></g></svg></div>
+<div class="story"><small>Software</small><h3>Testing a sequence alignment toolkit</h3>
+    <p class="p-body">While testing an existing sequence alignment tool, I found five bugs. I fixed and documented each one, then added input checks to catch errors that could otherwise give someone a plausible but wrong result. The Python toolkit brings BLAST, Smith-Waterman alignment and statistics into one interface. It also supports configurable scoring and includes 32 tests, some of which check the output against known results.</p>
+    <div class="p-tools"><span class="tag">Python</span><span class="tag">argparse</span><span class="tag">unittest</span></div>
+  </div>
+</article>
+<article class="slide">
+<div class="plate" style="background:#e1dcee" aria-hidden="true"><svg viewBox="0 0 600 460"><path class="trace" d="M120 115Q120 250 300 250V340" stroke="#1b1b18" stroke-width="4" fill="none" stroke-linecap="round"/><path class="trace" d="M300 115Q300 250 300 250V340" stroke="#1b1b18" stroke-width="4" fill="none" stroke-linecap="round"/><path class="trace" d="M480 115Q480 250 300 250V340" stroke="#1b1b18" stroke-width="4" fill="none" stroke-linecap="round"/><g class="grow"><circle cx="120" cy="115" r="68" fill="#1b1b18"/><text x="80" y="122" fill="#f8f7f1" font-family="Mono,monospace" font-size="19">BioMart</text></g><g class="grow"><circle cx="300" cy="115" r="68" fill="#1b1b18"/><text x="260" y="122" fill="#f8f7f1" font-family="Mono,monospace" font-size="19">STRING</text></g><g class="grow"><circle cx="480" cy="115" r="68" fill="#1b1b18"/><text x="440" y="122" fill="#f8f7f1" font-family="Mono,monospace" font-size="19">  GEO</text></g><g class="grow"><circle cx="300" cy="345" r="76" fill="#ee4929"/><text x="264" y="353" fill="#1b1b18" font-family="Mono,monospace" font-size="24">MySQL</text></g></svg></div>
+<div class="story"><small>Databases</small><h3>Comparing mouse genes across three databases</h3>
+<p>I wanted to compare a set of mouse genes without switching between three browser tabs. I wrote an R tool that queries Ensembl BioMart, STRING and GEO, works out how similar the genes are in function and stores the results in MySQL. I also took a closer look at how STRING organises its data and proposed a schema that tracks where each record came from, with a new API for querying it.</p>
+<div class="p-tools"><span>R</span><span>BioMart</span><span>STRING</span><span>MySQL</span></div></div>
+</article>
+<article class="slide">
+<div class="plate" style="background:#f4ddaf" aria-hidden="true"><svg viewBox="0 0 600 460"><g transform="translate(195 204) scale(1.4)"><circle class="grow" r="100" fill="none" stroke="#1b1b18" stroke-width="5"/><path class="trace" d="M-64 34q60 -40 54 -110" stroke="#1b1b18" stroke-width="5" fill="none" stroke-linecap="round"/><path class="trace" d="M-50 39q60 -40 54 -110" stroke="#ee4929" stroke-width="5" fill="none" stroke-linecap="round"/><path class="trace" d="M-36 44q60 -40 54 -110" stroke="#1b1b18" stroke-width="5" fill="none" stroke-linecap="round"/><path class="trace" d="M-22 49q60 -40 54 -110" stroke="#ee4929" stroke-width="5" fill="none" stroke-linecap="round"/><path class="trace" d="M-8 54q60 -40 54 -110" stroke="#1b1b18" stroke-width="5" fill="none" stroke-linecap="round"/><path class="trace" d="M6 59q60 -40 54 -110" stroke="#ee4929" stroke-width="5" fill="none" stroke-linecap="round"/></g><g transform="translate(441 282) scale(1.08)"><circle class="grow" r="100" fill="none" stroke="#1b1b18" stroke-width="5"/><path class="trace" d="M-64 34q60 -40 54 -110" stroke="#1b1b18" stroke-width="5" fill="none" stroke-linecap="round"/><path class="trace" d="M-50 39q60 -40 54 -110" stroke="#ee4929" stroke-width="5" fill="none" stroke-linecap="round"/><path class="trace" d="M-36 44q60 -40 54 -110" stroke="#1b1b18" stroke-width="5" fill="none" stroke-linecap="round"/><path class="trace" d="M-22 49q60 -40 54 -110" stroke="#ee4929" stroke-width="5" fill="none" stroke-linecap="round"/><path class="trace" d="M-8 54q60 -40 54 -110" stroke="#1b1b18" stroke-width="5" fill="none" stroke-linecap="round"/><path class="trace" d="M6 59q60 -40 54 -110" stroke="#ee4929" stroke-width="5" fill="none" stroke-linecap="round"/></g><g transform="translate(390 86) scale(0.71)"><circle class="grow" r="100" fill="none" stroke="#1b1b18" stroke-width="5"/><path class="trace" d="M-64 34q60 -40 54 -110" stroke="#1b1b18" stroke-width="5" fill="none" stroke-linecap="round"/><path class="trace" d="M-50 39q60 -40 54 -110" stroke="#ee4929" stroke-width="5" fill="none" stroke-linecap="round"/><path class="trace" d="M-36 44q60 -40 54 -110" stroke="#1b1b18" stroke-width="5" fill="none" stroke-linecap="round"/><path class="trace" d="M-22 49q60 -40 54 -110" stroke="#ee4929" stroke-width="5" fill="none" stroke-linecap="round"/><path class="trace" d="M-8 54q60 -40 54 -110" stroke="#1b1b18" stroke-width="5" fill="none" stroke-linecap="round"/><path class="trace" d="M6 59q60 -40 54 -110" stroke="#ee4929" stroke-width="5" fill="none" stroke-linecap="round"/></g></svg></div>
+<div class="story"><small>PRIMED · 1st prize</small><h3>Spotting protein filaments in living cells</h3>
+    <p class="p-body">The tricky part was how quickly the filaments disappeared. In footage of living yeast cells, a protein filament could be visible in one frame and gone in the next. At the PRIMED Bio-hackathon, my team used Cellpose to identify individual yeast cells and a Frangi filter to pick out the filaments. Our Python tool tracked them across frames. We put it on a website so other people could try it on their own images. We won first prize.</p>
+    <div class="p-tools"><span class="tag">Python</span><span class="tag">Cellpose</span><span class="tag">Image analysis</span><span class="tag">web app</span></div>
+  </div>
+</article></div></div>
+<span class="sr" aria-live="polite" aria-atomic="true"></span></div>
+</section>
+<section id="about"><div class="block wrap">
+<div class="label">02 / About</div>
+<div class="bio"><h2>How my work<br><em>fits together</em></h2><div>
+<p>I like building the tools that collect the data as much as I like analysing it. At IIT Roorkee, I helped build a <a href="#projects" data-project="3">sensor to test milk</a> and ran assays to check its readings. At Edinburgh, the question was how to measure something that might disappear between two frames of a video.</p>
+<p>For <a href="#projects" data-project="10">Filament Tracker</a>, my team used a machine learning model to identify individual yeast cells. That gave us a way to follow the protein filaments inside them.</p>
+<p>My MSc in Bioinformatics took me back to genetics. To study <a href="#projects" data-project="1">one variant linked to infertility in cattle</a>, I first had to assemble a whole genome. I’m also interested in rare breeds and wild species, especially when the closest reference genome belongs to <a href="#projects" data-project="7">a related species</a>.</p></div></div>
+<h3 id="skills">Technical skills</h3>
+<div class="skill-grid">
+    <div class="skill-cell"><h4>Quantitative genetics</h4><p>Genetic evaluation · breeding programme data · statistical analysis in R</p></div>
+    <div class="skill-cell"><h4>Machine learning and imaging</h4><p>Cell segmentation with Cellpose · filament detection and tracking · microscopy image analysis</p></div>
+    <div class="skill-cell"><h4>Sensors and electronics</h4><p>PCB design in KiCad · microcontrollers · LCR measurements · assay validation</p></div>
+    <div class="skill-cell reveal"><h4>Languages</h4><p>Python · R · Bash · SQL / MySQL</p></div>
+    <div class="skill-cell reveal d1"><h4>Computing and workflows</h4><p>Unix/Linux CLI · HPC / SLURM · Conda · Git · defensive programming · testing · pipelines</p></div>
+    <div class="skill-cell reveal d2"><h4>Sequencing &amp; assembly</h4><p>ONT · Illumina · PacBio HiFi · de novo assembly (Hifiasm) · phasing · polishing · purge_dups · BUSCO · pangenome graphs</p></div>
+    <div class="skill-cell reveal"><h4>Genomic analysis</h4><p>Bulk RNA-seq (STAR, featureCounts, DESeq2, fgsea) · variant &amp; SV calling (bwa-mem2, Minimap2, samtools, IGV) · BLAST · MAFFT</p></div>
+    <div class="skill-cell reveal d1"><h4>Evolutionary and comparative genomics</h4><p>Phylogenetics (IQ-TREE 2, ModelFinder, FigTree) · orthology (OrthoFinder, DIAMOND) · phylogenetic profiling</p></div>
+    <div class="skill-cell reveal d2"><h4>Statistics and data visualisation</h4><p>Clustering · GO enrichment · effect-size ranking · ggplot2 · pheatmap · Ensembl BioMart, STRING, GEO · R Shiny</p></div>
+  </div>
+</div></section>
+<section class="block wrap" id="experience"><div class="label">03 / Background</div><h2>Experience &amp; <em>education</em></h2>
+<div class="cv-grid">
+    <div class="cv-col reveal">
+      <h3>Experience</h3>
+      <div class="cv-item beta"><div class="specimen"><svg viewBox="-104 -104 208 208" class="soldier-fly" aria-hidden="true" fill="#1c1d1b" stroke="#171816" stroke-linecap="round" stroke-linejoin="round">
+<g transform="rotate(33)">
+<g class="insect">
+<g fill="none" stroke-width="3">
+<path d="M-8 -38Q-28 -46 -29 -68L-42 -85M-13 -25L-44 -17 -57 9 -67 15M-10 -12L-37 14 -29 58 -39 74"/>
+<path d="M8 -38Q28 -46 29 -68L42 -85M13 -25L44 -17 57 9 67 15M10 -12L37 14 29 58 39 74"/>
+<path stroke="#a19684" d="M-29 56l-5 10M29 56l5 10M-30 -69l-6 -8M30 -69l6 -8"/>
+<path stroke-width="3.5" d="M-3 -62L-11 -85M3 -62L11 -85"/>
+</g>
+<path d="M-11 -14C-17 1 -20 43 -9 63L0 74 9 63C20 43 17 1 11 -14Z"/>
+<path d="M-11 -4L-4 -1 -5 10 -14 8ZM11 -4L4 -1 5 10 14 8Z" fill="#f6e6be"/>
+<path fill="none" stroke="#807769" stroke-width="1.6" d="M-15 16Q0 21 15 16M-15 30Q0 35 15 30M-13 44Q0 49 13 44M-10 57Q0 62 10 57"/>
+<ellipse cy="-29" rx="17" ry="25"/>
+<ellipse cy="-57" rx="16" ry="12"/>
+<g fill="#52716a" stroke-width="2"><ellipse cx="-10" cy="-58" rx="7" ry="10"/><ellipse cx="10" cy="-58" rx="7" ry="10"/></g>
+<path stroke="#e5ddd0" stroke-width="2" d="M-13 -61l2 -3M8 -62l2 -3M-6 -45l-2 12M6 -45l2 12"/>
+<g class="fly-wing"><path d="M12 -33C30 -30 66 26 65 53C64 81 43 61 28 31Q19 13 12 -33Z" stroke-width="2.4" fill="#aebeba" fill-opacity=".72"/>
+<path d="M12 -33Q42 -3 61 59M20 -22L29 6 43 12 53 12M29 6L30 24 43 44 60 56M43 12L40 24 50 36M40 24L30 24M43 44L44 55" fill="none" stroke-width="1.4"/></g><g transform="scale(-1 1)"><g class="fly-wing"><path d="M12 -33C30 -30 66 26 65 53C64 81 43 61 28 31Q19 13 12 -33Z" stroke-width="2.4" fill="#aebeba" fill-opacity=".72"/>
+<path d="M12 -33Q42 -3 61 59M20 -22L29 6 43 12 53 12M29 6L30 24 43 44 60 56M43 12L40 24 50 36M40 24L30 24M43 44L44 55" fill="none" stroke-width="1.4"/></g></g>
+</g></g></svg></div><div class="role">Data Analyst (Geneticist), Beta Bugs</div><div class="meta">Present</div><div class="desc">I work in quantitative genetics on the commercial black soldier fly breeding programme. <a href="#work">More about my role ↑</a></div></div>
+      <div class="cv-item"><div class="role">Protein Facility Lab, Sharda University</div><div class="meta">Jun 2024</div><div class="desc">I used homology modelling, molecular docking and GROMACS simulations to study protein structures. I also wrote Python and R scripts to automate virtual high-throughput screening.</div></div>
+      <div class="cv-item"><div class="role">Chanakya UG Fellowship, IIT Roorkee</div><div class="meta">2023 – 2024</div><div class="desc">I worked with the Electrical and Electronics Engineering department on a device to detect milk adulteration. My work covered the assays, microcontrollers and instrumentation.</div></div>
+      <div class="cv-item"><div class="role">Research Intern, BioSetup Lifesciences &amp; District Hospital (ASMC), Pilibhit</div><div class="meta">2022 – 2023</div><div class="desc">My internships covered genomics, biostatistics and molecular docking. I also worked in a pathology lab and gained experience with COVID-19 testing in a BSL-2 facility.</div></div>
+    </div>
+    <div class="cv-col reveal d1">
+      <h3>Education</h3>
+      <div class="cv-item"><div class="role">MSc Bioinformatics, University of Edinburgh</div><div class="meta">2025 – 2026 · Merit</div><div class="desc">I studied genome assembly, RNA-seq, comparative and evolutionary genomics, next-generation sequencing, databases and statistics in R. My team won the PRIMED Bio-hackathon, and I received the Digital Skills Specialist Edinburgh Award.</div></div>
+      <div class="cv-item"><div class="role">B.Tech Biotechnology, Sharda University</div><div class="meta">2021 – 2025 · CGPA 8.016</div><div class="desc">IIT Roorkee R&amp;D (Chanakya UG) Fellowship.</div></div>
+      <div class="cv-item"><div class="role">Design Lead</div><div class="meta">Google Developer Student Club</div><div class="desc">I led the design team for a Google Crowdsource campaign.</div></div>
+    </div>
+  </div>
+</section>
+<section id="achievements"><div class="block wrap">
+<div class="label">04 / Milestones</div><h2>Achievements</h2>
+<div class="honours"><div class="medal" aria-hidden="true">
+<svg viewBox="0 0 300 300" stroke="#e64c2d" fill="none"><path class="medal-ray" transform="rotate(0 150 150)" d="M150 16V59" stroke-width="8"/><path class="medal-ray" transform="rotate(10 150 150)" d="M150 16V44" stroke-width="4"/><path class="medal-ray" transform="rotate(20 150 150)" d="M150 16V59" stroke-width="8"/><path class="medal-ray" transform="rotate(30 150 150)" d="M150 16V44" stroke-width="4"/><path class="medal-ray" transform="rotate(40 150 150)" d="M150 16V59" stroke-width="8"/><path class="medal-ray" transform="rotate(50 150 150)" d="M150 16V44" stroke-width="4"/><path class="medal-ray" transform="rotate(60 150 150)" d="M150 16V59" stroke-width="8"/><path class="medal-ray" transform="rotate(70 150 150)" d="M150 16V44" stroke-width="4"/><path class="medal-ray" transform="rotate(80 150 150)" d="M150 16V59" stroke-width="8"/><path class="medal-ray" transform="rotate(90 150 150)" d="M150 16V44" stroke-width="4"/><path class="medal-ray" transform="rotate(100 150 150)" d="M150 16V59" stroke-width="8"/><path class="medal-ray" transform="rotate(110 150 150)" d="M150 16V44" stroke-width="4"/><path class="medal-ray" transform="rotate(120 150 150)" d="M150 16V59" stroke-width="8"/><path class="medal-ray" transform="rotate(130 150 150)" d="M150 16V44" stroke-width="4"/><path class="medal-ray" transform="rotate(140 150 150)" d="M150 16V59" stroke-width="8"/><path class="medal-ray" transform="rotate(150 150 150)" d="M150 16V44" stroke-width="4"/><path class="medal-ray" transform="rotate(160 150 150)" d="M150 16V59" stroke-width="8"/><path class="medal-ray" transform="rotate(170 150 150)" d="M150 16V44" stroke-width="4"/><path class="medal-ray" transform="rotate(180 150 150)" d="M150 16V59" stroke-width="8"/><path class="medal-ray" transform="rotate(190 150 150)" d="M150 16V44" stroke-width="4"/><path class="medal-ray" transform="rotate(200 150 150)" d="M150 16V59" stroke-width="8"/><path class="medal-ray" transform="rotate(210 150 150)" d="M150 16V44" stroke-width="4"/><path class="medal-ray" transform="rotate(220 150 150)" d="M150 16V59" stroke-width="8"/><path class="medal-ray" transform="rotate(230 150 150)" d="M150 16V44" stroke-width="4"/><path class="medal-ray" transform="rotate(240 150 150)" d="M150 16V59" stroke-width="8"/><path class="medal-ray" transform="rotate(250 150 150)" d="M150 16V44" stroke-width="4"/><path class="medal-ray" transform="rotate(260 150 150)" d="M150 16V59" stroke-width="8"/><path class="medal-ray" transform="rotate(270 150 150)" d="M150 16V44" stroke-width="4"/><path class="medal-ray" transform="rotate(280 150 150)" d="M150 16V59" stroke-width="8"/><path class="medal-ray" transform="rotate(290 150 150)" d="M150 16V44" stroke-width="4"/><path class="medal-ray" transform="rotate(300 150 150)" d="M150 16V59" stroke-width="8"/><path class="medal-ray" transform="rotate(310 150 150)" d="M150 16V44" stroke-width="4"/><path class="medal-ray" transform="rotate(320 150 150)" d="M150 16V59" stroke-width="8"/><path class="medal-ray" transform="rotate(330 150 150)" d="M150 16V44" stroke-width="4"/><path class="medal-ray" transform="rotate(340 150 150)" d="M150 16V59" stroke-width="8"/><path class="medal-ray" transform="rotate(350 150 150)" d="M150 16V44" stroke-width="4"/>
+<circle class="medal-ring" cx="150" cy="150" r="81" stroke="#1b1b18" stroke-width="2" stroke-dasharray="510"/>
+<g class="medal-star" fill="#e64c2d"><path d="M150 80Q159 140 217 150Q159 160 150 220Q141 160 83 150Q141 140 150 80"/></g>
+</svg></div><div class="honour-list"><details open><summary>Awards &amp; recognition</summary>
+<div class="honour"><h4>PRIMED Edinburgh Bio-hackathon</h4><div>First prize, Academic Track · March 2026</div><p>My team built Filament Tracker to detect short-lived protein filaments in footage of living yeast cells.</p></div>
+<div class="honour"><h4>Digital Skills Specialist Edinburgh Award</h4><div>University of Edinburgh</div><p>I built MINT, an R Shiny app that maps mood readings onto a network.</p></div>
+<div class="honour"><h4>Antimicrobial Diagnostics Challenge</h4><div>Selected participant · 2026</div><p>I joined one of five Edinburgh teams working with students at the Islamic University of Gaza.</p></div>
+<div class="honour"><h4>MSc Bioinformatics with Merit</h4><div>University of Edinburgh · 2026</div><p>I received a Merit for my dissertation and for the degree overall.</p></div>
+<div class="honour"><h4>Chanakya Undergraduate Fellowship</h4><div>iHUB DivyaSampark, IIT Roorkee · 2023–24</div><p>The fellowship supported my work on a milk adulteration sensor.</p></div>
+<div class="honour"><h4>Merit scholarship</h4><div>Sharda University</div><p>My Grade 12 results earned me a scholarship for the first year of my biotechnology degree.</p></div>
+<div class="honour"><h4>Silver medal</h4><div>IIT Guwahati · 82%</div><p>Psychology of Stress, Health and Well-Being</p></div>
+</details>
+<details ><summary>Research &amp; professional recognition</summary>
+<div class="honour"><h4>Royal Society of Biology</h4><div>Associate Member (AMRSB) · April 2026 to April 2027</div></div>
+<div class="honour"><h4>Future Microbiology</h4><div>Peer-reviewed publication · February 2026</div><p>Our review covers antibiotic resistance and emerging therapeutic strategies.</p></div>
+<div class="honour"><h4>IEEE CONNECT</h4><div>Conference selection · 2025</div><p>Our paper on testing milk for adulteration in the field was selected for the conference in Bangalore.</p></div>
+<div class="honour"><h4>MSME Technology Fair</h4><div>Greater Noida</div><p>I presented my project work at the fair.</p></div>
+</details>
+<details ><summary>Leadership &amp; outreach</summary>
+<div class="honour"><h4>Google Developer Student Club</h4><div>Design Lead · Sharda University, 2022–23</div><p>I led a team of five, designed material for events and produced the annual newsletter.</p></div>
+<div class="honour"><h4>Google Crowdsource</h4><div>Campus Influencer</div><p>As one of six campus influencers, I worked with around 600 students and helped the programme reach over 1,000 registrations.</p></div>
+<div class="honour"><h4>Kotlin Conference</h4><div>Organising committee · 2023</div><p>I led design work and created videos for the conference.</p></div>
+<div class="honour"><h4>TechBiome</h4><div>Drafting Team Lead · 2023</div><p>Department of Biotechnology, Sharda University</p></div>
+</details>
+<details ><summary>Course certificates</summary>
+<div class="honour"><h4>Foundations: Data, Data, Everywhere</h4><div>Google via Coursera · 91.56%</div></div>
+<div class="honour"><h4>Patent Drafting for Beginners</h4><div>IIT Madras</div></div>
+
+<div class="honour"><h4>Waste to Energy Conversion</h4><div>IIT Roorkee</div></div>
+<div class="honour"><h4>Organic Farming for Sustainable Agricultural Production</h4><div>IIT Kharagpur</div></div>
+</details>
+</div></div></div></section>
+<section class="block wrap" id="publications"><div class="label">05 / Writing &amp; talks</div><h2>Publications</h2>
+<div class="pub"><div class="kind">Review</div><div class="t"><a href="https://www.tandfonline.com/doi/10.1080/17460913.2026.2627823" target="_blank" rel="noopener">Combatting antibiotic resistance: challenges and emerging therapeutic strategies</a></div><div class="venue">Future Microbiology (Taylor &amp; Francis), 2026</div></div>
+  <div class="pub"><div class="kind">Conference selection</div><div class="t">Sustainable Milk Adulterant Testing in the Field</div><div class="venue">Selected for the IEEE CONNECT International Conference, Bangalore 2025</div></div>
+  <div class="pub"><div class="kind">Conference abstract</div><div class="t">LpxB enzyme in <em>Acinetobacter baumannii</em></div><div class="venue">Protein modelling, virtual screening &amp; molecular dynamics at the JMI International Conference, 2025</div></div>
+<div class="pub"><div class="kind">Conference abstract</div><div class="t">Identification of antimicrobial properties of protein extract from Mushroom</div><div>Biophysika, JMI International Conference, 2024</div></div>
+<div class="pub"><div class="kind">Conference abstract</div><div class="t">A Review on Recent Advancements on Vaccine Development for COVID-19</div><div>IRCTBAB International Conference, Sharda University, 2023</div></div>
+<div class="pub"><div class="kind">Conference abstract</div><div class="t">Molecular Docking Analysis of Selected Phytochemicals against EGFR Receptor</div><div>RMCDD’22 International Conference, 2022</div></div>
+</section>
+<div class="interlude" aria-hidden="true">
+  <div class="stage">
+    <canvas></canvas>
+    <div class="type-pair"><span>My creative</span><em>side</em></div>
+    <div class="caption label wrap"><span>Sequence</span><i></i><span>Composition</span></div>
+  </div>
+</div>
+<section id="creative"><div class="block wrap">
+<div class="label">06 / Creative interests<button type="button" class="replay" aria-label="Replay creative animation">▶ Play intro</button></div><h2><span>My creative</span> <em>side</em></h2>
+<div class="deck" role="region" aria-roledescription="carousel" aria-label="Creative interests">
+<div class="controls"><button class="prev" aria-label="Previous slide">←</button><div class="choices"></div><button class="next" aria-label="Next slide">→</button></div>
+<div class="window"><div class="rail"><article class="slide">
+<div class="plate" style="background:#ee4929" aria-hidden="true"><svg viewBox="0 0 600 460"><rect width="600" height="460" fill="#ff522e"/><g transform="translate(300 230)"><g transform="rotate(0)"><ellipse class="grow" rx="188" ry="54" stroke="#1b1b18" stroke-width="4" fill="none"/></g><g transform="rotate(10)"><ellipse class="grow" rx="188" ry="54" stroke="#1b1b18" stroke-width="4" fill="none"/></g><g transform="rotate(20)"><ellipse class="grow" rx="188" ry="54" stroke="#1b1b18" stroke-width="4" fill="none"/></g><g transform="rotate(30)"><ellipse class="grow" rx="188" ry="54" stroke="#1b1b18" stroke-width="4" fill="none"/></g><g transform="rotate(40)"><ellipse class="grow" rx="188" ry="54" stroke="#1b1b18" stroke-width="4" fill="none"/></g><g transform="rotate(50)"><ellipse class="grow" rx="188" ry="54" stroke="#1b1b18" stroke-width="4" fill="none"/></g><g transform="rotate(60)"><ellipse class="grow" rx="188" ry="54" stroke="#1b1b18" stroke-width="4" fill="none"/></g><g transform="rotate(70)"><ellipse class="grow" rx="188" ry="54" stroke="#1b1b18" stroke-width="4" fill="none"/></g><g transform="rotate(80)"><ellipse class="grow" rx="188" ry="54" stroke="#1b1b18" stroke-width="4" fill="none"/></g><g transform="rotate(90)"><ellipse class="grow" rx="188" ry="54" stroke="#1b1b18" stroke-width="4" fill="none"/></g><g transform="rotate(100)"><ellipse class="grow" rx="188" ry="54" stroke="#1b1b18" stroke-width="4" fill="none"/></g><g transform="rotate(110)"><ellipse class="grow" rx="188" ry="54" stroke="#1b1b18" stroke-width="4" fill="none"/></g><g transform="rotate(120)"><ellipse class="grow" rx="188" ry="54" stroke="#1b1b18" stroke-width="4" fill="none"/></g><g transform="rotate(130)"><ellipse class="grow" rx="188" ry="54" stroke="#1b1b18" stroke-width="4" fill="none"/></g><g transform="rotate(140)"><ellipse class="grow" rx="188" ry="54" stroke="#1b1b18" stroke-width="4" fill="none"/></g><g transform="rotate(150)"><ellipse class="grow" rx="188" ry="54" stroke="#1b1b18" stroke-width="4" fill="none"/></g><g transform="rotate(160)"><ellipse class="grow" rx="188" ry="54" stroke="#1b1b18" stroke-width="4" fill="none"/></g><g transform="rotate(170)"><ellipse class="grow" rx="188" ry="54" stroke="#1b1b18" stroke-width="4" fill="none"/></g></g><text class="rise" x="29" y="286" font-size="174" letter-spacing="-10" font-style="italic" fill="#fff7e8">Forma</text><text x="25" y="41" fill="#1b1b18" font-family="Mono,monospace" font-size="17">01 / TYPE</text><text x="438" y="434" fill="#1b1b18" font-family="Mono,monospace" font-size="16">SHAPE + COLOUR</text></svg></div>
+<div class="story"><small>01 / Visual communication</small><h3>Graphic <em>design</em></h3><p>I led a five-person design team at the Google Developer Student Club. Our campaign for Google Crowdsource reached 600 students.</p></div>
+</article>
+<article class="slide">
+<div class="plate" style="background:#1b1b18" aria-hidden="true"><svg viewBox="0 0 600 460"><rect width="600" height="460" fill="#10110f"/><svg y="38" width="600" height="300"><rect width="600" height="300" fill="#ffb28a"/><g class="grow"><circle cx="391" cy="131" r="90" fill="#ffedb8"/></g><path class="pan" fill="#f77343" d="M-150 160l192 -84 99 37 79 -33 144 74 158 -65 260 86V400H-150Z"/><path class="pan" fill="#b83a24" d="M-150 217l192 -84 99 37 79 -33 144 74 158 -65 260 86V400H-150Z"/><path class="pan" fill="#58232b" d="M-150 267l192 -84 99 37 79 -33 144 74 158 -65 260 86V400H-150Z"/><path class="pan" fill="#201a24" d="M-150 312l192 -84 99 37 79 -33 144 74 158 -65 260 86V400H-150Z"/></svg><rect class="rise" x="30" y="364" width="46" height="26" fill="#ee4929"/><rect class="rise" x="80" y="364" width="46" height="26" fill="#f89b74"/><rect class="rise" x="130" y="364" width="46" height="26" fill="#ffce92"/><rect class="rise" x="180" y="364" width="46" height="26" fill="#ee4929"/><rect class="rise" x="230" y="364" width="46" height="26" fill="#f89b74"/><rect class="rise" x="280" y="364" width="46" height="26" fill="#ffce92"/><rect class="rise" x="330" y="364" width="46" height="26" fill="#ee4929"/><rect class="rise" x="380" y="364" width="46" height="26" fill="#f89b74"/><rect class="rise" x="430" y="364" width="46" height="26" fill="#ffce92"/><rect class="rise" x="480" y="364" width="46" height="26" fill="#ee4929"/><rect class="rise" x="530" y="364" width="46" height="26" fill="#f89b74"/><path class="trace" d="M30.0 417v0" stroke="#a4c9c7" stroke-width="3" fill="none" stroke-linecap="round"/><path class="trace" d="M35.4 417v5" stroke="#a4c9c7" stroke-width="3" fill="none" stroke-linecap="round"/><path class="trace" d="M40.8 417v8" stroke="#a4c9c7" stroke-width="3" fill="none" stroke-linecap="round"/><path class="trace" d="M46.2 417v7" stroke="#a4c9c7" stroke-width="3" fill="none" stroke-linecap="round"/><path class="trace" d="M51.6 417v2" stroke="#a4c9c7" stroke-width="3" fill="none" stroke-linecap="round"/><path class="trace" d="M57.0 417v-5" stroke="#a4c9c7" stroke-width="3" fill="none" stroke-linecap="round"/><path class="trace" d="M62.4 417v-15" stroke="#a4c9c7" stroke-width="3" fill="none" stroke-linecap="round"/><path class="trace" d="M67.8 417v-24" stroke="#a4c9c7" stroke-width="3" fill="none" stroke-linecap="round"/><path class="trace" d="M73.2 417v-30" stroke="#a4c9c7" stroke-width="3" fill="none" stroke-linecap="round"/><path class="trace" d="M78.6 417v-31" stroke="#a4c9c7" stroke-width="3" fill="none" stroke-linecap="round"/><path class="trace" d="M84.0 417v-28" stroke="#a4c9c7" stroke-width="3" fill="none" stroke-linecap="round"/><path class="trace" d="M89.4 417v-20" stroke="#a4c9c7" stroke-width="3" fill="none" stroke-linecap="round"/><path class="trace" d="M94.8 417v-10" stroke="#a4c9c7" stroke-width="3" fill="none" stroke-linecap="round"/><path class="trace" d="M100.2 417v0" stroke="#a4c9c7" stroke-width="3" fill="none" stroke-linecap="round"/><path class="trace" d="M105.6 417v7" stroke="#a4c9c7" stroke-width="3" fill="none" stroke-linecap="round"/><path class="trace" d="M111.0 417v11" stroke="#a4c9c7" stroke-width="3" fill="none" stroke-linecap="round"/><path class="trace" d="M116.4 417v11" stroke="#a4c9c7" stroke-width="3" fill="none" stroke-linecap="round"/><path class="trace" d="M121.8 417v7" stroke="#a4c9c7" stroke-width="3" fill="none" stroke-linecap="round"/><path class="trace" d="M127.2 417v2" stroke="#a4c9c7" stroke-width="3" fill="none" stroke-linecap="round"/><path class="trace" d="M132.6 417v-2" stroke="#a4c9c7" stroke-width="3" fill="none" stroke-linecap="round"/><path class="trace" d="M138.0 417v-4" stroke="#a4c9c7" stroke-width="3" fill="none" stroke-linecap="round"/><path class="trace" d="M143.4 417v-3" stroke="#a4c9c7" stroke-width="3" fill="none" stroke-linecap="round"/><path class="trace" d="M148.8 417v1" stroke="#a4c9c7" stroke-width="3" fill="none" stroke-linecap="round"/><path class="trace" d="M154.2 417v9" stroke="#a4c9c7" stroke-width="3" fill="none" stroke-linecap="round"/><path class="trace" d="M159.6 417v18" stroke="#a4c9c7" stroke-width="3" fill="none" stroke-linecap="round"/><path class="trace" d="M165.0 417v26" stroke="#a4c9c7" stroke-width="3" fill="none" stroke-linecap="round"/><path class="trace" d="M170.4 417v30" stroke="#a4c9c7" stroke-width="3" fill="none" stroke-linecap="round"/><path class="trace" d="M175.8 417v30" stroke="#a4c9c7" stroke-width="3" fill="none" stroke-linecap="round"/><path class="trace" d="M181.2 417v25" stroke="#a4c9c7" stroke-width="3" fill="none" stroke-linecap="round"/><path class="trace" d="M186.6 417v16" stroke="#a4c9c7" stroke-width="3" fill="none" stroke-linecap="round"/><path class="trace" d="M192.0 417v5" stroke="#a4c9c7" stroke-width="3" fill="none" stroke-linecap="round"/><path class="trace" d="M197.4 417v-4" stroke="#a4c9c7" stroke-width="3" fill="none" stroke-linecap="round"/><path class="trace" d="M202.8 417v-11" stroke="#a4c9c7" stroke-width="3" fill="none" stroke-linecap="round"/><path class="trace" d="M208.2 417v-15" stroke="#a4c9c7" stroke-width="3" fill="none" stroke-linecap="round"/><path class="trace" d="M213.6 417v-14" stroke="#a4c9c7" stroke-width="3" fill="none" stroke-linecap="round"/><path class="trace" d="M219.0 417v-10" stroke="#a4c9c7" stroke-width="3" fill="none" stroke-linecap="round"/><path class="trace" d="M224.4 417v-4" stroke="#a4c9c7" stroke-width="3" fill="none" stroke-linecap="round"/><path class="trace" d="M229.8 417v0" stroke="#a4c9c7" stroke-width="3" fill="none" stroke-linecap="round"/><path class="trace" d="M235.2 417v2" stroke="#a4c9c7" stroke-width="3" fill="none" stroke-linecap="round"/><path class="trace" d="M240.6 417v1" stroke="#a4c9c7" stroke-width="3" fill="none" stroke-linecap="round"/><path class="trace" d="M246.0 417v-4" stroke="#a4c9c7" stroke-width="3" fill="none" stroke-linecap="round"/><path class="trace" d="M251.4 417v-11" stroke="#a4c9c7" stroke-width="3" fill="none" stroke-linecap="round"/><path class="trace" d="M256.8 417v-20" stroke="#a4c9c7" stroke-width="3" fill="none" stroke-linecap="round"/><path class="trace" d="M262.2 417v-26" stroke="#a4c9c7" stroke-width="3" fill="none" stroke-linecap="round"/><path class="trace" d="M267.6 417v-29" stroke="#a4c9c7" stroke-width="3" fill="none" stroke-linecap="round"/><path class="trace" d="M273.0 417v-27" stroke="#a4c9c7" stroke-width="3" fill="none" stroke-linecap="round"/><path class="trace" d="M278.4 417v-21" stroke="#a4c9c7" stroke-width="3" fill="none" stroke-linecap="round"/><path class="trace" d="M283.8 417v-11" stroke="#a4c9c7" stroke-width="3" fill="none" stroke-linecap="round"/><path class="trace" d="M289.2 417v0" stroke="#a4c9c7" stroke-width="3" fill="none" stroke-linecap="round"/><path class="trace" d="M294.6 417v10" stroke="#a4c9c7" stroke-width="3" fill="none" stroke-linecap="round"/><path class="trace" d="M300.0 417v16" stroke="#a4c9c7" stroke-width="3" fill="none" stroke-linecap="round"/><path class="trace" d="M305.4 417v19" stroke="#a4c9c7" stroke-width="3" fill="none" stroke-linecap="round"/><path class="trace" d="M310.8 417v17" stroke="#a4c9c7" stroke-width="3" fill="none" stroke-linecap="round"/><path class="trace" d="M316.2 417v12" stroke="#a4c9c7" stroke-width="3" fill="none" stroke-linecap="round"/><path class="trace" d="M321.6 417v6" stroke="#a4c9c7" stroke-width="3" fill="none" stroke-linecap="round"/><path class="trace" d="M327.0 417v1" stroke="#a4c9c7" stroke-width="3" fill="none" stroke-linecap="round"/><path class="trace" d="M332.4 417v0" stroke="#a4c9c7" stroke-width="3" fill="none" stroke-linecap="round"/><path class="trace" d="M337.8 417v0" stroke="#a4c9c7" stroke-width="3" fill="none" stroke-linecap="round"/><path class="trace" d="M343.2 417v5" stroke="#a4c9c7" stroke-width="3" fill="none" stroke-linecap="round"/><path class="trace" d="M348.6 417v13" stroke="#a4c9c7" stroke-width="3" fill="none" stroke-linecap="round"/><path class="trace" d="M354.0 417v20" stroke="#a4c9c7" stroke-width="3" fill="none" stroke-linecap="round"/><path class="trace" d="M359.4 417v25" stroke="#a4c9c7" stroke-width="3" fill="none" stroke-linecap="round"/><path class="trace" d="M364.8 417v27" stroke="#a4c9c7" stroke-width="3" fill="none" stroke-linecap="round"/><path class="trace" d="M370.2 417v23" stroke="#a4c9c7" stroke-width="3" fill="none" stroke-linecap="round"/><path class="trace" d="M375.6 417v15" stroke="#a4c9c7" stroke-width="3" fill="none" stroke-linecap="round"/><path class="trace" d="M381.0 417v5" stroke="#a4c9c7" stroke-width="3" fill="none" stroke-linecap="round"/><path class="trace" d="M386.4 417v-6" stroke="#a4c9c7" stroke-width="3" fill="none" stroke-linecap="round"/><path class="trace" d="M391.8 417v-15" stroke="#a4c9c7" stroke-width="3" fill="none" stroke-linecap="round"/><path class="trace" d="M397.2 417v-21" stroke="#a4c9c7" stroke-width="3" fill="none" stroke-linecap="round"/><path class="trace" d="M402.6 417v-22" stroke="#a4c9c7" stroke-width="3" fill="none" stroke-linecap="round"/><path class="trace" d="M408.0 417v-19" stroke="#a4c9c7" stroke-width="3" fill="none" stroke-linecap="round"/><path class="trace" d="M413.4 417v-13" stroke="#a4c9c7" stroke-width="3" fill="none" stroke-linecap="round"/><path class="trace" d="M418.8 417v-7" stroke="#a4c9c7" stroke-width="3" fill="none" stroke-linecap="round"/><path class="trace" d="M424.2 417v-2" stroke="#a4c9c7" stroke-width="3" fill="none" stroke-linecap="round"/><path class="trace" d="M429.6 417v0" stroke="#a4c9c7" stroke-width="3" fill="none" stroke-linecap="round"/><path class="trace" d="M435.0 417v-1" stroke="#a4c9c7" stroke-width="3" fill="none" stroke-linecap="round"/><path class="trace" d="M440.4 417v-6" stroke="#a4c9c7" stroke-width="3" fill="none" stroke-linecap="round"/><path class="trace" d="M445.8 417v-13" stroke="#a4c9c7" stroke-width="3" fill="none" stroke-linecap="round"/><path class="trace" d="M451.2 417v-20" stroke="#a4c9c7" stroke-width="3" fill="none" stroke-linecap="round"/><path class="trace" d="M456.6 417v-23" stroke="#a4c9c7" stroke-width="3" fill="none" stroke-linecap="round"/><path class="trace" d="M462.0 417v-23" stroke="#a4c9c7" stroke-width="3" fill="none" stroke-linecap="round"/><path class="trace" d="M467.4 417v-18" stroke="#a4c9c7" stroke-width="3" fill="none" stroke-linecap="round"/><path class="trace" d="M472.8 417v-10" stroke="#a4c9c7" stroke-width="3" fill="none" stroke-linecap="round"/><path class="trace" d="M478.2 417v1" stroke="#a4c9c7" stroke-width="3" fill="none" stroke-linecap="round"/><path class="trace" d="M483.6 417v12" stroke="#a4c9c7" stroke-width="3" fill="none" stroke-linecap="round"/><path class="trace" d="M489.0 417v20" stroke="#a4c9c7" stroke-width="3" fill="none" stroke-linecap="round"/><path class="trace" d="M494.4 417v25" stroke="#a4c9c7" stroke-width="3" fill="none" stroke-linecap="round"/><path class="trace" d="M499.8 417v25" stroke="#a4c9c7" stroke-width="3" fill="none" stroke-linecap="round"/><path class="trace" d="M505.2 417v21" stroke="#a4c9c7" stroke-width="3" fill="none" stroke-linecap="round"/><path class="trace" d="M510.6 417v14" stroke="#a4c9c7" stroke-width="3" fill="none" stroke-linecap="round"/><path class="trace" d="M516.0 417v7" stroke="#a4c9c7" stroke-width="3" fill="none" stroke-linecap="round"/><path class="trace" d="M521.4 417v1" stroke="#a4c9c7" stroke-width="3" fill="none" stroke-linecap="round"/><path class="trace" d="M526.8 417v0" stroke="#a4c9c7" stroke-width="3" fill="none" stroke-linecap="round"/><path class="trace" d="M532.2 417v1" stroke="#a4c9c7" stroke-width="3" fill="none" stroke-linecap="round"/><path class="trace" d="M537.6 417v6" stroke="#a4c9c7" stroke-width="3" fill="none" stroke-linecap="round"/><path class="trace" d="M543.0 417v12" stroke="#a4c9c7" stroke-width="3" fill="none" stroke-linecap="round"/><path class="trace" d="M548.4 417v18" stroke="#a4c9c7" stroke-width="3" fill="none" stroke-linecap="round"/><path class="trace" d="M553.8 417v21" stroke="#a4c9c7" stroke-width="3" fill="none" stroke-linecap="round"/><path class="trace" d="M559.2 417v19" stroke="#a4c9c7" stroke-width="3" fill="none" stroke-linecap="round"/><path class="trace" d="M564.6 417v13" stroke="#a4c9c7" stroke-width="3" fill="none" stroke-linecap="round"/><path class="playhead" d="M33 350v95" stroke="white" stroke-width="4"/></svg></div>
+<div class="story"><small>02 / Moving image</small><h3>Video <em>editing</em></h3><p>I like seeing how much a scene can change when I move a cut by a few frames. Sometimes I’ll let a shot run a little longer so you have time to spot something in the background. Other times, I want the cut to land right on the beat.</p></div>
+</article>
+<article class="slide">
+<div class="plate" style="background:#c9d8cd" aria-hidden="true">
+<svg viewBox="0 0 600 460" fill="#1b1b18">
+<circle class="grow" cx="300" cy="230" r="201" fill="#f2edde"/>
+<g class="rise">
+<rect x="80" y="137" width="440" height="231" rx="24"/>
+<rect x="122" y="109" width="58" height="30" rx="7"/>
+<path d="M200 155L240 89H360L400 155" />
+<path d="M89 189V156Q89 146 100 146H500Q511 146 511 156V189" fill="#acaea0"/>
+<rect x="262" y="105" width="76" height="24" rx="4" fill="#f4eedc"/>
+<circle cx="468" cy="167" r="12" fill="#e54927"/>
+<circle cx="300" cy="246" r="141" stroke="#c9d8cd" stroke-width="4"/>
+<circle cx="300" cy="246" r="123" stroke="#f4eedc" stroke-width="2"/>
+<g transform="translate(300 246)">
+<g class="aperture"><path transform="rotate(0)" d="M0 -112A112 112 0 0 1 79.2 -79.2L31 31 -15 42Z" fill="#ef532b" stroke="#1b1b18" stroke-width="3"/><path transform="rotate(45)" d="M0 -112A112 112 0 0 1 79.2 -79.2L31 31 -15 42Z" fill="#cd3824" stroke="#1b1b18" stroke-width="3"/><path transform="rotate(90)" d="M0 -112A112 112 0 0 1 79.2 -79.2L31 31 -15 42Z" fill="#ef532b" stroke="#1b1b18" stroke-width="3"/><path transform="rotate(135)" d="M0 -112A112 112 0 0 1 79.2 -79.2L31 31 -15 42Z" fill="#cd3824" stroke="#1b1b18" stroke-width="3"/><path transform="rotate(180)" d="M0 -112A112 112 0 0 1 79.2 -79.2L31 31 -15 42Z" fill="#ef532b" stroke="#1b1b18" stroke-width="3"/><path transform="rotate(225)" d="M0 -112A112 112 0 0 1 79.2 -79.2L31 31 -15 42Z" fill="#cd3824" stroke="#1b1b18" stroke-width="3"/><path transform="rotate(270)" d="M0 -112A112 112 0 0 1 79.2 -79.2L31 31 -15 42Z" fill="#ef532b" stroke="#1b1b18" stroke-width="3"/><path transform="rotate(315)" d="M0 -112A112 112 0 0 1 79.2 -79.2L31 31 -15 42Z" fill="#cd3824" stroke="#1b1b18" stroke-width="3"/></g>
+<circle class="pupil" r="54"/>
+<ellipse cx="-21" cy="-19" rx="13" ry="9" fill="#fff" opacity=".6"/>
+</g>
+<path d="M105 232h25m-25 12h25m-25 12h25" stroke="#acaea0" stroke-width="4"/>
+</g>
+<rect class="flash" width="600" height="460" fill="#fff" opacity="0"/>
+</svg></div>
+<div class="story"><small>03 / Still images</small><h3>Photography</h3><p>Sometimes the part of a scene I want to photograph is easy to miss. A reflection in a window, for instance, or the shape a shadow makes across a wall. I like finding a frame where that detail gets your attention.</p></div>
+</article>
+<article class="slide">
+<div class="plate" style="background:#121d25" aria-hidden="true">
+<svg viewBox="0 0 600 460">
+<defs><linearGradient id="dusk" x2="0" y2="1"><stop stop-color="#758cb3"/><stop offset=".73" stop-color="#ffab78"/><stop offset="1" stop-color="#ffcc86"/></linearGradient>
+<clipPath id="widescreen"><rect y="65" width="600" height="330"/></clipPath></defs>
+<g clip-path="url(#widescreen)">
+<rect y="65" width="600" height="330" fill="url(#dusk)"/>
+<circle class="sunset" cx="212" cy="244" r="68" fill="#fff2c2"/>
+<path class="pan" fill="#73647b" d="M-50 232L64 180 110 210 212 269 318 253 400 192 490 215 700 155V370H-50Z"/>
+<path class="pan" fill="#3a435b" d="M-60 167L63 211 152 268 275 299 390 255 530 231 730 139V374H-60Z"/>
+<rect y="284" width="600" height="140" fill="#506783"/>
+<path d="M155 287h126m-103 8h59m-74 11h94m-76 13h44m-77 13h107m-68 13h38m-80 18h102m-63 17h32" stroke="#ffc396" stroke-width="4"/>
+<g class="cape" fill="#151f2c">
+<path d="M245 409L330 356 361 318 427 279 474 272 546 229 780 207V410Z"/>
+<path d="M420 296L432 181H457L469 289Z"/>
+<path d="M427 190H461V162H427ZM419 162L444 143 469 162Z"/>
+<rect x="433" y="166" width="22" height="14" fill="#ffe4a6"/>
+<path class="beam" d="M438 169L-50 93V195L438 178Z" fill="#ffefb9" opacity=".32"/>
+</g>
+<path class="birds" d="M87 156q9 -4 15 5q5 -11 15 -10M138 140q7 -2 12 5q5 -10 12 -8M109 118q5 0 8 4q5 -8 10 -6" fill="none" stroke="#18202b" stroke-width="3"/>
+</g></svg></div>
+<div class="story"><small>04 / Behind the camera</small><h3>Cinematography</h3><p>What happens if the camera stays still and the light moves instead? I like thinking about where to put the camera, what to leave outside the frame and when a shot needs room to breathe.</p></div>
+</article></div></div>
+<span class="sr" aria-live="polite" aria-atomic="true"></span></div>
+</div></section>
+</main>
+<footer id="contact"><div class="wrap block"><div class="label">07 / Contact</div>
+<h2>Get in <em>touch.</em></h2>
+<a class="email" href="mailto:bhavyakaushal24@gmail.com">bhavyakaushal24@gmail.com ↗</a>
+<div class="end"><a href="https://github.com/bhavya-24">GitHub ↗</a><a href="https://linkedin.com/in/bhavyakaushal">LinkedIn ↗</a><a href="#home">Back to top ↑</a></div>
+</div></footer></body></html>

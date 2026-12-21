@@ -411,11 +411,6 @@ h1 .ink{position:absolute;left:0;top:0;overflow:visible;pointer-events:none;text
 body{font-size-adjust:.53;font-optical-sizing:auto;font-kerning:normal;text-rendering:optimizeLegibility}
 h1,h2,h3,.t{font-size-adjust:none}
 
-/* Highlighter: in-paragraph links get a soft lemon marker that covers the full word height;
-   portfolio.js scrubs its width with the scroll (background-size), so no CSS transition on it */
-.copy p a,.bio a,.beta a{text-decoration:none;padding:.08em .22em .04em;margin:0 -.22em;border-radius:.3em .45em .35em .5em;
- -webkit-box-decoration-break:clone;box-decoration-break:clone;
- background-image:linear-gradient(100deg,#f9e48f 0,#fcec9f 45%,#f7e088 100%);
- background-repeat:no-repeat;background-position:0 50%;background-size:100% 100%;transition:color .25s}
-.hl-ready .copy p a,.hl-ready .bio a,.hl-ready .beta a{background-size:0% 100%}
-@media(hover:hover) and (pointer:fine){.copy p a:hover,.bio a:hover,.beta a:hover{color:#1f453d}}
+/* In-paragraph links: plain bold text; a thin underline appears on hover so they still read as links */
+.copy p a,.bio a,.beta a{text-decoration:underline 1px transparent;text-underline-offset:.2em;font-weight:600;color:var(--ink);transition:color .25s,text-decoration-color .25s}
+@media(hover:hover) and (pointer:fine){.copy p a:hover,.bio a:hover,.beta a:hover{color:#1f453d;text-decoration-color:currentColor}}

@@ -14,7 +14,9 @@ a:hover,button:hover{color:var(--red)}
 .button span{font:21px Arial;transition:transform .25s}
 #home{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(to bottom,var(--paper) 65%,#e1ebe3)}
 .intro{min-height:calc(100svh - var(--bar) - 2px);display:flex;flex-direction:column}
-.copy{text-align:center;padding:clamp(36px,6svh,92px) 0 12px;margin-block:0}
+.copy{text-align:center;padding:clamp(52px,9svh,120px) 0 12px;margin-block:0}
+.copy .kicker{margin:0;color:#6c6b63;display:flex;justify-content:center;flex-wrap:wrap;gap:0 .9em;font-size:12px;line-height:1.5;letter-spacing:.09em;width:auto;max-width:none}
+.kicker i{font-style:normal;color:var(--red)}
 .summary{max-width: min(94%, 74ch);margin-inline:auto}
 .label,small,.meta,.kind{font:500 12px/1.5 Mono,monospace;letter-spacing:.09em;text-transform:uppercase}
 h1,h2,h3,.t{font-family:'Times New Roman',serif;font-weight:400;margin:0}
@@ -108,7 +110,8 @@ footer h2{font-size:min(13vw,215px);margin-bottom:28px}
 .controls{margin-bottom:20px}
 }
 @media(max-width:700px){
-.copy{padding:34px 0 4px}.base{width:90%}
+.copy{padding:44px 0 4px}.base{width:90%}
+.copy .kicker{font-size:10.5px;letter-spacing:.08em}.kicker .k-loc{display:none}
 h1{font-size:14vw;margin:.22em 0 .25em}
 .summary{max-width:100%}
 .copy p{width:100%;max-width:470px;font-size:16px}
@@ -128,7 +131,7 @@ h2{font-size:13vw;margin-bottom:34px}
 }
 @media(max-width:380px){.actions{gap:15px}.button{gap:9px}}
 @media(min-width:701px) and (max-height:770px){
-.copy{padding:32px 0 8px}
+.copy{padding:40px 0 8px}
 .base{padding:6px 0 16px}
 .actions{margin-top:22px}
 h1{font-size:min(13.6vw,17svh)}

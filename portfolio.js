@@ -363,7 +363,7 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches && !reduced.matches
 if (!reduced.matches && window.gsap && window.ScrollTrigger) {
   document.documentElement.classList.add('hl-ready')
   document.querySelectorAll('.copy p a, .bio a, .beta a').forEach(a => {
-    const from = {backgroundSize: '0% 62%'}, to = {backgroundSize: '100% 62%', ease: 'none'}
+    const from = {backgroundSize: '0% 100%'}, to = {backgroundSize: '100% 100%', ease: 'none'}
     if (a.closest('.copy')) {
       gsap.fromTo(a, from, {...to, duration: 1.3, ease: 'power1.inOut', delay: 1.7})
     } else {

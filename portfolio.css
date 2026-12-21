@@ -285,3 +285,61 @@ html.lenis-smooth{scroll-behavior:auto!important}
 }
 body::after{content:"";position:fixed;inset:0;z-index:2147483000;pointer-events:none;opacity:.055;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .1 0 0 0 0 .09 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 @media print{body::after{display:none}}
+/* ---------- Rich layer: tonal palette, depth, motion ---------- */
+:root{
+ --ease-out:cubic-bezier(.23,1,.32,1);
+ --ease-in-out:cubic-bezier(.77,0,.175,1);
+ --paper-2:#efece3;--paper-3:#eae5d8;--sage:#dfe9e2;
+ --ink-deep:#12110e;--ink-2:#45433d;--ink-3:#6b685f;
+ --shadow-soft:0 1px 1px #16120a0a,0 6px 14px -6px #16120a24,0 22px 44px -18px #16120a38;
+}
+a,button{transition:color .2s var(--ease-out),background-color .2s var(--ease-out),border-color .2s var(--ease-out)}
+.button,.controls button,.replay,#motion{transition:color .2s var(--ease-out),background-color .2s var(--ease-out),border-color .2s var(--ease-out),box-shadow .25s var(--ease-out),transform .16s var(--ease-out)}
+
+/* Tonal ramp: every band is the same warm family, one step apart */
+#about{background:var(--paper-2)}
+#achievements{background:var(--paper-3)}
+#work{background:var(--sage)}
+#about,#achievements,#work{box-shadow:inset 0 1px 0 #ffffff80,inset 0 24px 40px -32px #16120a1f}
+
+/* Hero: a soft pool of warm light behind the name gives the page a light source */
+#home:after{content:"";position:absolute;z-index:-1;left:50%;top:-10%;width:min(1100px,110vw);aspect-ratio:1.6;transform:translateX(-50%);background:radial-gradient(closest-side,#fff8ea 0%,#fff8ea99 40%,transparent 100%);pointer-events:none}
+h1{text-shadow:0 1px 0 #ffffff99}
+
+/* Dark sections: depth instead of a flat fill */
+footer,#creative{background:radial-gradient(120% 70% at 50% 0%,#2a2722 0%,var(--ink) 45%,var(--ink-deep) 100%)}
+.choreography footer:before{background:radial-gradient(120% 90% at 50% 100%,#2a2722 0%,var(--ink) 45%,var(--ink-deep) 100%)}
+.choreography footer{background:var(--paper)}
+
+/* Primary button: material, lift and press */
+.button{background-color:var(--ink);background-image:linear-gradient(180deg,#ffffff14,#00000040);box-shadow:inset 0 1px 0 #ffffff1f,0 1px 2px #16120a33,0 10px 24px -12px #16120a99}
+.button:active{transform:scale(.97)}
+@media(hover:hover) and (pointer:fine){
+ .button:hover{background-color:#e04527;transform:translateY(-1px);box-shadow:inset 0 1px 0 #ffffff33,0 2px 4px #9c321d33,0 16px 30px -12px #c8361bb3}
+ .button:hover:active{transform:translateY(0) scale(.97)}
+ .p-tools span{transition:background-color .2s var(--ease-out),border-color .2s var(--ease-out)}
+ .p-tools span:hover{background:#fffdf7;border-color:#bdb8aa}
+}
+.button span{transition:transform .25s var(--ease-out)}
+.controls button:active,.replay:active,#motion:active{transform:scale(.96)}
+
+/* Photographs: hairline edge, inner depth, slow push-in on hover */
+.project-photo{box-shadow:inset 0 0 0 1px #ffffff14}
+.project-photo:after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 80px #0b0f0e40}
+.project-photo img{transition:transform 1.2s var(--ease-out)}
+@media(hover:hover) and (pointer:fine){.plate:hover .project-photo .board,.plate:hover .project-photo .bench{transform:scale(1.035)}}
+.sensor .sensor-design{box-shadow:0 2px 4px #15150e33,0 14px 30px -8px #15150e66,0 30px 60px -24px #15150e55}
+
+/* Honours: the + turns on a custom ease (the list unfold itself is GSAP) */
+.honour-list summary:after{transition:transform .25s var(--ease-out)}
+
+/* Text: one warm grey family */
+.copy p{color:var(--ink-2)}
+.skill-cell p,.desc,.honour p{color:var(--ink-2)}
+.copy .kicker{color:var(--ink-3)}
+
+/* Reduced motion: keep colour and opacity fades, drop movement */
+@media(prefers-reduced-motion:reduce){
+ *{transition-property:color,background-color,border-color,opacity!important;transition-duration:.2s!important}
+ .plate:hover .project-photo img,.button:hover,.button:active{transform:none!important}
+}

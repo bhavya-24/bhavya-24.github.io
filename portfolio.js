@@ -356,3 +356,23 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches && !reduced.matches
   document.documentElement.addEventListener('pointerleave', () => glow.classList.remove('on'))
   reduced.addEventListener('change', () => { if (reduced.matches) glow.remove() })
 }
+
+// Highlighter: sweep the marker across each in-paragraph link as it scrolls into view.
+if (!reduced.matches && 'IntersectionObserver' in window) {
+  document.documentElement.classList.add('hl-ready')
+  const marks = document.querySelectorAll('.copy p a, .bio a, .beta a')
+  const seen = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return
+      const a = entry.target
+      // the hero link waits for the name to finish writing; others stagger within a paragraph
+      const siblings = [...a.parentElement.querySelectorAll('a')]
+      const delay = a.closest('.copy') ? 1500 : 120 + siblings.indexOf(a) * 220
+      a.style.transitionDelay = delay + 'ms'
+      a.classList.add('lit')
+      a.addEventListener('transitionend', () => { a.style.transitionDelay = '' }, {once: true})
+      seen.unobserve(a)
+    })
+  }, {rootMargin: '0px 0px -18% 0px'})
+  marks.forEach(a => seen.observe(a))
+}

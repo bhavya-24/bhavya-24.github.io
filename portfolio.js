@@ -84,7 +84,7 @@ function helixRenderer(canvas) {
     ctx.font = '12px Mono, monospace'
     ctx.lineWidth = .8
     function annotation(x,y,side,letters) {
-      ctx.strokeStyle = '#847f74'
+      ctx.strokeStyle = '#74807b'
       ctx.beginPath()
       ctx.moveTo(x,y)
       ctx.lineTo(x+side*36,y)
@@ -95,7 +95,7 @@ function helixRenderer(canvas) {
       ctx.arc(x+side*66,y+side*30,3,0,7)
       ctx.fill()
       ctx.textAlign = side>0?'right':'left'
-      ctx.fillStyle='#45433e'
+      ctx.fillStyle='#2c3b37'
       ctx.fillText(letters,x-side*9,y+4)
     }
     if (!mobile) {

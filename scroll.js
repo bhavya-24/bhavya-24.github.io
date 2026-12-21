@@ -2,7 +2,7 @@
 function genomeRenderer(canvas) {
   const ctx=canvas.getContext('2d',{willReadFrequently:true})
   const tau = Math.PI*2
-  const ink='#22231f', red='#df4025', stone='#b5b4a7', teal='#377c72'
+  const ink='#172622', red='#df4025', stone='#b5b4a7', teal='#377c72'
   const colors = [ink,red,ink,teal,ink,stone,red,teal]
   function ease(p,a,b) {
     const v=Math.max(0,Math.min(1,(p-a)/(b-a)))
@@ -185,7 +185,7 @@ function cameraPop(ctx, progress, unit, cx, cy, reach, ramp) {
   const shutter = snap-ramp(progress,.742,.808)
   const push = ramp(progress,.78,.934)
   const size = unit/780*(1.11*enter-.11*settle-.045*press) + push**2*reach/57
-  const ink='#1b1b18', paper='#f8f7f1', silver='#cecfc4', orange='#ef502b'
+  const ink='#13221f', paper='#f3f2ea', silver='#cecfc4', orange='#ef502b'
   function box(x,y,w,h,r,color) {
     ctx.fillStyle=color
     ctx.beginPath()
@@ -221,7 +221,7 @@ function cameraPop(ctx, progress, unit, cx, cy, reach, ramp) {
     box(-52,-162,104,36,5,paper)
     box(-46,-156,92,24,3,'#64716b')
     box(-42,-153,55,6,3,'#a5bcb3')
-    box(-245,-51,64,169,12,'#343531')
+    box(-245,-51,64,169,12,'#26332f')
     for(let i=0;i<17;i++) box(-236,-42+i*9,44,3,1,ink)
     box(164,-108,73,32,5,ink)
     box(170,-103,61,22,2,paper)
@@ -290,7 +290,7 @@ function sequenceArt(stage=document.querySelector('.interlude .stage'),manual=fa
   const ctx = canvas.getContext('2d')
   const type = stage.querySelector('.type-pair')
   const caption = stage.querySelector('.caption')
-  const palette = ['#191915','#e94728','#191915','#d0ccbd','#191915','#e94728']
+  const palette = ['#10201c','#e94728','#10201c','#d0ccbd','#10201c','#e94728']
   const blend = (a,b,t)=>a+(b-a)*t
   function ramp(t,from,to) {
     const k = Math.max(0,Math.min(1,(t-from)/(to-from)))
@@ -372,7 +372,7 @@ function sequenceArt(stage=document.querySelector('.interlude .stage'),manual=fa
       ctx.restore()
     }
     const reach=Math.hypot(cx,h-cy)*1.025
-    ctx.fillStyle=progress>=.935?'#1b1b18':'#eb4626'
+    ctx.fillStyle=progress>=.935?'#13221f':'#eb4626'
     ctx.beginPath()
     ctx.arc(cx,cy,ramp(progress,.46,.71)*reach,0,Math.PI*2)
     ctx.fill()
@@ -495,7 +495,7 @@ function medalArt() {
       ctx.rotate(2*Math.PI/rays.length)
     })
     ctx.restore()
-    ctx.strokeStyle='#1b1b18'
+    ctx.strokeStyle='#13221f'
     ctx.lineWidth=2
     ctx.beginPath()
     ctx.arc(0,0,81,0,2*Math.PI*ease(state.time/.9))

@@ -268,3 +268,25 @@ if (window.gsap && window.ScrollTrigger) {
     return ()=>{ targetUnwind = unwind = 0; paint() }
   })
 }
+
+// Cursor light: eases toward the pointer, sleeps when it has caught up.
+if (matchMedia('(hover: hover) and (pointer: fine)').matches && !reduced.matches) {
+  const glow = document.createElement('div')
+  glow.className = 'spotlight'
+  glow.setAttribute('aria-hidden', 'true')
+  document.body.appendChild(glow)
+  let tx = innerWidth / 2, ty = innerHeight / 3, x = tx, y = ty, running = false
+  const step = () => {
+    x += (tx - x) * 0.08; y += (ty - y) * 0.08
+    glow.style.transform = `translate3d(${x}px,${y}px,0)`
+    if (Math.abs(tx - x) + Math.abs(ty - y) > 0.5) requestAnimationFrame(step)
+    else running = false
+  }
+  addEventListener('pointermove', e => {
+    tx = e.clientX; ty = e.clientY
+    glow.classList.add('on')
+    if (!running) { running = true; requestAnimationFrame(step) }
+  }, { passive: true })
+  document.documentElement.addEventListener('pointerleave', () => glow.classList.remove('on'))
+  reduced.addEventListener('change', () => { if (reduced.matches) glow.remove() })
+}

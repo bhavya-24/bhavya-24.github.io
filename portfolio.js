@@ -248,12 +248,31 @@ new IntersectionObserver(([entry]) => {
 }).observe(canvas)
 syncMotion()
 
+
+// Hand-written name: each word is inked left to right behind a slanted, feathered
+// nib edge at an even pen speed, with a short pen lift between words; the full stop lands last.
+function writeName() {
+  const h1 = document.querySelector('h1')
+  const words = [h1.querySelector('span'), h1.querySelector('em')]
+  const dot = h1.querySelector('strong')
+  const tl = gsap.timeline({onComplete:()=>words.forEach(w=>w.classList.remove('pen'))})
+  words.forEach((word, i) => {
+    word.classList.add('pen')
+    const width = word.getBoundingClientRect().width || 400
+    const time = gsap.utils.clamp(.75, 1.35, width / 520)
+    tl.fromTo(word,{'--wipe':'100%'},{'--wipe':'0%',duration:time,ease:'power1.inOut',clearProps:'--wipe'}, i ? '+=.16' : 0)
+      .from(word,{y:5,duration:time*.9,ease:'power2.out',clearProps:'transform'},'<')
+  })
+  tl.from(dot,{scale:0.2,opacity:0,transformOrigin:'50% 80%',duration:.45,ease:'back.out(3)',clearProps:'transform,opacity'},'+=.05')
+  return tl
+}
+
 if (window.gsap && window.ScrollTrigger) {
   gsap.registerPlugin(ScrollTrigger)
   gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
     gsap.timeline({defaults:{duration:.94,ease:'power3.out',clearProps:'transform,opacity'}})
-      .from('h1 span',{x:i=>(i?1:-1)*Math.min(innerWidth*.055,85),opacity:0,stagger:.07},.08)
-      .from('.copy p,.actions',{y:18,opacity:0,stagger:.09},.28)
+      .add(writeName(), .1)
+      .from('.copy p,.actions',{y:18,opacity:0,stagger:.09},'-=.35')
     const specimen = document.querySelector('.specimen')
     gsap.timeline({scrollTrigger:{trigger:specimen,start:'top 80%',toggleActions:'restart none restart none'}})
       .from(specimen.querySelector('.insect'),{x:-40,y:42,rotation:-22,opacity:0,duration:1.05,ease:'power2.out'})

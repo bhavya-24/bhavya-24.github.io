@@ -249,30 +249,77 @@ new IntersectionObserver(([entry]) => {
 syncMotion()
 
 
-// Hand-written name: each word is inked left to right behind a slanted, feathered
-// nib edge at an even pen speed, with a short pen lift between words; the full stop lands last.
+// Hand-written name: a pen traces each letter's outline in writing order, then ink
+// floods in. Drawn on an SVG laid exactly over the real heading, which takes back over
+// when the ink is dry, so the text stays real, selectable and indexable.
 function writeName() {
   const h1 = document.querySelector('h1')
-  const words = [h1.querySelector('span'), h1.querySelector('em')]
-  const dot = h1.querySelector('strong')
-  const tl = gsap.timeline({onComplete:()=>words.forEach(w=>w.classList.remove('pen'))})
-  words.forEach((word, i) => {
-    word.classList.add('pen')
-    const width = word.getBoundingClientRect().width || 400
-    const time = gsap.utils.clamp(.75, 1.35, width / 520)
-    tl.fromTo(word,{'--wipe':'100%'},{'--wipe':'0%',duration:time,ease:'power1.inOut',clearProps:'--wipe'}, i ? '+=.16' : 0)
-      .from(word,{y:5,duration:time*.9,ease:'power2.out',clearProps:'transform'},'<')
+  const parts = h1.querySelectorAll('span,em,strong')
+  parts.forEach(p => p.style.visibility = 'hidden')
+  const reveal = () => { parts.forEach(p => p.style.visibility = ''); svg && svg.remove() }
+  let svg
+  const fontsIn = Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 2500))])
+  fontsIn.then(() => {
+    const box = h1.getBoundingClientRect()
+    const NS = 'http://www.w3.org/2000/svg'
+    svg = document.createElementNS(NS, 'svg')
+    svg.setAttribute('aria-hidden', 'true')
+    svg.setAttribute('class', 'ink')
+    svg.setAttribute('width', box.width); svg.setAttribute('height', box.height)
+    const baselines = new Map()
+    const baseline = el => {
+      if (!baselines.has(el)) {
+        const m = document.createElement('i')
+        m.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline'
+        el.appendChild(m); baselines.set(el, m.getBoundingClientRect().top - box.top); m.remove()
+      }
+      return baselines.get(el)
+    }
+    const glyphs = []
+    const walk = document.createTreeWalker(h1, NodeFilter.SHOW_TEXT)
+    let node, word = 0
+    while ((node = walk.nextNode())) {
+      const el = node.parentElement, cs = getComputedStyle(el)
+      for (let i = 0; i < node.length; i++) {
+        const ch = node.data[i]
+        if (!ch.trim()) { word++; continue }
+        const range = document.createRange(); range.setStart(node, i); range.setEnd(node, i + 1)
+        const t = document.createElementNS(NS, 'text')
+        t.textContent = ch
+        t.setAttribute('x', range.getBoundingClientRect().left - box.left)
+        t.setAttribute('y', baseline(el))
+        const size = parseFloat(cs.fontSize)
+        t.style.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`
+        t.style.fontVariationSettings = cs.fontVariationSettings
+        t.dataset.ink = el.tagName === 'STRONG' ? 'var(--red)' : 'var(--ink)'
+        t.style.fill = t.dataset.ink; t.style.stroke = t.dataset.ink
+        t.style.strokeWidth = Math.max(1, size * .011)
+        t.style.strokeDasharray = t.style.strokeDashoffset = size * 9
+        t.style.fillOpacity = 0
+        svg.appendChild(t); glyphs.push({t, word})
+      }
+    }
+    h1.appendChild(svg)
+    const tl = gsap.timeline({onComplete: () => gsap.to(svg, {opacity: 0, duration: .3, onStart: () => parts.forEach(p => p.style.visibility = ''), onComplete: reveal})})
+    let at = 0, last = 0
+    glyphs.forEach(({t, word}, i) => {
+      if (word !== last) { at += .2; last = word }
+      const dot = i === glyphs.length - 1
+      tl.to(t, {strokeDashoffset: 0, duration: dot ? .35 : 1, ease: 'power1.inOut'}, at)
+        .to(t, {fillOpacity: 1, duration: .55, ease: 'power2.out'}, at + (dot ? .15 : .55))
+        .to(t, {strokeOpacity: 0, duration: .4}, at + (dot ? .3 : .85))
+      at += dot ? 0 : .15
+    })
   })
-  tl.from(dot,{scale:0.2,opacity:0,transformOrigin:'50% 80%',duration:.45,ease:'back.out(3)',clearProps:'transform,opacity'},'+=.05')
-  return tl
+  return gsap.timeline().set({}, {}, 2.1)
 }
 
 if (window.gsap && window.ScrollTrigger) {
   gsap.registerPlugin(ScrollTrigger)
   gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
     gsap.timeline({defaults:{duration:.94,ease:'power3.out',clearProps:'transform,opacity'}})
-      .add(writeName(), .1)
-      .from('.copy p,.actions',{y:18,opacity:0,stagger:.09},'-=.35')
+      .add(writeName(), 0)
+      .from('.copy p,.actions',{y:18,opacity:0,stagger:.09},1.7)
     const specimen = document.querySelector('.specimen')
     gsap.timeline({scrollTrigger:{trigger:specimen,start:'top 80%',toggleActions:'restart none restart none'}})
       .from(specimen.querySelector('.insect'),{x:-40,y:42,rotation:-22,opacity:0,duration:1.05,ease:'power2.out'})

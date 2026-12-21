@@ -3,7 +3,7 @@
 :root{--serif:'Fraunces','Times New Roman',serif;--paper:#f3f2ea;--ink:#13221f;--red:#df4025;--line:#c9d0c6;--bar:0px}
 *{box-sizing:border-box}
 html{scroll-padding-top:var(--bar);scroll-behavior:smooth}
-body{margin:0;font:16px/1.55 Geist,Arial,sans-serif;color:var(--ink);background:var(--paper)}
+body{margin:0;font:16px/1.55 Newsreader,Georgia,serif;color:var(--ink);background:var(--paper)}
 ::selection{background:#ffc2ac;color:#0c1715}
 a,button{color:inherit;text-decoration:none;transition:color .25s,background .25s}
 button{cursor:pointer;font:inherit;border:none;background:none;letter-spacing:inherit;text-transform:inherit;padding:0}
@@ -405,3 +405,8 @@ footer::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:non
 /* Hand-written name: SVG ink layer drawn over the heading by writeName() in portfolio.js */
 h1{position:relative}
 h1 .ink{position:absolute;left:0;top:0;overflow:visible;pointer-events:none;text-shadow:none}
+
+/* Body text in Newsreader: scaled to Geist's x-height so every size keeps its reading scale;
+   headings (Fraunces) and the mono labels keep their own metrics */
+body{font-size-adjust:.53;font-optical-sizing:auto;font-kerning:normal;text-rendering:optimizeLegibility}
+h1,h2,h3,.t{font-size-adjust:none}

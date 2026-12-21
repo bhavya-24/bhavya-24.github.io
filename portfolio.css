@@ -349,25 +349,26 @@ footer,.choreography footer:before{background:radial-gradient(70% 75% at 50% 112
 /* ---------- Living background: slow drifting light, transform-only (compositor) ---------- */
 #work,#about,#achievements,#creative{position:relative;isolation:isolate;overflow:clip}
 #home::after,#work::after,#about::after,#achievements::after,#creative::after{
- content:"";position:absolute;inset:-12%;z-index:-1;pointer-events:none;
+ content:"";position:absolute;inset:-20%;z-index:-1;pointer-events:none;
  background:
-  radial-gradient(26% 30% at 20% 28%,var(--a1),transparent 70%),
-  radial-gradient(30% 32% at 80% 22%,var(--a2),transparent 70%),
-  radial-gradient(32% 28% at 58% 80%,var(--a3),transparent 70%);
- animation:aura 34s ease-in-out infinite alternate;will-change:transform}
-#home{--a1:#fff1d2;--a2:#cfe3d6cc;--a3:#f7d9c6aa}
-#home::after{inset:-12% -12% 30%}
-#work{--a1:#f2f8f2;--a2:#b4cfbf;--a3:#e9e3cf}
-#work::after{animation-duration:40s;animation-delay:-9s}
-#about{--a1:#fdf3dc;--a2:#cfe0d4;--a3:#f3dccb99}
-#about::after{animation-duration:46s;animation-delay:-17s}
-#achievements{--a1:#fdf0d4;--a2:#e8d3b8;--a3:#d3e2d6}
-#achievements::after{animation-duration:38s;animation-delay:-23s}
-#creative{--a1:#2a5c51b3;--a2:#6a3420a6;--a3:#1c3d36}
-#creative::after{animation-duration:44s;animation-delay:-5s;-webkit-mask-image:linear-gradient(to bottom,transparent 12%,#000 32%);mask-image:linear-gradient(to bottom,transparent 12%,#000 32%)}
+  radial-gradient(28% 32% at 20% 28%,var(--a1),transparent 72%),
+  radial-gradient(32% 34% at 80% 22%,var(--a2),transparent 72%),
+  radial-gradient(34% 30% at 58% 80%,var(--a3),transparent 72%);
+ animation:aura 24s ease-in-out infinite alternate;will-change:transform}
+#home{--a1:#ffe9bf;--a2:#bcd9c6;--a3:#f6c9ad}
+#home::after{inset:-20% -20% 30%}
+#work{--a1:#f4faf4;--a2:#a3c6b1;--a3:#ece0c2}
+#work::after{animation-duration:28s;animation-delay:-9s}
+#about{--a1:#fdecc8;--a2:#bcd6c4;--a3:#f2cdb5}
+#about::after{animation-duration:31s;animation-delay:-17s}
+#achievements{--a1:#fde8c0;--a2:#e6c6a2;--a3:#c4dbca}
+#achievements::after{animation-duration:26s;animation-delay:-23s}
+#creative{--a1:#2f6a5c;--a2:#7a3a20d9;--a3:#21483f}
+#creative::after{animation-duration:30s;animation-delay:-5s;-webkit-mask-image:linear-gradient(to bottom,transparent 12%,#000 32%);mask-image:linear-gradient(to bottom,transparent 12%,#000 32%)}
 @keyframes aura{
- 0%{transform:translate3d(-3%,-2%,0) rotate(-2deg) scale(1)}
- 50%{transform:translate3d(3%,2.5%,0) rotate(4deg) scale(1.06)}
- 100%{transform:translate3d(-1%,3%,0) rotate(-3deg) scale(1.03)}}
+ 0%{transform:translate3d(-7%,-4%,0) rotate(-6deg) scale(1)}
+ 35%{transform:translate3d(5%,-2%,0) rotate(3deg) scale(1.12)}
+ 70%{transform:translate3d(6%,5%,0) rotate(8deg) scale(1.05)}
+ 100%{transform:translate3d(-4%,6%,0) rotate(-4deg) scale(1.14)}}
 .resting #home::after{animation-play-state:paused}
 @media(prefers-reduced-motion:reduce){#home::after,#work::after,#about::after,#achievements::after,#creative::after{animation:none}}

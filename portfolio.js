@@ -303,12 +303,12 @@ function writeName() {
     const tl = gsap.timeline({onComplete: () => gsap.to(svg, {opacity: 0, duration: .3, onStart: () => parts.forEach(p => p.style.visibility = ''), onComplete: reveal})})
     let at = 0, last = 0
     glyphs.forEach(({t, word}, i) => {
-      if (word !== last) { at += .2; last = word }
+      if (word !== last) { at += .13; last = word }
       const dot = i === glyphs.length - 1
-      tl.to(t, {strokeDashoffset: 0, duration: dot ? .35 : 1, ease: 'power1.inOut'}, at)
-        .to(t, {fillOpacity: 1, duration: .55, ease: 'power2.out'}, at + (dot ? .15 : .55))
-        .to(t, {strokeOpacity: 0, duration: .4}, at + (dot ? .3 : .85))
-      at += dot ? 0 : .15
+      tl.to(t, {strokeDashoffset: 0, duration: dot ? .25 : .62, ease: 'power1.inOut'}, at)
+        .to(t, {fillOpacity: 1, duration: .4, ease: 'power2.out'}, at + (dot ? .1 : .34))
+        .to(t, {strokeOpacity: 0, duration: .3}, at + (dot ? .2 : .52))
+      at += dot ? 0 : .095
     })
   })
   return gsap.timeline().set({}, {}, 2.1)
@@ -319,7 +319,7 @@ if (window.gsap && window.ScrollTrigger) {
   gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
     gsap.timeline({defaults:{duration:.94,ease:'power3.out',clearProps:'transform,opacity'}})
       .add(writeName(), 0)
-      .from('.copy p,.actions',{y:18,opacity:0,stagger:.09},1.7)
+      .from('.copy p,.actions',{y:18,opacity:0,stagger:.09},1.15)
     const specimen = document.querySelector('.specimen')
     gsap.timeline({scrollTrigger:{trigger:specimen,start:'top 80%',toggleActions:'restart none restart none'}})
       .from(specimen.querySelector('.insect'),{x:-40,y:42,rotation:-22,opacity:0,duration:1.05,ease:'power2.out'})

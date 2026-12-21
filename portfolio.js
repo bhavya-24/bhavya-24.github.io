@@ -1,20 +1,3 @@
-const menu = document.querySelector('#menu')
-const links = document.querySelector('#links')
-function toggleMenu(open) {
-  links.classList.toggle('show', open)
-  menu.setAttribute('aria-expanded', String(open))
-}
-menu.onclick = () => toggleMenu(!links.classList.contains('show'))
-document.addEventListener('click', event => {
-  if (!menu.contains(event.target)) toggleMenu(false)
-})
-document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && links.classList.contains('show')) {
-    toggleMenu(false)
-    menu.focus()
-  }
-})
-
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 const canvas = document.querySelector('#home canvas')
 const motion = document.querySelector('#motion')

@@ -452,7 +452,7 @@ function creativeNavigation() {
       .to(stage.querySelector('.type-pair'),{opacity:0,duration:.25},4.34)
       .to(stage,{opacity:0,duration:.52,ease:'sine.inOut',onComplete:()=>finish(true)},4.64)
   }
-  link.addEventListener('click',play)
+  if (link) link.addEventListener('click',play)
   button.addEventListener('click',play)
   if (location.hash==='#creative' && !reduced.matches) {
     window.addEventListener('load',()=>{

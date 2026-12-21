@@ -357,22 +357,17 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches && !reduced.matches
   reduced.addEventListener('change', () => { if (reduced.matches) glow.remove() })
 }
 
-// Highlighter: sweep the marker across each in-paragraph link as it scrolls into view.
-if (!reduced.matches && 'IntersectionObserver' in window) {
+// Highlighter: the marker is scrubbed by the scroll, so each link fills in word by word
+// as you scroll it up the screen (and empties again if you scroll back). The hero link,
+// already on screen at load, is inked slowly once the name has finished writing.
+if (!reduced.matches && window.gsap && window.ScrollTrigger) {
   document.documentElement.classList.add('hl-ready')
-  const marks = document.querySelectorAll('.copy p a, .bio a, .beta a')
-  const seen = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (!entry.isIntersecting) return
-      const a = entry.target
-      // the hero link waits for the name to finish writing; others stagger within a paragraph
-      const siblings = [...a.parentElement.querySelectorAll('a')]
-      const delay = a.closest('.copy') ? 1500 : 120 + siblings.indexOf(a) * 220
-      a.style.transitionDelay = delay + 'ms'
-      a.classList.add('lit')
-      a.addEventListener('transitionend', () => { a.style.transitionDelay = '' }, {once: true})
-      seen.unobserve(a)
-    })
-  }, {rootMargin: '0px 0px -18% 0px'})
-  marks.forEach(a => seen.observe(a))
+  document.querySelectorAll('.copy p a, .bio a, .beta a').forEach(a => {
+    const from = {backgroundSize: '0% 62%'}, to = {backgroundSize: '100% 62%', ease: 'none'}
+    if (a.closest('.copy')) {
+      gsap.fromTo(a, from, {...to, duration: 1.3, ease: 'power1.inOut', delay: 1.7})
+    } else {
+      gsap.fromTo(a, from, {...to, scrollTrigger: {trigger: a, start: 'top 86%', end: 'top 52%', scrub: .5}})
+    }
+  })
 }

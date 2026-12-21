@@ -411,12 +411,11 @@ h1 .ink{position:absolute;left:0;top:0;overflow:visible;pointer-events:none;text
 body{font-size-adjust:.53;font-optical-sizing:auto;font-kerning:normal;text-rendering:optimizeLegibility}
 h1,h2,h3,.t{font-size-adjust:none}
 
-/* Highlighter: in-paragraph links get a marker stroke that sweeps in as they scroll into view */
-.copy p a,.bio a,.beta a{text-decoration:none;padding:0 .12em;margin:0 -.12em;border-radius:.2em;
+/* Highlighter: in-paragraph links carry a warm gold marker stroke; portfolio.js scrubs its
+   width with the scroll (background-size), so no CSS transition on it */
+.copy p a,.bio a,.beta a{text-decoration:none;padding:0 .14em;margin:0 -.14em;border-radius:.18em .32em .22em .36em;
  -webkit-box-decoration-break:clone;box-decoration-break:clone;
- background-image:linear-gradient(100deg,#e04a2640 0,#e04a2659 .35em,#ea7a4166 60%,#e04a2652 calc(100% - .25em),#e04a2633);
- background-repeat:no-repeat;background-position:0 88%;background-size:100% 58%;
- transition:background-size .9s var(--ease-out),color .25s}
-.hl-ready .copy p a:not(.lit),.hl-ready .bio a:not(.lit),.hl-ready .beta a:not(.lit){background-size:0% 58%}
-@media(hover:hover) and (pointer:fine){.copy p a:hover,.bio a:hover,.beta a:hover{background-size:100% 100%;transition-duration:.3s}}
-@media(prefers-reduced-motion:reduce){.copy p a,.bio a,.beta a{transition:none}}
+ background-image:linear-gradient(100deg,#f1c96a99 0,#f3cf72d9 .3em,#f6d886e6 55%,#f0c766d1 calc(100% - .25em),#eec06180);
+ background-repeat:no-repeat;background-position:0 86%;background-size:100% 62%;transition:color .25s}
+.hl-ready .copy p a,.hl-ready .bio a,.hl-ready .beta a{background-size:0% 62%}
+@media(hover:hover) and (pointer:fine){.copy p a:hover,.bio a:hover,.beta a:hover{color:#5a3d0c}}

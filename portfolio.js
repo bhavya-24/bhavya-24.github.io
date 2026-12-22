@@ -1,10 +1,11 @@
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
-const canvas = document.querySelector('#home canvas')
+let canvas = document.querySelector('#home canvas')
 const motion = document.querySelector('#motion')
 let paused = reduced.matches, visible = true, frame, last = 0
 let pointer = 0, unwind = 0, targetUnwind = 0, phase = 0, drift = 0
 
-// Both the worker and the fallback use the same drawing code.
+// Fallback for browsers without WebGL2: the still-formula helix, drawn on the CPU.
+// Both the worker and the main thread use the same drawing code.
 function helixRenderer(canvas) {
   const ctx = canvas.getContext('2d')
   let width, height, radius, phase, drift, unwind
@@ -125,9 +126,15 @@ function helixRenderer(canvas) {
 
 // Keep one frame in flight. Slow devices skip stale frames instead of
 // accumulating old scroll positions while the visitor moves down the page.
-let worker, fallback, busy=false, pending=false, w=0, h=0
-function paint() {
+let engine, labels, worker, fallback, busy=false, pending=false, w=0, h=0
+function paint(dt=0) {
   if (!w || !h) return
+  if (engine) {
+    engine.draw({w,h,dpr:devicePixelRatio,phase,drift,unwind,dt,still:paused})
+    const shown=String(Math.max(0,1-unwind*4))
+    if (labels.shown!==shown) labels.layer.style.opacity=labels.shown=shown
+    return
+  }
   if (busy) { pending=true; return }
   pending=false
   const state={w,h,dpr:devicePixelRatio,phase,drift,unwind}
@@ -154,6 +161,16 @@ function helixWorker() {
   }
 }
 function initHelix() {
+  try { engine=helixEngine(canvas) } catch (error) { console.warn('Particle engine unavailable:',error) }
+  if (engine) {
+    labels={draw:helixLabels(canvas),shown:'1'}
+    engine.onrestore=()=>paint()
+    return
+  }
+  // A canvas that has held a WebGL context cannot switch to 2D, so start from a clean one.
+  const fresh=canvas.cloneNode(false)
+  canvas.replaceWith(fresh)
+  canvas=fresh
   if (!window.Worker || !window.OffscreenCanvas) {
     useMainThread()
     return
@@ -183,16 +200,17 @@ initHelix()
 function resize() {
   w=canvas.clientWidth
   h=canvas.clientHeight
+  if (engine && w && h) labels.layer=labels.draw(w,h)
   paint()
 }
 function loop(time) {
   const dt=Math.min(time-last,70)
-  if (dt >= (worker?14:30)) {
+  if (dt >= (engine?5:worker?14:30)) {
     phase += dt*.00022
     drift += (pointer-drift)*(1-Math.exp(-dt/240))
     unwind += (targetUnwind-unwind)*(1-Math.exp(-dt/85))
     last = time
-    paint()
+    paint(dt)
   }
   frame = requestAnimationFrame(loop)
 }
@@ -239,8 +257,10 @@ reduced.addEventListener('change', () => {
 })
 canvas.onpointermove = event => {
   pointer = (event.offsetX/Math.max(1,w)-.5)*1.3
+  engine?.move(event.offsetX,event.offsetY,event.timeStamp)
 }
-canvas.onpointerleave = () => { pointer = 0 }
+canvas.onpointerleave = canvas.onpointercancel = () => { pointer = 0; engine?.leave() }
+canvas.onpointerdown = event => engine?.burst(event.offsetX,event.offsetY)
 new ResizeObserver(resize).observe(canvas)
 new IntersectionObserver(([entry]) => {
   visible = entry.isIntersecting

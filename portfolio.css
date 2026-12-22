@@ -414,3 +414,4 @@ h1,h2,h3,.t{font-size-adjust:none}
 /* In-paragraph links: plain bold text; a thin underline appears on hover so they still read as links */
 .copy p a,.bio a,.beta a{text-decoration:underline 1px transparent;text-underline-offset:.2em;font-weight:600;color:var(--ink);transition:color .25s,text-decoration-color .25s}
 @media(hover:hover) and (pointer:fine){.copy p a:hover,.bio a:hover,.beta a:hover{color:#1f453d;text-decoration-color:currentColor}}
+.helix-labels{pointer-events:none}

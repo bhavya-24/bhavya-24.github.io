@@ -15,11 +15,12 @@ function helixEngine(canvas) {
   layout(location=2) in vec4 aHome;   // place along axis, radial offset, depth offset, flow speed
   layout(location=3) in vec4 aProp;   // size, opacity, looseness, seed
   uniform vec4 uNow, uWas;            // travel, twist, turn, time
-  uniform vec4 uBox;                  // span, half height, radius, dt
+  uniform vec4 uBox;                  // span, centre line, radius, dt
   uniform vec4 uPointer;              // x, y, strength, reach
   uniform vec2 uPush;                 // cursor velocity
   uniform vec3 uShock;                // x, y, age
   uniform float uUnwind, uAge;
+  uniform vec2 uField;                // the whole first screen, which the canvas covers
   uniform int uMode;                  // 0 simulate, 1 sit on the helix, 2 scatter
   out vec3 vPos;
   out vec3 vVel;
@@ -38,7 +39,9 @@ function helixEngine(canvas) {
     if (uMode == 1) { vPos = h; vVel = vec3(0); return; }
     if (uMode == 2) {
       vec3 dir = vec3(sin(seed*91.7), sin(seed*47.3+1.), sin(seed*173.1+2.));
-      vPos = h + dir*R*(1.2+2.2*fract(seed*7.31));
+      // Start anywhere on the screen, a little past its edges.
+      vec2 any = fract(vec2(seed*917.13+aHome.x*131.7, seed*613.71+aHome.y*57.3));
+      vPos = vec3((any*1.16-.08)*uField, dir.z*R*1.4);
       vVel = dir.yzx*R*.6;
       return;
     }
@@ -50,10 +53,10 @@ function helixEngine(canvas) {
     hv /= dt;
 
     // Assembly runs left to right on load. Scrolling releases particles one by one.
-    float built = smoothstep(0.,1., uAge*1.1 - h.x/uBox.x*.75 - seed*.25);
+    float built = smoothstep(0.,1., (uAge-.4)*1.1 - h.x/uBox.x*.75 - seed*.25);
     float freed = smoothstep(0.,.3, uUnwind-.22-seed*.42);
     float hold = built*(1.-freed);
-    float k = mix(1.5, mix(70.,9.,loose), hold);
+    float k = mix(mix(.4,1.5,freed), mix(70.,9.,loose), hold);
     float drag = mix(1.4, mix(9.,3.2,loose), hold);
     vec3 f = (h-p)*k + (hv*hold-v)*drag;
 
@@ -87,7 +90,7 @@ function helixEngine(canvas) {
   layout(location=2) in vec4 aHome;
   layout(location=3) in vec4 aProp;
   uniform vec4 uView;                 // width, height, pixel ratio, radius
-  uniform float uSide, uScale, uFade;
+  uniform float uSide, uScale, uFade, uAxis;
   out vec4 vColor;
   out float vRadius;
   void main() {
@@ -95,7 +98,7 @@ function helixEngine(canvas) {
     // Two passes, far half then near half, so the front strand sits on top.
     if ((z < 0.) != (uSide < 0.)) { gl_Position = vec4(2.,2.,2.,1.); gl_PointSize = 0.; vColor = vec4(0); vRadius = 0.; return; }
     float lens = 1.+z*.05;
-    vec2 at = (aPos.xy-uView.xy*.5)*lens+uView.xy*.5;
+    vec2 eye = vec2(uView.x*.5,uAxis), at = (aPos.xy-eye)*lens+eye;
     gl_Position = vec4(at.x/uView.x*2.-1., 1.-at.y/uView.y*2., 0., 1.);
     float a = aProp.x*uScale*uView.z*(1.12+clamp(z,-1.6,1.6)*.3);
     vRadius = a;
@@ -204,11 +207,12 @@ function helixEngine(canvas) {
   const shock = {x:0,y:0,age:9}
   let time = 0
 
-  // Draw one frame. `still` places every particle on the helix with no motion.
-  function draw({w,h,dpr,phase,drift,unwind,dt=0,still=false}) {
+  // Draw one frame. The canvas is w by fieldH; the helix lies in a band of height h that
+  // starts at `top`. `still` places every particle on the helix with no motion.
+  function draw({w,h,top=0,fieldH=h,dpr,phase,drift,unwind,dt=0,still=false}) {
     if (!alive) return
     const ratio = Math.min(dpr,2)
-    const W = Math.round(w*ratio), H = Math.round(h*ratio)
+    const W = Math.round(w*ratio), H = Math.round(fieldH*ratio)
     if (canvas.width!==W || canvas.height!==H) { canvas.width=W; canvas.height=H }
     const R = Math.min(h*.31,w*.15)
 
@@ -230,7 +234,8 @@ function helixEngine(canvas) {
       gl.useProgram(sim.p)
       gl.uniform4fv(sim.at.uNow,place)
       gl.uniform4fv(sim.at.uWas,was)
-      gl.uniform4f(sim.at.uBox,w+24,h/2,R,seconds)
+      gl.uniform4f(sim.at.uBox,w+24,top+h/2,R,seconds)
+      gl.uniform2f(sim.at.uField,w,fieldH)
       gl.uniform4f(sim.at.uPointer,cursor.x,cursor.y,cursor.power,R*.62)
       gl.uniform2f(sim.at.uPush,cursor.vx,cursor.vy)
       gl.uniform3f(sim.at.uShock,shock.x,shock.y,shock.age)
@@ -258,7 +263,8 @@ function helixEngine(canvas) {
     gl.clearColor(0,0,0,0)
     gl.clear(gl.COLOR_BUFFER_BIT)
     gl.useProgram(view.p)
-    gl.uniform4f(view.at.uView,w,h,ratio,R)
+    gl.uniform4f(view.at.uView,w,fieldH,ratio,R)
+    gl.uniform1f(view.at.uAxis,top+h/2)
     gl.uniform1f(view.at.uScale,Math.min(1.25,Math.max(.62,Math.min(R/116,Math.sqrt(w*h/460000))))*(1+(1-quality)*.35))
     gl.uniform1f(view.at.uFade,1-Math.max(0,unwind-.7)*1.6)
     gl.bindVertexArray(arrays[now])

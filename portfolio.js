@@ -126,11 +126,12 @@ function helixRenderer(canvas) {
 
 // Keep one frame in flight. Slow devices skip stale frames instead of
 // accumulating old scroll positions while the visitor moves down the page.
-let engine, labels, worker, fallback, busy=false, pending=false, w=0, h=0
+let engine, labels, worker, fallback, busy=false, pending=false, w=0, h=0, artTop=0, fieldH=0
+const art=document.querySelector('#home .art')
 function paint(dt=0) {
   if (!w || !h) return
   if (engine) {
-    engine.draw({w,h,dpr:devicePixelRatio,phase,drift,unwind,dt,still:paused})
+    engine.draw({w,h,top:artTop,fieldH,dpr:devicePixelRatio,phase,drift,unwind,dt,still:paused})
     const shown=String(Math.max(0,1-unwind*4))
     if (labels.shown!==shown) labels.layer.style.opacity=labels.shown=shown
     return
@@ -164,6 +165,9 @@ function initHelix() {
   try { engine=helixEngine(canvas) } catch (error) { console.warn('Particle engine unavailable:',error) }
   if (engine) {
     labels={draw:helixLabels(canvas),shown:'1'}
+    // Spread the canvas behind the whole first screen, so particles are never boxed in.
+    canvas.className='helix-field'
+    document.querySelector('#home').prepend(canvas)
     engine.onrestore=()=>paint()
     return
   }
@@ -198,8 +202,12 @@ function initHelix() {
 }
 initHelix()
 function resize() {
-  w=canvas.clientWidth
-  h=canvas.clientHeight
+  w=art.clientWidth
+  h=art.clientHeight
+  if (engine) {
+    fieldH=canvas.clientHeight
+    artTop=art.getBoundingClientRect().top-canvas.getBoundingClientRect().top
+  }
   if (engine && w && h) labels.layer=labels.draw(w,h)
   paint()
 }
@@ -255,13 +263,25 @@ reduced.addEventListener('change', () => {
   paused = reduced.matches
   syncMotion()
 })
-canvas.onpointermove = event => {
-  pointer = (event.offsetX/Math.max(1,w)-.5)*1.3
-  engine?.move(event.offsetX,event.offsetY,event.timeStamp)
+// Listen on the section: the canvas sits behind the text and takes no events itself.
+function onHelix(event) {
+  const box=home.getBoundingClientRect(), x=event.clientX-box.left, y=event.clientY-box.top
+  const top=art.getBoundingClientRect().top-box.top
+  return {x,y,inside:y>top && y<top+h}
 }
-canvas.onpointerleave = canvas.onpointercancel = () => { pointer = 0; engine?.leave() }
-canvas.onpointerdown = event => engine?.burst(event.offsetX,event.offsetY)
-new ResizeObserver(resize).observe(canvas)
+home.addEventListener('pointermove',event => {
+  const at=onHelix(event)
+  pointer = at.inside?(at.x/Math.max(1,w)-.5)*1.3:0
+  engine?.move(at.x,at.y,event.timeStamp)
+})
+for (const type of ['pointerleave','pointercancel']) home.addEventListener(type,() => { pointer = 0; engine?.leave() })
+home.addEventListener('pointerdown',event => {
+  const at=onHelix(event)
+  if (at.inside) engine?.burst(at.x,at.y)
+})
+const sizes=new ResizeObserver(resize)
+sizes.observe(canvas)
+sizes.observe(art)
 new IntersectionObserver(([entry]) => {
   visible = entry.isIntersecting
   syncMotion()
@@ -349,7 +369,7 @@ if (window.gsap && window.ScrollTrigger) {
       trigger:'#home',start:'top top',end:'bottom top',
       onUpdate:self=>{ targetUnwind = self.progress }
     })
-    gsap.to('.art',{opacity:0.28,ease:'sine.inOut',immediateRender:false,
+    gsap.to('.art,.helix-field',{opacity:0.28,ease:'sine.inOut',immediateRender:false,
       startAt:{opacity:1},scrollTrigger:{trigger:'#work',start:'top 56%',end:'top 12%',scrub:true}})
     return ()=>{ targetUnwind = unwind = 0; paint() }
   })

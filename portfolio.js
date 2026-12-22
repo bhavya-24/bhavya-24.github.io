@@ -218,12 +218,18 @@ function loop(time) {
     drift += (pointer-drift)*(1-Math.exp(-dt/240))
     unwind += (targetUnwind-unwind)*(1-Math.exp(-dt/85))
     last = time
+    if (engine) trackFly(dt)
     paint(dt)
   }
   frame = requestAnimationFrame(loop)
 }
 const home=document.querySelector('#home')
 const fly=home.querySelector('.flight')
+// Tell the particles where the fly is, in the section's own coordinates.
+function trackFly(dt) {
+  const at=fly.getBoundingClientRect(), box=home.getBoundingClientRect()
+  engine.follow(at.left+at.width/2-box.left,at.top+at.height/2-box.top,fly.offsetWidth,dt)
+}
 // A closed curve around the copy with a low pass across the helix.
 function flightPath() {
   const w=home.clientWidth,h=home.clientHeight

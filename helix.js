@@ -18,6 +18,8 @@ function helixEngine(canvas) {
   uniform vec4 uBox;                  // span, centre line, radius, dt
   uniform vec4 uPointer;              // x, y, strength, reach
   uniform vec2 uPush;                 // cursor velocity
+  uniform vec4 uFly;                  // the fly now, and where its wake ends
+  uniform vec4 uAir;                  // its heading, strength, reach
   uniform vec3 uShock;                // x, y, age
   uniform float uUnwind, uAge;
   uniform vec2 uField;                // the whole first screen, which the canvas covers
@@ -46,18 +48,25 @@ function helixEngine(canvas) {
       return;
     }
     vec3 p = aPos, v = aVel;
-    float gap = p.x-h.x;
-    if (abs(gap) > uBox.x*.6) p.x -= sign(gap)*uBox.x;   // wrapped round the end of the axis
-    vec3 hv = h-home(uWas);
-    if (abs(hv.x) > uBox.x*.5) hv.x -= sign(hv.x)*uBox.x;
-    hv /= dt;
+    vec3 jump = h-home(uWas), hv = jump/dt;
+    bool wrapped = abs(jump.x) > uBox.x*.5;              // its home went round the end of the axis
+    if (wrapped) hv = vec3(0);
 
     // Assembly runs left to right on load. Scrolling releases particles one by one.
     float built = smoothstep(0.,1., (uAge-.4)*1.1 - h.x/uBox.x*.75 - seed*.25);
     float freed = smoothstep(0.,.3, uUnwind-.22-seed*.42);
     float hold = built*(1.-freed);
-    float k = mix(mix(.4,1.5,freed), mix(70.,9.,loose), hold);
-    float drag = mix(1.4, mix(9.,3.2,loose), hold);
+    if (wrapped && hold > .5) p += jump;                 // go with it, off screen
+    // How deep in the fly's wake this particle is. The wake runs back along its path.
+    vec2 trail = uFly.zw-uFly.xy, off = p.xy-uFly.xy;
+    float along = clamp(dot(off,trail)/max(dot(trail,trail),1.), 0., 1.);
+    vec2 gust = off-trail*along;
+    float apart = length(gust)+.001, wide = uAir.w*(1.+along*.35);
+    float air = exp(-apart*apart/(wide*wide))*(1.-along*.7)*uAir.z*hold;
+    float slack = 1.-air*.72*fract(seed*57.3);           // the strand loosens its grip there
+
+    float k = mix(mix(.4,1.5,freed), mix(70.,9.,loose), hold)*slack;
+    float drag = mix(1.4, mix(9.,3.2,loose), hold)*mix(1.,slack,.6);
     vec3 f = (h-p)*k + (hv*hold-v)*drag;
 
     vec3 q = p/R*1.5;
@@ -69,6 +78,16 @@ function helixEngine(canvas) {
     vec2 n = d/len;
     f.xy += near*(n*R*46. + vec2(-n.y,n.x)*R*16. + uPush*7.);
     f.z += near*R*26.*(seed-.5);
+
+    // The fly nudges the strands apart, its wings shake them, and the air behind it
+    // curls outwards on both sides.
+    float side = sign(uAir.x*off.y-uAir.y*off.x);
+    float beat = sin(uNow.w*46.+seed*6.283)*(1.-along);
+    float give = .35+1.3*fract(seed*57.3);               // some particles are carried far, some barely
+    f.xy += air*give*(gust/apart*R*13. + uAir.xy*R*(15.-9.*along) + vec2(-uAir.y,uAir.x)*side*R*(3.+11.*along)
+      + vec2(cos(seed*40.),sin(seed*40.))*beat*R*30.);
+    f += air*flow(q*2.4+seed*5., uNow.w*3.)*R*9.;
+    f.z += air*R*(16.*(seed-.5)+14.*beat);
 
     vec2 e = p.xy-uShock.xy;
     float r = length(e)+.001, ring = (r-uShock.z*R*7.)/(R*.42);
@@ -205,6 +224,7 @@ function helixEngine(canvas) {
 
   const cursor = {x:0,y:0,vx:0,vy:0,on:0,power:0}
   const shock = {x:0,y:0,age:9}
+  const fly = {x:0,y:0,tx:0,ty:0,dx:1,dy:0,size:0,on:0}
   let time = 0
 
   // Draw one frame. The canvas is w by fieldH; the helix lies in a band of height h that
@@ -237,6 +257,8 @@ function helixEngine(canvas) {
       gl.uniform4f(sim.at.uBox,w+24,top+h/2,R,seconds)
       gl.uniform2f(sim.at.uField,w,fieldH)
       gl.uniform4f(sim.at.uPointer,cursor.x,cursor.y,cursor.power,R*.62)
+      gl.uniform4f(sim.at.uFly,fly.x,fly.y,fly.tx,fly.ty)
+      gl.uniform4f(sim.at.uAir,fly.dx,fly.dy,fly.on,Math.max(fly.size*.72,R*.34))
       gl.uniform2f(sim.at.uPush,cursor.vx,cursor.vy)
       gl.uniform3f(sim.at.uShock,shock.x,shock.y,shock.age)
       gl.uniform1f(sim.at.uUnwind,unwind)
@@ -293,6 +315,18 @@ function helixEngine(canvas) {
       cursor.x = x; cursor.y = y; cursor.on = 1; seen = stamp
     },
     leave() { cursor.on = 0 },
+    // Follow the fly: its heading comes from its movement, and the wake's end trails behind it.
+    follow(x,y,size,dt) {
+      const vx = x-fly.x, vy = y-fly.y, moved = Math.hypot(vx,vy)
+      if (!fly.on || moved>240) { fly.tx = x; fly.ty = y }
+      else if (moved>.05) {
+        const turn = 1-Math.exp(-dt/90)
+        fly.dx += (vx/moved-fly.dx)*turn; fly.dy += (vy/moved-fly.dy)*turn
+      }
+      fly.x = x; fly.y = y; fly.size = size; fly.on = 1
+      const lag = 1-Math.exp(-dt/650)
+      fly.tx += (x-fly.tx)*lag; fly.ty += (y-fly.ty)*lag
+    },
     burst(x,y) { shock.x = x; shock.y = y; shock.age = 0 },
     set onrestore(fn) { onRestore = fn }
   }
